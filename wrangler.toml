@@ -7,8 +7,8 @@ pages_build_output_dir = "."
 compatibility_date = "2026-12-01"
 
 [vars]
-# Waffo dual mode: "test" until test checkout passes + audit approval,
-# then "prod". test needs WAFFO_TEST_PRIVATE_KEY (secret) +
+# Waffo dual mode: prod since 2026-12-22 (legacy store already approved;
+# test checkout passed on the new test store). test needs WAFFO_TEST_PRIVATE_KEY (secret) +
 # WAFFO_TEST_STORE_ID (var); prod needs WAFFO_PRIVATE_KEY (secret,
 # already bound for the legacy store) + WAFFO_STORE_ID (var).
 # Store ID may also be passed once as
@@ -16,7 +16,9 @@ compatibility_date = "2026-12-01"
 # (or with the x-admin-token header).
 # Offer: Free tools; Full Report $6.99 one-time; Pro Monthly $4.99/mo;
 # Pro Yearly $39/yr. Canonical in functions/_lib/api.js + site copy.
-WAFFO_ENVIRONMENT = "test"
+WAFFO_ENVIRONMENT = "prod"
+WAFFO_STORE_ID = "STO_4XqyUrzQTUOFQTmXCAlr7A"
+WAFFO_TEST_STORE_ID = "STO_323Esix86uhhgeiFSEFvCK"
 WAFFO_MERCHANT_ID = "MER_1FmIzFuGH5GGo16tUZn9sS"
 GOOGLE_CLIENT_ID = "279036555893-vf6p4rmj8m7qidkne0uptrksvarc0jsn.apps.googleusercontent.com"
 
