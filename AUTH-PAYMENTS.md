@@ -83,3 +83,22 @@ hello@ Email Routing: API token has no email-routing scope (403);
 needs Cloudflare dashboard. IndexNow submission timed out / approval
 not answered — not retried; GSC/Bing sitemap submission is for the
 signed-in browser.
+
+UPDATE 2026-12-22 22:08 CST: PRODUCTION LIVE on legacy approved store
+STO_4XqyUrzQTUOFQTmXCAlr7A (domain already bound there; new test store
+STO_323Esix86uhhgeiFSEFvCK could not verify domain, audit not submitted).
+WAFFO_PRIVATE_KEY pasted by Alexander, wrangler.toml WAFFO_ENVIRONMENT=prod
++ WAFFO_STORE_ID set, redeployed, ADMIN_SETUP_TOKEN rotated again (value
+not recorded). admin-setup created prod monthly PROD_0ETiZAPefiZr8nPqsWPIH1
+$4.99, yearly PROD_4DYpHZOwhMbtJQaKMpVkrg $39, report
+PROD_1JUepWmhDjjLbXljis3mEL $6.99 (publish call 400 each = already
+published), webhook registered 10 events testMode=false.
+/api/pay/status: ready=true, environment=prod, mode=live,
+keysBound=true, sign_in_ready=true. Prod checkout session for report
+created successfully and NOT paid (no real payment test). Stale
+"being finalised / final testing" copy removed site-wide.
+Old $3.99 Full Report Unlock still selling in legacy store
+(dashboard ID PROD_1EaMk0m4ZbV9lPq5gT7Y2hKc; older note
+PROD_1EaMkK2YuItcmh2KRXGE5U): Waffo API has no unpublish/delist/archive
+route (all 404 Route not found, tried 2026-12-22) — delist in dashboard.
+Test Pro entitlement auto-expires in prod (testGranted guard).
