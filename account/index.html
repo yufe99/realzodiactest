@@ -54,7 +54,7 @@
       out.innerHTML='<div class="card"><h2>Sign in</h2><p>Sign in with Google to see your plan, usage, saved charts, and claimed reports. Free tools never need an account.</p>'+
       (status&&status.sign_in_ready
         ? '<p><a class="btn" href="/api/auth/google/start?returnTo=/account/">Sign in with Google</a></p>'
-        : '<p class="notice">Google sign-in is being finalised and opens shortly. Free tools are fully open meanwhile. Questions: hello@realzodiactest.com</p>')+"</div>";
+        : '<p class="notice">Google sign-in is temporarily unavailable — please try again in a moment. Free tools are fully open meanwhile. Questions: hello@realzodiactest.com</p>')+"</div>";
       return;
     }
     var tier=me.tier||"free",lim=me.limits||{},use=me.usage||{};
