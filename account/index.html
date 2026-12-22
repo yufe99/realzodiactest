@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account | RealZodiacTest</title>
+<meta name="description" content="Your RealZodiacTest plan, usage, saved charts, and reports.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://realzodiactest.com/account/">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RealZodiacTest">
+<meta property="og:title" content="My Account | RealZodiacTest">
+<meta property="og:description" content="Your RealZodiacTest plan, usage, saved charts, and reports.">
+<meta property="og:url" content="https://realzodiactest.com/account/">
+<meta property="og:image" content="https://realzodiactest.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7CVX1D4PLB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7CVX1D4PLB');</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zk6jgonxhs");</script>
+
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="site"><div class="nav">
+<a class="logo" href="/">✦ Real<span>ZodiacTest</span></a>
+<nav class="main" aria-label="Main">
+<a href="/zodiac-compatibility/">Compatibility</a>
+<a href="/birth-chart-calculator/">Birth Chart</a>
+<a href="/zodiac-city-match/">City Match</a>
+</nav>
+<div class="nav-right"><a class="pricing" href="/pricing/">Pricing</a><span id="accountSlot"></span></div>
+</div></header>
+<main class="wrap">
+<h1>My Account</h1>
+<p class="sub">Your plan, usage, saved charts, and reports.</p>
+<div data-account-out aria-live="polite"><p>Loading your account…</p></div>
+<script>
+(function(){
+  var out=document.querySelector("[data-account-out]");
+  function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  Promise.all([
+    fetch("/api/auth/me").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+    fetch("/api/pay/status").then(function(r){return r.json();}).catch(function(){return null;})
+  ]).then(function(res){
+    var me=res[0],status=res[1];
+    if(!me||!me.signedIn){
+      out.innerHTML='<div class="card"><h2>Sign in</h2><p>Sign in with Google to see your plan, usage, saved charts, and claimed reports. Free tools never need an account.</p>'+
+      (status&&status.sign_in_ready
+        ? '<p><a class="btn" href="/api/auth/google/start?returnTo=/account/">Sign in with Google</a></p>'
+        : '<p class="notice">Google sign-in is being finalised and opens shortly. Free tools are fully open meanwhile. Questions: hello@realzodiactest.com</p>')+"</div>";
+      return;
+    }
+    var tier=me.tier||"free",lim=me.limits||{},use=me.usage||{};
+    var planName=tier==="yearly"?"Pro Yearly — $39/year":tier==="monthly"?"Pro Monthly — $4.99/month":"Free";
+    var html='<div class="card"><h2>'+esc(me.name||me.email)+'</h2><p>'+esc(me.email)+'</p>'+
+      '<p><strong>Plan:</strong> '+planName+(me.pro_until_iso?' · renews/expires '+esc(me.pro_until_iso.slice(0,10)):"")+"</p>"+
+      '<table><tr><th>Feature</th><th>Used</th><th>Allowance</th></tr>'+
+      '<tr><td>Compatibility deep readings ('+esc(use.month||"")+')</td><td>'+(use.compat||0)+'</td><td>'+(lim.compat||0)+'/month</td></tr>'+
+      '<tr><td>Full city reports ('+esc(use.month||"")+')</td><td>'+(use.city||0)+'</td><td>'+(lim.city||0)+'/month</td></tr>'+
+      '<tr><td>Birth-chart archives</td><td>'+(me.chart_archives_used||0)+'</td><td>'+(lim.chart_archives||0)+'</td></tr>'+
+      '<tr><td>Saved reports</td><td>'+(me.saved_reports_used||0)+'</td><td>'+(lim.saved_reports||0)+'</td></tr></table>'+
+      (tier==="free"?'<p><a class="btn" href="/pricing/">Upgrade to Pro</a></p>'
+        :'<p class="small">To cancel auto-renewal, email hello@realzodiactest.com with subject "Cancel Pro" at least 24 hours before renewal; access continues to the end of the paid period.</p>')+
+      '<p><a class="btn ghost" href="/api/auth/logout">Sign out</a></p></div>'+
+      '<div class="card"><h2>Saved charts</h2><div data-charts>Loading…</div></div>'+
+      '<div class="card"><h2>My reports</h2><div data-reports>Loading…</div>'+
+      '<p class="small">Bought a Full Report as a guest? Open its report link and claim it into this account.</p></div>';
+    out.innerHTML=html;
+    fetch("/api/charts").then(function(r){return r.json();}).then(function(j){
+      var el=out.querySelector("[data-charts]");
+      if(!j.charts||!j.charts.length){el.innerHTML='<p>No saved charts yet. Calculate one on the <a href="/birth-chart-calculator/">birth chart calculator</a> and save it (Pro).</p>';return;}
+      el.innerHTML=j.charts.map(function(c){
+        var ch=c.chart||{};
+        return '<p><strong>'+esc(ch.sun||"?")+' Sun · '+esc(ch.moon||"?")+' Moon'+(ch.rising?' · '+esc(ch.rising)+' Rising':"")+'</strong> <span class="small">saved '+esc((c.saved_at||"").slice(0,10))+'</span> '+
+        '<button class="btn ghost" data-del-chart="'+esc(c.id)+'" style="padding:4px 12px;min-height:34px">Delete</button></p>';
+      }).join("");
+      el.querySelectorAll("[data-del-chart]").forEach(function(b){
+        b.addEventListener("click",function(){
+          fetch("/api/charts?id="+encodeURIComponent(b.getAttribute("data-del-chart")),{method:"DELETE"}).then(function(){location.reload();});
+        });
+      });
+    }).catch(function(){});
+    fetch("/api/report").then(function(r){return r.json();}).then(function(j){
+      var el=out.querySelector("[data-reports]");
+      if(!j.reports||!j.reports.length){el.innerHTML='<p>No reports yet. The <a href="/pricing/">Full Report ($6.99 one-time)</a> bundles compatibility, chart, and city deep readings.</p>';return;}
+      el.innerHTML=j.reports.map(function(r){
+        return '<p><a href="/report/?token='+encodeURIComponent(r.token)+'">Full Report</a> <span class="small">'+esc(r.status)+(r.paid_at?' · '+esc(r.paid_at.slice(0,10)):"")+"</span></p>";
+      }).join("");
+    }).catch(function(){});
+  });
+})();
+</script>
+</main>
+<section class="hub wrap" aria-label="Site directory"><div class="cols">
+<div><h3>Compatibility</h3><a href="/zodiac-compatibility/">Zodiac compatibility test</a><a href="/compatibility/aries/">♈ Aries compatibility</a><a href="/compatibility/taurus/">♉ Taurus compatibility</a><a href="/compatibility/gemini/">♊ Gemini compatibility</a><a href="/compatibility/cancer/">♋ Cancer compatibility</a><a href="/compatibility/leo/">♌ Leo compatibility</a><a href="/compatibility/virgo/">♍ Virgo compatibility</a><a href="/compatibility/libra/">♎ Libra compatibility</a><a href="/compatibility/scorpio/">♏ Scorpio compatibility</a><a href="/compatibility/sagittarius/">♐ Sagittarius compatibility</a><a href="/compatibility/capricorn/">♑ Capricorn compatibility</a><a href="/compatibility/aquarius/">♒ Aquarius compatibility</a><a href="/compatibility/pisces/">♓ Pisces compatibility</a></div>
+<div><h3>Calculators</h3><a href="/tools/">All astrology calculators</a><a href="/birth-chart-calculator/">Birth chart calculator</a><a href="/big-three-calculator/">Big Three calculator</a><a href="/rising-sign-calculator/">Rising sign calculator</a><a href="/moon-sign-calculator/">Moon sign calculator</a><a href="/zodiac-sign-calculator/">Zodiac sign calculator</a><a href="/real-zodiac-test/">Real zodiac test</a><a href="/daily-horoscope/">Daily horoscope</a></div>
+<div><h3>City Match</h3><a href="/zodiac-city-match/">Cosmic City Match quiz</a><a href="/aries-city/">Best city for Aries</a><a href="/taurus-city/">Best city for Taurus</a><a href="/gemini-city/">Best city for Gemini</a><a href="/cancer-city/">Best city for Cancer</a><a href="/leo-city/">Best city for Leo</a><a href="/virgo-city/">Best city for Virgo</a><a href="/libra-city/">Best city for Libra</a><a href="/scorpio-city/">Best city for Scorpio</a><a href="/sagittarius-city/">Best city for Sagittarius</a><a href="/capricorn-city/">Best city for Capricorn</a><a href="/aquarius-city/">Best city for Aquarius</a><a href="/pisces-city/">Best city for Pisces</a></div>
+<div><h3>Signs</h3><a href="/compatibility/aries-aries/">♈ Aries (Mar 21 – Apr 19)</a><a href="/compatibility/taurus-taurus/">♉ Taurus (Apr 20 – May 20)</a><a href="/compatibility/gemini-gemini/">♊ Gemini (May 21 – Jun 20)</a><a href="/compatibility/cancer-cancer/">♋ Cancer (Jun 21 – Jul 22)</a><a href="/compatibility/leo-leo/">♌ Leo (Jul 23 – Aug 22)</a><a href="/compatibility/virgo-virgo/">♍ Virgo (Aug 23 – Sep 22)</a><a href="/compatibility/libra-libra/">♎ Libra (Sep 23 – Oct 22)</a><a href="/compatibility/scorpio-scorpio/">♏ Scorpio (Oct 23 – Nov 21)</a><a href="/compatibility/sagittarius-sagittarius/">♐ Sagittarius (Nov 22 – Dec 21)</a><a href="/compatibility/capricorn-capricorn/">♑ Capricorn (Dec 22 – Jan 19)</a><a href="/compatibility/aquarius-aquarius/">♒ Aquarius (Jan 20 – Feb 18)</a><a href="/compatibility/pisces-pisces/">♓ Pisces (Feb 19 – Mar 20)</a></div>
+<div><h3>Company</h3><a href="/pricing/">Pricing</a><a href="/about/">About &amp; method</a><a href="/contact/">Contact</a><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a><a href="/refund-policy/">Refund Policy</a><a href="mailto:hello@realzodiactest.com">hello@realzodiactest.com</a></div>
+</div></section>
+<footer class="site"><div class="wrap">
+<p>© 2026 RealZodiacTest · <a href="mailto:hello@realzodiactest.com">hello@realzodiactest.com</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund-policy/">Refunds</a></p>
+<p>RealZodiacTest is for entertainment. Compatibility scores use a traditional element model; birth charts use a real astronomical ephemeris (Astronomy Engine, MIT) with whole-sign houses. Nothing here is medical, financial, or relationship advice, and no prediction is guaranteed.</p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

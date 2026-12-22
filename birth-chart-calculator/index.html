@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birth Chart Calculator — Free Natal Chart with Big Three | RealZodiacTest</title>
+<meta name="description" content="Free birth chart (natal chart) calculator: real ephemeris planet placements, Big Three, chart wheel, whole-sign houses and aspects. Calculated in your browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://realzodiactest.com/birth-chart-calculator/">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RealZodiacTest">
+<meta property="og:title" content="Birth Chart Calculator — Free Natal Chart with Big Three | RealZodiacTest">
+<meta property="og:description" content="Free birth chart (natal chart) calculator: real ephemeris planet placements, Big Three, chart wheel, whole-sign houses and aspects. Calculated in your browser.">
+<meta property="og:url" content="https://realzodiactest.com/birth-chart-calculator/">
+<meta property="og:image" content="https://realzodiactest.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7CVX1D4PLB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7CVX1D4PLB');</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zk6jgonxhs");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do I need for a birth chart?", "acceptedAnswer": {"@type": "Answer", "text": "Your birth date, birth time, and birthplace. The date fixes the Sun and slower planets; the time and place fix the Moon's exact degree, the Ascendant (Rising sign), and the houses. Without a birth time we still calculate all planet placements and say plainly that the Rising sign cannot be known — we never guess it."}}, {"@type": "Question", "name": "How accurate is this birth chart calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Positions come from Astronomy Engine (MIT), an ephemeris based on VSOP87 and NOVAS models with accuracy around an arcminute — far finer than the 30° width of a sign. Birth times are converted with your birthplace's real time-zone rules, including historical daylight saving. We use whole-sign houses and the tropical zodiac, and say so on the chart."}}, {"@type": "Question", "name": "Is my birth data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculation runs in your browser and your birth data stays on your device. It is only stored if you sign in and explicitly save a chart archive (a Pro feature), or buy a Full Report that includes your chart reading."}}, {"@type": "Question", "name": "What is the difference between a birth chart and a natal chart?", "acceptedAnswer": {"@type": "Answer", "text": "None — they are the same thing. 'Natal chart' is the traditional term; 'birth chart' is the plain-English one. This calculator covers both searches with one tool."}}]}</script>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="site"><div class="nav">
+<a class="logo" href="/">✦ Real<span>ZodiacTest</span></a>
+<nav class="main" aria-label="Main">
+<a href="/zodiac-compatibility/">Compatibility</a>
+<a href="/birth-chart-calculator/">Birth Chart</a>
+<a href="/zodiac-city-match/">City Match</a>
+</nav>
+<div class="nav-right"><a class="pricing" href="/pricing/">Pricing</a><span id="accountSlot"></span></div>
+</div></header>
+<main class="wrap">
+<h1>Birth Chart Calculator — Your Natal Chart, Calculated for Real</h1>
+<p class="sub">Enter your birth date, time, and place. We compute the true positions of the Sun, Moon, and planets from an astronomical ephemeris — in your browser, nothing uploaded.</p>
+<div class="tool">
+<form data-chart-form="birth">
+<div class="grid2">
+<div><label>Birth date</label><input type="date" data-birth-date required></div>
+<div><label>Birth time (exact, if you know it)</label><input type="time" data-birth-time></div>
+</div>
+<div><label>Birthplace (start typing, then pick your city)</label>
+<input type="text" data-city-input placeholder="e.g. New York, London, Sydney" autocomplete="off">
+<p class="small"><a href="#" data-manual-toggle>City not listed? Enter coordinates manually</a></p>
+<div data-manual hidden>
+<div class="grid2"><div><label>Latitude (-90 to 90)</label><input type="number" step="0.001" data-lat placeholder="40.713"></div>
+<div><label>Longitude (-180 to 180)</label><input type="number" step="0.001" data-lon placeholder="-74.006"></div></div>
+<label>Time zone (IANA name)</label><input type="text" data-tz placeholder="America/New_York">
+</div></div>
+<p><button class="btn" type="submit">Calculate my birth chart — free</button></p>
+<p class="small">Calculated in your browser from a real ephemeris — your birth data is not uploaded.</p>
+</form>
+<div class="result" data-chart-out aria-live="polite"></div>
+</div>
+<h2>What you get, free</h2>
+<p>Your Big Three (Sun, Moon, Rising) with degrees and plain-English readings; every planet's sign, degree, element, and whole-sign house; the chart wheel; and your major aspects (conjunction, sextile, square, trine, opposition) with orbs. Calculation is never paywalled — that is the industry standard and ours.</p>
+<p>The <strong>deep reading</strong> — planet-by-planet interpretation, Big Three combination, and what to do with it — is included in Pro (Monthly $4.99/month with 3 chart archives, Yearly $39/year with 10) and in the one-time Full Report ($6.99), which also includes your compatibility deep reading and city Top 5.</p>
+<h2>Why birth time and place matter</h2>
+<p>The Ascendant moves through a whole sign roughly every two hours, and the Moon changes sign every two and a half days. A chart cast for noon in the wrong time zone can put both in the wrong sign — which is why this calculator asks for your birthplace, converts with real historical time-zone rules (daylight saving included), and refuses to invent a Rising sign when the time is unknown.</p>
+<h2>Method, honestly stated</h2>
+<p>Tropical zodiac, whole-sign houses, geocentric ecliptic longitudes from Astronomy Engine (MIT licence; VSOP87/NOVAS, about ±1 arcminute). Birthplace data covers 3,000+ cities (GeoNames, CC BY) with a manual-coordinates fallback. Astrology itself is a symbolic tradition, not a science — we calculate the astronomy precisely and label the interpretation as entertainment.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What do I need for a birth chart?</summary><p>Your birth date, birth time, and birthplace. The date fixes the Sun and slower planets; the time and place fix the Moon's exact degree, the Ascendant (Rising sign), and the houses. Without a birth time we still calculate all planet placements and say plainly that the Rising sign cannot be known — we never guess it.</p></details><details><summary>How accurate is this birth chart calculator?</summary><p>Positions come from Astronomy Engine (MIT), an ephemeris based on VSOP87 and NOVAS models with accuracy around an arcminute — far finer than the 30° width of a sign. Birth times are converted with your birthplace's real time-zone rules, including historical daylight saving. We use whole-sign houses and the tropical zodiac, and say so on the chart.</p></details><details><summary>Is my birth data uploaded?</summary><p>No. The calculation runs in your browser and your birth data stays on your device. It is only stored if you sign in and explicitly save a chart archive (a Pro feature), or buy a Full Report that includes your chart reading.</p></details><details><summary>What is the difference between a birth chart and a natal chart?</summary><p>None — they are the same thing. 'Natal chart' is the traditional term; 'birth chart' is the plain-English one. This calculator covers both searches with one tool.</p></details></section>
+</main>
+<section class="hub wrap" aria-label="Site directory"><div class="cols">
+<div><h3>Compatibility</h3><a href="/zodiac-compatibility/">Zodiac compatibility test</a><a href="/compatibility/aries/">♈ Aries compatibility</a><a href="/compatibility/taurus/">♉ Taurus compatibility</a><a href="/compatibility/gemini/">♊ Gemini compatibility</a><a href="/compatibility/cancer/">♋ Cancer compatibility</a><a href="/compatibility/leo/">♌ Leo compatibility</a><a href="/compatibility/virgo/">♍ Virgo compatibility</a><a href="/compatibility/libra/">♎ Libra compatibility</a><a href="/compatibility/scorpio/">♏ Scorpio compatibility</a><a href="/compatibility/sagittarius/">♐ Sagittarius compatibility</a><a href="/compatibility/capricorn/">♑ Capricorn compatibility</a><a href="/compatibility/aquarius/">♒ Aquarius compatibility</a><a href="/compatibility/pisces/">♓ Pisces compatibility</a></div>
+<div><h3>Calculators</h3><a href="/tools/">All astrology calculators</a><a href="/birth-chart-calculator/">Birth chart calculator</a><a href="/big-three-calculator/">Big Three calculator</a><a href="/rising-sign-calculator/">Rising sign calculator</a><a href="/moon-sign-calculator/">Moon sign calculator</a><a href="/zodiac-sign-calculator/">Zodiac sign calculator</a><a href="/real-zodiac-test/">Real zodiac test</a><a href="/daily-horoscope/">Daily horoscope</a></div>
+<div><h3>City Match</h3><a href="/zodiac-city-match/">Cosmic City Match quiz</a><a href="/aries-city/">Best city for Aries</a><a href="/taurus-city/">Best city for Taurus</a><a href="/gemini-city/">Best city for Gemini</a><a href="/cancer-city/">Best city for Cancer</a><a href="/leo-city/">Best city for Leo</a><a href="/virgo-city/">Best city for Virgo</a><a href="/libra-city/">Best city for Libra</a><a href="/scorpio-city/">Best city for Scorpio</a><a href="/sagittarius-city/">Best city for Sagittarius</a><a href="/capricorn-city/">Best city for Capricorn</a><a href="/aquarius-city/">Best city for Aquarius</a><a href="/pisces-city/">Best city for Pisces</a></div>
+<div><h3>Signs</h3><a href="/compatibility/aries-aries/">♈ Aries (Mar 21 – Apr 19)</a><a href="/compatibility/taurus-taurus/">♉ Taurus (Apr 20 – May 20)</a><a href="/compatibility/gemini-gemini/">♊ Gemini (May 21 – Jun 20)</a><a href="/compatibility/cancer-cancer/">♋ Cancer (Jun 21 – Jul 22)</a><a href="/compatibility/leo-leo/">♌ Leo (Jul 23 – Aug 22)</a><a href="/compatibility/virgo-virgo/">♍ Virgo (Aug 23 – Sep 22)</a><a href="/compatibility/libra-libra/">♎ Libra (Sep 23 – Oct 22)</a><a href="/compatibility/scorpio-scorpio/">♏ Scorpio (Oct 23 – Nov 21)</a><a href="/compatibility/sagittarius-sagittarius/">♐ Sagittarius (Nov 22 – Dec 21)</a><a href="/compatibility/capricorn-capricorn/">♑ Capricorn (Dec 22 – Jan 19)</a><a href="/compatibility/aquarius-aquarius/">♒ Aquarius (Jan 20 – Feb 18)</a><a href="/compatibility/pisces-pisces/">♓ Pisces (Feb 19 – Mar 20)</a></div>
+<div><h3>Company</h3><a href="/pricing/">Pricing</a><a href="/about/">About &amp; method</a><a href="/contact/">Contact</a><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a><a href="/refund-policy/">Refund Policy</a><a href="mailto:hello@realzodiactest.com">hello@realzodiactest.com</a></div>
+</div></section>
+<footer class="site"><div class="wrap">
+<p>© 2026 RealZodiacTest · <a href="mailto:hello@realzodiactest.com">hello@realzodiactest.com</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund-policy/">Refunds</a></p>
+<p>RealZodiacTest is for entertainment. Compatibility scores use a traditional element model; birth charts use a real astronomical ephemeris (Astronomy Engine, MIT) with whole-sign houses. Nothing here is medical, financial, or relationship advice, and no prediction is guaranteed.</p>
+</div></footer>
+<script src="/assets/app.js" defer></script><script src="/assets/astronomy.browser.min.js" defer></script><script src="/assets/astro.js" defer></script>
+</body>
+</html>
