@@ -32,6 +32,16 @@ ADMIN_SETUP_TOKEN was rotated (value not recorded) to run setup.
 Sandbox checkout NOT yet done: test checkout is owner-only and requires
 Google login first, so OAuth client must precede it. Do not resubmit
 admin-setup product creation (idempotent; products exist).
+UPDATE 2026-12-22 11:36 CST: GOOGLE_CLIENT_ID
+279036555893-vf6p4rmj8m7qidkne0uptrksvarc0jsn.apps.googleusercontent.com
+written to wrangler.toml, GOOGLE_CLIENT_SECRET already saved in Pages
+production; redeployed (f33269e9). /api/pay/status now
+sign_in_ready=true, ready=true, environment=test; login start 302 to
+Google with correct client_id + redirect_uri
+https://realzodiactest.com/api/auth/google/callback. Remaining are
+browser steps: OAuth consent publish/test users, sandbox monthly
+checkout + entitlement check, hello@ Email Routing (API token 403,
+dashboard only), GSC/Bing sitemap submission.
 
 Remaining (browser / Alexander paste, secrets page-to-page only):
 1. Waffo: confirm store for realzodiactest.com, note STO_ id; copy
