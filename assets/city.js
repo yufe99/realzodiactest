@@ -111,7 +111,7 @@ function renderResults(){
     .then(function(res2){
       if(res2.ok&&res2.j.checkout_url){location.href=res2.j.checkout_url;return;}
       buyBtn.disabled=false;buyBtn.textContent="Get the Full Report — $6.99";
-      out.querySelector("[data-checkout-msg]").innerHTML='<div class="notice">Paid checkout is being finalised and opens shortly. Your free #1 match above is saved on this device. Questions: hello@realzodiactest.com</div>';
+      out.querySelector("[data-checkout-msg]").innerHTML='<div class="notice">Checkout could not be opened just now — please try again in a moment. Your free #1 match above is saved on this device. Questions: hello@realzodiactest.com</div>';
     }).catch(function(){buyBtn.disabled=false;});
   });
   var proBtn=out.querySelector("[data-city-pro]");
