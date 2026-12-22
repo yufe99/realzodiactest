@@ -48,3 +48,18 @@ Remaining (browser / Alexander paste, secrets page-to-page only):
 6. After approval: WAFFO_ENVIRONMENT=prod, WAFFO_STORE_ID var,
    prod private key secret (check whether legacy key is prod),
    admin-setup again, verify ready mode=live, delist old $3.99 product.
+
+Deployed 2026-12-22: preview https://729e1108.zodiac-test.pages.dev,
+production https://realzodiactest.com (deployment 3ed9044c), 119
+sitemap pages all 200, GA4 G-7CVX1D4PLB + Clarity zk6jgonxhs on every
+page, www 301 to apex, reverse compatibility pairs 301.
+SESSION_SECRET + ADMIN_SETUP_TOKEN set via secret put (production +
+preview); legacy WAFFO_PRIVATE_KEY secret still bound (verified in
+project config, value never read). /api/pay/status: environment=test,
+keysBound=false, ready=false, sign_in_ready=false — honest setup state
+until the test key + store ID + Google client above are provided.
+GitHub public repo yufe99/realzodiactest pushed (152 files).
+hello@ Email Routing: API token has no email-routing scope (403);
+needs Cloudflare dashboard. IndexNow submission timed out / approval
+not answered — not retried; GSC/Bing sitemap submission is for the
+signed-in browser.
