@@ -20,8 +20,18 @@ Backend: functions/_lib/api.js + deep.js, KV PAYMENTS_KV
 State 2026-12-22 (phase 1 build): WAFFO_ENVIRONMENT=test in
 wrangler.toml. Legacy prod WAFFO_PRIVATE_KEY + WAFFO_MERCHANT_ID were
 already bound for the old $3.99 product (PROD_1EaMkK2YuItcmh2KRXGE5U);
-new code no longer sells it. Test products are created by admin-setup
-once WAFFO_TEST_PRIVATE_KEY (secret) + store ID are provided.
+new code no longer sells it.
+UPDATE 2026-12-22 11:31 CST: WAFFO_TEST_PRIVATE_KEY saved by Alexander,
+redeployed (78bef916, then 97bc9cd9, 3a9d38f1), admin-setup run with
+store STO_323Esix86uhhgeiFSEFvCK: created test monthly
+PROD_7XRCX1vAiPb6yAdE5wIXP2 $4.99, yearly PROD_4kptnSYVBgHHL0Fsbymo9C
+$39, report PROD_5GdUx0EZa7zWEVTc7ccBtT $6.99, webhook registered
+(10 events). /api/pay/status: keysBound=true, ready=true,
+environment=test, mode=test, sign_in_ready=false (Google OAuth pending).
+ADMIN_SETUP_TOKEN was rotated (value not recorded) to run setup.
+Sandbox checkout NOT yet done: test checkout is owner-only and requires
+Google login first, so OAuth client must precede it. Do not resubmit
+admin-setup product creation (idempotent; products exist).
 
 Remaining (browser / Alexander paste, secrets page-to-page only):
 1. Waffo: confirm store for realzodiactest.com, note STO_ id; copy
