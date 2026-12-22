@@ -104,7 +104,7 @@ function bindDeep(root){
         if(res.j.error==="pro_required"||res.j.error==="quota_exceeded"){
           out.innerHTML='<div class="notice">'+(res.j.error==="quota_exceeded"?"You have used this month's deep-reading allowance. ":"")+
           'Unlock deep readings with <a href="/pricing/">Pro Monthly $4.99/month, Pro Yearly $39/year, or the one-time Full Report $6.99</a>.</div>';return;}
-        out.innerHTML='<div class="notice">Deep reading is being finalised — checkout opens shortly. The free score above is fully yours. Questions: <a href="mailto:hello@realzodiactest.com">hello@realzodiactest.com</a></div>';
+        out.innerHTML='<div class="notice">Deep reading could not be loaded just now — please try again in a moment. The free score above is fully yours. Questions: <a href="mailto:hello@realzodiactest.com">hello@realzodiactest.com</a></div>';
       }).catch(function(){btn.disabled=false;btn.textContent="Deep reading (Pro / Report)";
         out.innerHTML='<div class="notice err">Network error — please try again.</div>';});
     });
@@ -160,10 +160,10 @@ document.querySelectorAll("[data-plan]").forEach(function(btn){
       var text=res.j.error==="auth_required"
         ? 'Please <a href="/api/auth/google/start?returnTo=/pricing/">sign in with Google</a> first — your plan is attached to your account.'
         : res.j.error==="test_mode_owner_only"
-        ? "Paid checkout is in final testing and opens to everyone shortly. Free tools are fully open meanwhile."
-        : "Paid checkout is being finalised and opens shortly. Free tools are fully open meanwhile. Questions: hello@realzodiactest.com";
+        ? "Checkout could not be opened just now — please try again in a moment. Free tools are fully open meanwhile."
+        : "Checkout could not be opened just now — please try again in a moment. Free tools are fully open meanwhile. Questions: hello@realzodiactest.com";
       if(msg){msg.innerHTML='<div class="notice">'+text+"</div>";msg.scrollIntoView({behavior:"smooth",block:"center"});}
-      else alert("Paid checkout is being finalised and opens shortly.");
+      else alert("Checkout could not be opened just now — please try again in a moment.");
     }).catch(function(){btn.disabled=false;btn.textContent=orig;alert("Network error — please try again.");});
   });
 });
