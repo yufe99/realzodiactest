@@ -7,7 +7,7 @@ and daily horoscope. Live: https://realzodiactest.com
 - Free: unlimited compatibility scores, Big Three + full placements,
   city quiz #1 match, Sun-sign daily horoscope.
 - Full Report $6.99 one-time: compatibility + chart + city Top 5 deep readings.
-- Pro Monthly $4.99/month · Pro Yearly $39/year (best value).
+- Pro Monthly $9.99/month · Pro Yearly $39/year (best value).
 - Entertainment only. Birth charts computed in-browser (Astronomy Engine, MIT).
 
 ## Build & deploy
