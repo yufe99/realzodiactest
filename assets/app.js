@@ -100,10 +100,10 @@ function bindDeep(root){
       .then(function(res){
         btn.disabled=false; btn.textContent="Deep reading (Pro / Report)";
         if(res.ok&&res.j.html){out.innerHTML='<div class="card">'+res.j.html+'</div>';return;}
-        if(res.j.error==="auth_required"){out.innerHTML='<div class="notice">Deep readings are a Pro feature. <a href="/api/auth/google/start?returnTo='+encodeURIComponent(location.pathname)+'">Sign in with Google</a>, then choose Pro Monthly $4.99, Pro Yearly $39, or the one-time Full Report $6.99 on the <a href="/pricing/">pricing page</a>.</div>';return;}
+        if(res.j.error==="auth_required"){out.innerHTML='<div class="notice">Deep readings are a Pro feature. <a href="/api/auth/google/start?returnTo='+encodeURIComponent(location.pathname)+'">Sign in with Google</a>, then choose Pro Monthly $9.99, Pro Yearly $39, or the one-time Full Report $6.99 on the <a href="/pricing/">pricing page</a>.</div>';return;}
         if(res.j.error==="pro_required"||res.j.error==="quota_exceeded"){
           out.innerHTML='<div class="notice">'+(res.j.error==="quota_exceeded"?"You have used this month's deep-reading allowance. ":"")+
-          'Unlock deep readings with <a href="/pricing/">Pro Monthly $4.99/month, Pro Yearly $39/year, or the one-time Full Report $6.99</a>.</div>';return;}
+          'Unlock deep readings with <a href="/pricing/">Pro Monthly $9.99/month, Pro Yearly $39/year, or the one-time Full Report $6.99</a>.</div>';return;}
         out.innerHTML='<div class="notice">Deep reading could not be loaded just now — please try again in a moment. The free score above is fully yours. Questions: <a href="mailto:hello@realzodiactest.com">hello@realzodiactest.com</a></div>';
       }).catch(function(){btn.disabled=false;btn.textContent="Deep reading (Pro / Report)";
         out.innerHTML='<div class="notice err">Network error — please try again.</div>';});
