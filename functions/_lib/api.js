@@ -16,7 +16,7 @@
 // full placements, city quiz Top 1, Sun-sign daily horoscope.
 // Full Report $6.99 one-time: one report with compatibility deep reading
 // + chart deep reading + city Top 5, permanently viewable by token/account.
-// Pro Monthly $4.99/mo: 30 compat deep readings/mo, 3 chart archives,
+// Pro Monthly $9.99/mo: 30 compat deep readings/mo, 3 chart archives,
 // 3 full city reports/mo, personalised daily horoscope, save 10 reports.
 // Pro Yearly $39/yr best value: 300 compat deep readings/mo, 10 chart
 // archives, unlimited city reports (fair use 100/mo), personalised daily
@@ -383,7 +383,7 @@ function waffoMode(env) {
   };
 }
 const WAFFO_PRODUCTS = {
-  monthly: { name: "RealZodiacTest Pro — monthly", amount: "4.99", billingPeriod: "monthly", days: 31, kind: "subscription",
+  monthly: { name: "RealZodiacTest Pro — monthly", amount: "9.99", billingPeriod: "monthly", days: 31, kind: "subscription",
     description: "Pro Monthly: 30 compatibility deep readings/month, 3 birth-chart archives, 3 full city reports/month, personalised daily horoscope, save 10 reports. Auto-renews monthly; cancel by emailing hello@realzodiactest.com with subject Cancel Pro at least 24 hours before renewal. Entertainment only." },
   yearly: { name: "RealZodiacTest Pro — yearly", amount: "39.00", billingPeriod: "yearly", days: 366, kind: "subscription",
     description: "Pro Yearly (best value): 300 compatibility deep readings/month, 10 birth-chart archives, unlimited full city reports (fair use 100/month), personalised daily horoscope plus 1 annual outlook report/year, save 100 reports, priority support. Auto-renews yearly; cancel by emailing hello@realzodiactest.com with subject Cancel Pro at least 24 hours before renewal. Entertainment only." },
@@ -430,7 +430,7 @@ const unwrap = (e) => (e && typeof e === "object" ? (e.data && typeof e.data ===
 
 async function isAdmin(request, env) {
   const token = request.headers.get("x-admin-token") || "";
-  if (env.ADMIN_SETUP_TOKEN && token && token === env.ADMIN_SETUP_TOKEN) return true;
+  if (env.ADMIN_SETUP_TOKEN && token && token.trim() === String(env.ADMIN_SETUP_TOKEN).trim()) return true;
   const session = await readSession(request, env);
   return Boolean(session && session.email.toLowerCase() === WAFFO_OWNER);
 }
@@ -445,8 +445,11 @@ async function waffoAdminSetup(request, env, url) {
   if (!storeId) return json({ ok: false, error: "store_id_required", environment: mode.environment, hint: `Set ${mode.storeIdName} var, or call /api/waffo/admin-setup?storeId=STO_xxx as owner.` }, 503);
   const products = { ...(existing.products || {}) };
   const createdNow = [];
+  const recreate = new Set((url.searchParams.get("recreate") || "").split(",").map((x) => x.trim()).filter(Boolean));
+  const replaced = {};
   for (const [planKey, plan] of Object.entries(WAFFO_PRODUCTS)) {
-    if (products[planKey]) continue;
+    if (products[planKey] && !recreate.has(planKey)) continue;
+    if (products[planKey]) replaced[planKey] = products[planKey];
     const successUrl = planKey === "report" ? `${SITE_ORIGIN}/report/?pending=1` : `${SITE_ORIGIN}${PRICING_PATH}?waffo_success=1`;
     const created = plan.kind === "onetime"
       ? await waffoPost(env, "/v1/actions/onetime-product/create-product", {
@@ -474,7 +477,7 @@ async function waffoAdminSetup(request, env, url) {
     webhookRegistered = true;
   }
   const setup = {
-    store_id: storeId, products,
+    store_id: storeId, products, replaced_products: { ...(existing.replaced_products || {}), ...replaced },
     ready: Boolean(products.monthly && products.yearly && products.report),
     webhook_url: WAFFO_WEBHOOK_URL, webhook_registered: webhookRegistered,
     webhook_events_v: 2, webhook_events: WAFFO_WEBHOOK_EVENTS,
