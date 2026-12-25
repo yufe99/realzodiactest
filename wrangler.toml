@@ -14,7 +14,7 @@ compatibility_date = "2026-12-01"
 # Store ID may also be passed once as
 # /api/waffo/admin-setup?storeId=STO_xxx by the signed-in owner
 # (or with the x-admin-token header).
-# Offer: Free tools; Full Report $6.99 one-time; Pro Monthly $4.99/mo;
+# Offer: Free tools; Full Report $6.99 one-time; Pro Monthly $9.99/mo;
 # Pro Yearly $39/yr. Canonical in functions/_lib/api.js + site copy.
 WAFFO_ENVIRONMENT = "prod"
 WAFFO_STORE_ID = "STO_4XqyUrzQTUOFQTmXCAlr7A"
