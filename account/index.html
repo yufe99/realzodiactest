@@ -58,7 +58,7 @@
       return;
     }
     var tier=me.tier||"free",lim=me.limits||{},use=me.usage||{};
-    var planName=tier==="yearly"?"Pro Yearly — $39/year":tier==="monthly"?"Pro Monthly — $4.99/month":"Free";
+    var planName=tier==="yearly"?"Pro Yearly — $39/year":tier==="monthly"?"Pro Monthly — $9.99/month":"Free";
     var html='<div class="card"><h2>'+esc(me.name||me.email)+'</h2><p>'+esc(me.email)+'</p>'+
       '<p><strong>Plan:</strong> '+planName+(me.pro_until_iso?' · renews/expires '+esc(me.pro_until_iso.slice(0,10)):"")+"</p>"+
       '<table><tr><th>Feature</th><th>Used</th><th>Allowance</th></tr>'+
