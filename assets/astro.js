@@ -251,7 +251,7 @@ document.querySelectorAll("[data-chart-form]").forEach(function(form){
       .then(function(res){
         deepBtn.disabled=false;deepBtn.textContent="Deep chart reading (Pro / Report)";
         if(res.ok&&res.j.html){dout.innerHTML='<div class="card">'+res.j.html+"</div>";return;}
-        dout.innerHTML='<div class="notice">Deep chart readings are included in <a href="/pricing/">Pro Monthly $4.99/month (3 chart archives), Pro Yearly $39/year (10 archives), or the one-time Full Report $6.99</a>. '+
+        dout.innerHTML='<div class="notice">Deep chart readings are included in <a href="/pricing/">Pro Monthly $9.99/month (3 chart archives), Pro Yearly $39/year (10 archives), or the one-time Full Report $6.99</a>. '+
           (res.j.error==="auth_required"?'<a href="/api/auth/google/start?returnTo='+encodeURIComponent(location.pathname)+'">Sign in with Google</a> first.':"")+"</div>";
       }).catch(function(){deepBtn.disabled=false;dout.innerHTML='<div class="notice err">Network error — please try again.</div>';});
     });
@@ -266,7 +266,7 @@ document.querySelectorAll("[data-chart-form]").forEach(function(form){
         if(res.ok){dout.innerHTML='<div class="notice ok">Saved. See it any time on your <a href="/account/">account page</a>.</div>';return;}
         dout.innerHTML='<div class="notice">'+(res.j.error==="auth_required"
           ?'<a href="/api/auth/google/start?returnTo='+encodeURIComponent(location.pathname)+'">Sign in with Google</a> to save charts to your account. Pro Monthly saves 3 chart archives, Pro Yearly 10.'
-          :"Chart archives are a Pro feature: <a href=\"/pricing/\">Pro Monthly $4.99/month (3 archives) or Pro Yearly $39/year (10 archives)</a>.")+"</div>";
+          :"Chart archives are a Pro feature: <a href=\"/pricing/\">Pro Monthly $9.99/month (3 archives) or Pro Yearly $39/year (10 archives)</a>.")+"</div>";
       }).catch(function(){saveBtn.disabled=false;});
     });
   }
@@ -307,7 +307,7 @@ document.querySelectorAll("[data-daily]").forEach(function(box){
       .then(function(res){
         btn.disabled=false;
         if(res.ok&&res.j.html){dout.innerHTML='<div class="card">'+res.j.html+"</div>";return;}
-        dout.innerHTML='<div class="notice">Personalised daily horoscopes are a Pro feature: <a href="/pricing/">Pro Monthly $4.99/month or Pro Yearly $39/year</a>.'+
+        dout.innerHTML='<div class="notice">Personalised daily horoscopes are a Pro feature: <a href="/pricing/">Pro Monthly $9.99/month or Pro Yearly $39/year</a>.'+
           (res.j.error==="auth_required"?' <a href="/api/auth/google/start?returnTo=/daily-horoscope/">Sign in with Google</a> first.':"")+"</div>";
       }).catch(function(){btn.disabled=false;dout.innerHTML='<div class="notice err">Network error — please try again.</div>';});
     });
