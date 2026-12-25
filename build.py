@@ -22,8 +22,8 @@ CITY = json.load(open(os.path.join(ROOT, "city-quiz-data.json"), encoding="utf-8
 OFFER = {
     "free": "Free: unlimited compatibility scores with brief readings, your Big Three and full birth-chart placements, the city quiz with your #1 match, and the Sun-sign daily horoscope. No sign-up needed.",
     "report": "Full Report $6.99 one-time: one complete report with the compatibility deep reading, birth-chart deep reading, and your city Top 5 with six-dimension breakdown. No subscription, no auto-renewal; viewable permanently by report link or account.",
-    "monthly": "Pro Monthly $4.99/month: 30 compatibility deep readings/month, 3 birth-chart archives, 3 full city reports/month, personalised daily horoscope, save 10 reports.",
-    "yearly": "Pro Yearly $39/year (best value, save 35% vs monthly): 300 compatibility deep readings/month, 10 birth-chart archives, unlimited full city reports (fair use 100/month), personalised daily horoscope plus 1 annual outlook report/year, save 100 reports, priority support.",
+    "monthly": "Pro Monthly $9.99/month: 30 compatibility deep readings/month, 3 birth-chart archives, 3 full city reports/month, personalised daily horoscope, save 10 reports.",
+    "yearly": "Pro Yearly $39/year (best value, save 67% vs monthly): 300 compatibility deep readings/month, 10 birth-chart archives, unlimited full city reports (fair use 100/month), personalised daily horoscope plus 1 annual outlook report/year, save 100 reports, priority support.",
     "cancel": f"Subscriptions auto-renew. To cancel, email {HELLO} with the subject \"Cancel Pro\" at least 24 hours before renewal; access continues to the end of the paid period.",
     "refund": "14-day refund: within 14 days, a Full Report that has not been viewed or a subscription whose deep-reading features have not been used can be refunded in full; technical failures that prevent delivery are refunded at any time.",
 }
@@ -155,20 +155,20 @@ def chart_form(kind, need_time=True, need_place=True, cta="Calculate — free"):
 </div>"""
 
 def pricing_cards():
-    return f"""<div class="cards">
+    return f"""<div class="cards cards4">
 <div class="price-card"><h3>Free</h3><div class="price">$0</div>
 <ul><li>Unlimited compatibility scores + brief readings</li><li>Big Three + full birth-chart placements</li><li>City quiz — your #1 match revealed</li><li>Sun-sign daily horoscope</li><li>No sign-up needed</li></ul>
 <button class="btn ghost" data-plan="free">Start free</button></div>
-<div class="price-card"><h3>Pro Monthly</h3><div class="price">$4.99<small>/month</small></div>
+<div class="price-card"><h3>Full Report</h3><div class="price">$6.99<small> one-time</small></div>
+<ul><li>Compatibility deep reading for your pair</li><li>Birth-chart deep reading</li><li>City Top 5 with six-dimension breakdown</li><li>Permanent report link, no subscription</li><li>Claim into your account after signing in</li></ul>
+<button class="btn" data-plan="report">Get the Full Report — $6.99</button></div>
+<div class="price-card"><h3>Pro Monthly</h3><div class="price">$9.99<small>/month</small></div>
 <ul><li>30 compatibility deep readings/month</li><li>3 birth-chart archives</li><li>3 full city reports/month (Top 5 + breakdown)</li><li>Personalised daily horoscope</li><li>Save 10 reports</li></ul>
-<button class="btn" data-plan="monthly">Go Pro Monthly — $4.99</button></div>
-<div class="price-card best"><span class="badge">Best value · save 35%</span><h3>Pro Yearly</h3><div class="price">$39<small>/year</small></div>
+<button class="btn" data-plan="monthly">Go Pro Monthly — $9.99</button></div>
+<div class="price-card best"><span class="badge">Best value · save 67%</span><h3>Pro Yearly</h3><div class="price">$39<small>/year</small></div>
 <ul><li>300 compatibility deep readings/month</li><li>10 birth-chart archives</li><li>Unlimited full city reports (fair use 100/month)</li><li>Personalised daily horoscope + 1 annual outlook report/year</li><li>Save 100 reports · priority support</li></ul>
 <button class="btn" data-plan="yearly">Go Pro Yearly — $39</button></div>
 </div>
-<div class="card"><h3>Full Report — $6.99 one-time</h3>
-<p>One complete report, no subscription: the compatibility deep reading for your pair, your birth-chart deep reading, and your city Top 5 with the six-dimension breakdown. Viewable permanently by report link, or claim it into your account after signing in.</p>
-<p><button class="btn" data-plan="report">Get the Full Report — $6.99</button></p></div>
 <div data-checkout-msg></div>
 <p class="small">{OFFER['cancel']} {OFFER['refund']} Accounts and paid features are 18+. Entertainment only.</p>"""
 
@@ -299,7 +299,7 @@ def build_chart_pages():
 {chart_form("birth", cta="Calculate my birth chart — free")}
 <h2>What you get, free</h2>
 <p>Your Big Three (Sun, Moon, Rising) with degrees and plain-English readings; every planet's sign, degree, element, and whole-sign house; the chart wheel; and your major aspects (conjunction, sextile, square, trine, opposition) with orbs. Calculation is never paywalled — that is the industry standard and ours.</p>
-<p>The <strong>deep reading</strong> — planet-by-planet interpretation, Big Three combination, and what to do with it — is included in Pro (Monthly $4.99/month with 3 chart archives, Yearly $39/year with 10) and in the one-time Full Report ($6.99), which also includes your compatibility deep reading and city Top 5.</p>
+<p>The <strong>deep reading</strong> — planet-by-planet interpretation, Big Three combination, and what to do with it — is included in Pro (Monthly $9.99/month with 3 chart archives, Yearly $39/year with 10) and in the one-time Full Report ($6.99), which also includes your compatibility deep reading and city Top 5.</p>
 <h2>Why birth time and place matter</h2>
 <p>The Ascendant moves through a whole sign roughly every two hours, and the Moon changes sign every two and a half days. A chart cast for noon in the wrong time zone can put both in the wrong sign — which is why this calculator asks for your birthplace, converts with real historical time-zone rules (daylight saving included), and refuses to invent a Rising sign when the time is unknown.</p>
 <h2>Method, honestly stated</h2>
@@ -418,7 +418,7 @@ def build_chart_pages():
         ("How is this daily horoscope generated?",
          "From today's real Sun and Moon positions, computed in your browser with the same ephemeris as our birth charts. The free edition reads the transiting Sun's sector for your sign plus the Moon's sign and phase. It is deterministic — the same day and sign always produce the same text — and it is not written by a human astrologer or an AI chatbot."),
         ("What does the personalised horoscope add?",
-         "Pro reads today's transits against your own natal Big Three (Sun, Moon, Rising) instead of your Sun sign alone: which life sector is lit, how today's Moon aspects your natal Moon, and what to lean into. It is included in Pro Monthly ($4.99/month) and Pro Yearly ($39/year)."),
+         "Pro reads today's transits against your own natal Big Three (Sun, Moon, Rising) instead of your Sun sign alone: which life sector is lit, how today's Moon aspects your natal Moon, and what to lean into. It is included in Pro Monthly ($9.99/month) and Pro Yearly ($39/year)."),
         ("When does the horoscope update?",
          "Continuously — it is calculated from the current date and the Moon's current position whenever you open the page, so it can never be a stale, pre-written page."),
     ]
@@ -474,10 +474,10 @@ def build_pricing():
 <p class="sub">Calculation is always free. You pay for depth: deep readings, saved charts, full city rankings, and a horoscope that knows your chart.</p>
 {pricing_cards()}
 <h2>Which should you choose?</h2>
-<p><strong>Just curious about one pair, one chart, one move?</strong> The Full Report ($6.99 one-time) bundles all three deep readings into a single permanent report — no subscription to remember to cancel. <strong>Checking compatibility often, saving charts for family and friends, or wanting the personalised daily horoscope?</strong> Pro Monthly ($4.99/month) pays for itself in two deep readings. <strong>Here for the year?</strong> Pro Yearly ($39/year) is the best value: ten times the deep-reading allowance, unlimited city reports, and the annual outlook.</p>
+<p><strong>Just curious about one pair, one chart, one move?</strong> The Full Report ($6.99 one-time) bundles all three deep readings into a single permanent report — no subscription to remember to cancel. <strong>Checking compatibility often, saving charts for family and friends, or wanting the personalised daily horoscope?</strong> Pro Monthly ($9.99/month) pays for itself in two deep readings. <strong>Here for the year?</strong> Pro Yearly ($39/year) is the best value: ten times the deep-reading allowance, unlimited city reports, and the annual outlook.</p>
 {faq_html(faqs)}"""
-    page("/pricing/", "Pricing — Free, Full Report $6.99, Pro $4.99/mo or $39/yr | RealZodiacTest",
-         "RealZodiacTest pricing: free calculators, one-time Full Report $6.99, Pro Monthly $4.99/month, Pro Yearly $39/year best value. 14-day refund, cancel by email.",
+    page("/pricing/", "Pricing — Free, Full Report $6.99, Pro $9.99/mo or $39/yr | RealZodiacTest",
+         "RealZodiacTest pricing: free calculators, one-time Full Report $6.99, Pro Monthly $9.99/month, Pro Yearly $39/year best value. 14-day refund, cancel by email.",
          body, 0.9, schema=faq_schema(faqs))
 
 # ---------------------------------------------------------------- pair pages
@@ -713,7 +713,7 @@ def build_legal():
 <h2>10. Contact</h2>
 <p>Questions about these terms: <a href="mailto:{HELLO}">{HELLO}</a>.</p>"""
     page("/terms/", "Terms of Service | RealZodiacTest",
-         "RealZodiacTest terms: free tools, Full Report $6.99 one-time, Pro Monthly $4.99, Pro Yearly $39, auto-renewal and cancellation, 14-day refunds, 18+, entertainment only.",
+         "RealZodiacTest terms: free tools, Full Report $6.99 one-time, Pro Monthly $9.99, Pro Yearly $39, auto-renewal and cancellation, 14-day refunds, 18+, entertainment only.",
          body, 0.6)
 
     body = f"""<h1>Privacy Policy</h1>
@@ -744,7 +744,7 @@ def build_legal():
 <p>{OFFER['refund']}</p>
 <h2>Full Report ($6.99 one-time)</h2>
 <p>If the report has not been viewed, email <a href="mailto:{HELLO}">{HELLO}</a> within 14 days of purchase for a full refund. If a technical failure prevented delivery or viewing, we refund at any time or re-deliver the report — your choice.</p>
-<h2>Pro subscriptions ($4.99/month, $39/year)</h2>
+<h2>Pro subscriptions ($9.99/month, $39/year)</h2>
 <p>Within 14 days of a charge, if you have not used deep-reading features (compatibility deep readings, chart archives, full city reports, personalised horoscope) in that period, email us for a full refund of that charge. {OFFER['cancel']}</p>
 <h2>How refunds are paid</h2>
 <p>Refunds go to the original payment method via Waffo, typically within 5–10 business days after approval. Email <a href="mailto:{HELLO}">{HELLO}</a> from your account or order email so we can find the order quickly.</p>"""
@@ -773,7 +773,7 @@ def build_account_report():
       return;
     }}
     var tier=me.tier||"free",lim=me.limits||{{}},use=me.usage||{{}};
-    var planName=tier==="yearly"?"Pro Yearly — $39/year":tier==="monthly"?"Pro Monthly — $4.99/month":"Free";
+    var planName=tier==="yearly"?"Pro Yearly — $39/year":tier==="monthly"?"Pro Monthly — $9.99/month":"Free";
     var html='<div class="card"><h2>'+esc(me.name||me.email)+'</h2><p>'+esc(me.email)+'</p>'+
       '<p><strong>Plan:</strong> '+planName+(me.pro_until_iso?' · renews/expires '+esc(me.pro_until_iso.slice(0,10)):"")+"</p>"+
       '<table><tr><th>Feature</th><th>Used</th><th>Allowance</th></tr>'+
@@ -931,7 +931,7 @@ def main():
     manifest = {
         "name": "RealZodiacTest — Zodiac Compatibility & Birth Chart",
         "short_name": "RealZodiacTest",
-        "description": "Free zodiac compatibility test, birth chart calculator, Big Three, and zodiac city match. Full Report $6.99 one-time; Pro Monthly $4.99/month; Pro Yearly $39/year.",
+        "description": "Free zodiac compatibility test, birth chart calculator, Big Three, and zodiac city match. Full Report $6.99 one-time; Pro Monthly $9.99/month; Pro Yearly $39/year.",
         "start_url": "/", "display": "standalone",
         "background_color": "#050914", "theme_color": "#050914",
         "icons": [{"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
