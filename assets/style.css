@@ -53,17 +53,20 @@ th{color:var(--gold2);background:rgba(212,175,55,.07)}
 .matrix{font-size:13px}
 .matrix td,.matrix th{padding:6px 7px;text-align:center}
 .matrix a{text-decoration:none}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0}
-.cards4{grid-template-columns:repeat(4,1fr)}
-@media(max-width:1100px){.cards4{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:860px){.cards{grid-template-columns:1fr}.cards4{grid-template-columns:1fr}}
-.price-card{background:var(--card);border:1px solid var(--goldline);border-radius:18px;padding:26px;position:relative}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.cards4{grid-template-columns:repeat(4,1fr);width:min(1180px,96vw);margin-left:50%;transform:translateX(-50%)}
+@media(max-width:920px){.cards4{grid-template-columns:repeat(2,1fr);width:auto;margin-left:0;transform:none}}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+@media(max-width:640px){.cards4{grid-template-columns:1fr}}
+.price-card{background:var(--card);border:1px solid var(--goldline);border-radius:16px;padding:18px 16px;position:relative;font-size:14.5px;line-height:1.5}
+.price-card h3{font-size:19px;margin:0 0 6px}
 .price-card.best{border-color:var(--gold);transform:scale(1.03);box-shadow:0 0 36px rgba(212,175,55,.22)}
 .badge{position:absolute;top:-13px;right:18px;background:var(--gold);color:#1a1405;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
-.price{font-size:44px;font-family:"Cormorant Garamond",Georgia,serif;color:var(--gold2);line-height:1.1}
-.price small{font-size:16px;color:var(--muted)}
-.price-card ul{padding-left:18px;margin:12px 0}
-.price-card li{margin:7px 0}
+.price{font-size:34px;font-family:"Cormorant Garamond",Georgia,serif;color:var(--gold2);line-height:1.1;white-space:nowrap}
+.price small{font-size:13px;color:var(--muted)}
+.price-card ul{padding-left:16px;margin:10px 0}
+.price-card li{margin:4px 0}
+.price-card .btn{padding:10px 14px;font-size:14.5px;min-height:42px}
 .locked{position:relative;overflow:hidden}
 .locked .blur{filter:blur(7px);user-select:none}
 .lock-note{position:absolute;inset:auto 0 12px 0;text-align:center;color:var(--gold2);font-weight:700;text-shadow:0 1px 8px #000}
