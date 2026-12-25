@@ -95,7 +95,7 @@ function renderResults(){
     "<p>"+esc(first.city.desc)+"</p>"+(hookText?"<p>"+esc(hookText)+"</p>":"")+
     "<p>For a "+sign.name+" ("+sign.element+", "+sign.keywords+"), this city fits because it rewards "+sign.gift+" — while giving your shadow side ("+sign.shadow+") less room to run the show.</p>"+
     locked+
-    '<div class="card"><h3>See your full Top 5</h3><p>The complete ranking with your six-dimension breakdown (pace, outdoors, career, culture, budget, values) and a personalised story for each city is in the <strong>Full Report — $6.99 one-time</strong>, which also includes your compatibility deep reading and birth-chart deep reading. Pro Monthly ($4.99/month) includes 3 full city reports a month; Pro Yearly ($39/year) is unlimited (fair use 100/month).</p>'+
+    '<div class="card"><h3>See your full Top 5</h3><p>The complete ranking with your six-dimension breakdown (pace, outdoors, career, culture, budget, values) and a personalised story for each city is in the <strong>Full Report — $6.99 one-time</strong>, which also includes your compatibility deep reading and birth-chart deep reading. Pro Monthly ($9.99/month) includes 3 full city reports a month; Pro Yearly ($39/year) is unlimited (fair use 100/month).</p>'+
     '<p><button class="btn" data-plan="report">Get the Full Report — $6.99</button> <a class="btn ghost" href="/pricing/">Compare Pro plans</a></p>'+
     '<div data-checkout-msg></div>'+
     '<p><button class="btn ghost" data-city-pro>Already Pro? Reveal my Top 5</button></p><div class="deep-out"></div></div>'+
@@ -123,7 +123,7 @@ function renderResults(){
     .then(function(res2){
       proBtn.disabled=false;
       if(res2.ok&&res2.j.html){dout.innerHTML='<div class="card">'+res2.j.html+"</div>";return;}
-      dout.innerHTML='<div class="notice">Full city reports are included in <a href="/pricing/">Pro Monthly $4.99/month (3/month), Pro Yearly $39/year (unlimited, fair use 100/month), or the one-time Full Report $6.99</a>.'+
+      dout.innerHTML='<div class="notice">Full city reports are included in <a href="/pricing/">Pro Monthly $9.99/month (3/month), Pro Yearly $39/year (unlimited, fair use 100/month), or the one-time Full Report $6.99</a>.'+
         (res2.j.error==="auth_required"?' <a href="/api/auth/google/start?returnTo=/zodiac-city-match/">Sign in with Google</a> first.':"")+"</div>";
     }).catch(function(){proBtn.disabled=false;});
   });
