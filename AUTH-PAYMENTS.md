@@ -102,3 +102,12 @@ Old $3.99 Full Report Unlock still selling in legacy store
 PROD_1EaMkK2YuItcmh2KRXGE5U): Waffo API has no unpublish/delist/archive
 route (all 404 Route not found, tried 2026-12-22) — delist in dashboard.
 Test Pro entitlement auto-expires in prod (testGranted guard).
+
+UPDATE 2026-12-25: Pro Monthly raised $4.99->$9.99 (Alexander: report
+$6.99 already sold, cannot undercut it); Pro Yearly stays $39
+(save 67% vs monthly). Pricing page four parallel cards
+Free/Report/Monthly/Yearly. New prod monthly product
+PROD_71EHHxw7nFbjn7waPaLTRX created via admin-setup?recreate=monthly,
+KV mapping switched; old monthly PROD_0ETiZAPefiZr8nPqsWPIH1 replaced
+(delist in Waffo dashboard pending). ADMIN_SETUP_TOKEN rotated
+(value not recorded). Deployed + pushed yufe99/realzodiactest.

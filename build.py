@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""RealZodiacTest static generator: 119 sitemap pages.
+"""RealZodiacTest static generator: 133 sitemap pages.
 Template + structured data (content.py, score.py, city-quiz-data.json)
 -> static HTML in this directory. Never hand-edit generated pages;
 edit the template/data and re-run. Deploy from this directory so
@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://realzodiactest.com"
 GA4 = "G-7CVX1D4PLB"
 CLARITY = "zk6jgonxhs"
-LASTMOD = "2026-12-22"
+LASTMOD = "2026-12-26"
 HELLO = "hello@realzodiactest.com"
 CITY = json.load(open(os.path.join(ROOT, "city-quiz-data.json"), encoding="utf-8"))
 
@@ -36,7 +36,7 @@ def hub():
     compat = "".join(f'<a href="/compatibility/{s["slug"]}/">{s["glyph"]} {s["name"]} compatibility</a>' for s in SIGNS)
     cities = "".join(f'<a href="/{s["slug"]}-city/">Best city for {s["name"]}</a>' for s in SIGNS)
     return f"""<section class="hub wrap" aria-label="Site directory"><div class="cols">
-<div><h3>Compatibility</h3><a href="/zodiac-compatibility/">Zodiac compatibility test</a>{compat}</div>
+<div><h3>Compatibility</h3><a href="/zodiac-compatibility/">Zodiac compatibility test</a><a href="/zodiac-love-compatibility/">Zodiac love compatibility</a><a href="/chinese-zodiac-compatibility/">Chinese zodiac compatibility</a>{compat}</div>
 <div><h3>Calculators</h3><a href="/tools/">All astrology calculators</a><a href="/birth-chart-calculator/">Birth chart calculator</a><a href="/big-three-calculator/">Big Three calculator</a><a href="/rising-sign-calculator/">Rising sign calculator</a><a href="/moon-sign-calculator/">Moon sign calculator</a><a href="/zodiac-sign-calculator/">Zodiac sign calculator</a><a href="/real-zodiac-test/">Real zodiac test</a><a href="/daily-horoscope/">Daily horoscope</a></div>
 <div><h3>City Match</h3><a href="/zodiac-city-match/">Cosmic City Match quiz</a>{cities}</div>
 <div><h3>Signs</h3>{''.join(f'<a href="/compatibility/{s["slug"]}-{s["slug"]}/">{s["glyph"]} {s["name"]} ({s["dates"]})</a>' for s in SIGNS)}</div>
@@ -213,6 +213,9 @@ def build_home():
 <p>Or browse the full <a href="/zodiac-compatibility/">78-pair compatibility matrix</a> — every combination of the twelve signs, scored and explained.</p>
 <h2>The twelve signs</h2>
 <div class="grid3">{sign_cards}</div>
+<h2>Love compatibility, sign by sign</h2>
+<p>Asking who your sign actually matches with? Start with <a href="/zodiac-love-compatibility/">zodiac love compatibility</a> for the highest-scoring love pairings, or go sign by sign: {''.join(f'<a href="/what-zodiac-sign-is-{x["slug"]}-compatible-with/">What is {x["name"]} compatible with?</a> · ' for x in SIGNS)}</p>
+<p>Prefer the Eastern system? Our <a href="/chinese-zodiac-compatibility/">Chinese zodiac compatibility</a> chart scores all 12 animal signs by trine, secret-friend, clash, and harm relationships.</p>
 <h2>Pricing</h2>
 {pricing_cards()}
 {method_note()}
@@ -238,6 +241,8 @@ def build_tools():
         ("/real-zodiac-test/", "Real Zodiac Test", "Tropical vs sidereal, Ophiuchus, and what your 'real' sign actually is."),
         ("/daily-horoscope/", "Daily Horoscope", "Today's Sun and Moon read against your sign — personalised edition for Pro."),
         ("/zodiac-city-match/", "Cosmic City Match", "18 questions + your sign = your best-matching American city."),
+        ("/zodiac-love-compatibility/", "Zodiac Love Compatibility", "The highest-scoring love pairings, ranked — plus who each sign matches with."),
+        ("/chinese-zodiac-compatibility/", "Chinese Zodiac Compatibility", "12 animal signs scored by trine, secret friend, clash, and harm — with calculator."),
     ]
     cards = "".join(f'<div class="card" style="margin:0"><h3><a href="{u}">{t}</a></h3><p>{d}</p></div>' for u, t, d in tools)
     body = f"""<h1>Astrology Calculators &amp; Tools</h1>
@@ -887,6 +892,199 @@ def build_account_report():
          body, 0, noindex=True)
 
 # ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- low-KD batch 2026-12-26
+ANIMALS = [
+    ("rat", "Rat", "🐀", "quick-witted, resourceful, charming", "2020, 2008, 1996, 1984"),
+    ("ox", "Ox", "🐂", "patient, dependable, strong-willed", "2021, 2009, 1997, 1985"),
+    ("tiger", "Tiger", "🐅", "brave, magnetic, competitive", "2022, 2010, 1998, 1986"),
+    ("rabbit", "Rabbit", "🐇", "gentle, diplomatic, artistic", "2023, 2011, 1999, 1987"),
+    ("dragon", "Dragon", "🐉", "confident, charismatic, ambitious", "2024, 2012, 2000, 1988"),
+    ("snake", "Snake", "🐍", "wise, intuitive, private", "2025, 2013, 2001, 1989"),
+    ("horse", "Horse", "🐎", "free-spirited, energetic, warm", "2026, 2014, 2002, 1990"),
+    ("goat", "Goat", "🐐", "kind, creative, peace-loving", "2015, 2003, 1991, 1979"),
+    ("monkey", "Monkey", "🐒", "clever, playful, inventive", "2016, 2004, 1992, 1980"),
+    ("rooster", "Rooster", "🐓", "observant, honest, meticulous", "2017, 2005, 1993, 1981"),
+    ("dog", "Dog", "🐕", "loyal, honest, protective", "2018, 2006, 1994, 1982"),
+    ("pig", "Pig", "🐖", "generous, sincere, easy-going", "2019, 2007, 1995, 1983"),
+]
+TRINES = [("rat", "dragon", "monkey"), ("ox", "snake", "rooster"),
+          ("tiger", "horse", "dog"), ("rabbit", "goat", "pig")]
+SECRET = {"rat": "ox", "ox": "rat", "tiger": "pig", "pig": "tiger", "rabbit": "dog", "dog": "rabbit",
+          "dragon": "rooster", "rooster": "dragon", "snake": "monkey", "monkey": "snake",
+          "horse": "goat", "goat": "horse"}
+CLASH = {"rat": "horse", "horse": "rat", "ox": "goat", "goat": "ox", "tiger": "monkey", "monkey": "tiger",
+         "rabbit": "rooster", "rooster": "rabbit", "dragon": "dog", "dog": "dragon",
+         "snake": "pig", "pig": "snake"}
+HARM = {"rat": "goat", "goat": "rat", "ox": "horse", "horse": "ox", "tiger": "snake", "snake": "tiger",
+        "rabbit": "dragon", "dragon": "rabbit", "monkey": "pig", "pig": "monkey",
+        "rooster": "dog", "dog": "rooster"}
+ABY = {a[0]: a for a in ANIMALS}
+
+def animal_score(a, b):
+    if a == b:
+        return 78, "Same sign — instant recognition, shared blind spots"
+    if any(a in t and b in t for t in TRINES):
+        return 92, "Same trine (三合) — the classic best-match group"
+    if SECRET[a] == b:
+        return 90, "Secret friends (六合) — quiet, deep mutual support"
+    if CLASH[a] == b:
+        return 52, "Direct clash (相冲) — opposite temperaments, most friction"
+    if HARM[a] == b:
+        return 60, "Harm pairing (相害) — small misunderstandings that compound"
+    return 72, "Neutral — no traditional boost or clash; the people decide"
+
+def build_chinese():
+    opts = "".join(f'<option value="{a[0]}">{a[2]} {a[1]}</option>' for a in ANIMALS)
+    head = "".join(f"<th>{a[2]}<br>{a[1][:3]}</th>" for a in ANIMALS)
+    rows = ""
+    for a in ANIMALS:
+        cells = "".join(f'<td title="{a[1]} and {b[1]}: {animal_score(a[0], b[0])[1]}">{animal_score(a[0], b[0])[0]}</td>' for b in ANIMALS)
+        best = max((animal_score(a[0], b[0])[0], b) for b in ANIMALS if b[0] != a[0])
+        rows += f'<tr><th>{a[2]} {a[1]}</th>{cells}</tr>'
+    cards = ""
+    for a in ANIMALS:
+        ranked = sorted(((animal_score(a[0], b[0])[0], b) for b in ANIMALS if b[0] != a[0]), key=lambda x: -x[0])
+        cards += (f'<div class="card" style="margin:0"><h3>{a[2]} {a[1]}</h3><p class="small">Years: {a[4]}<br>{a[3]}</p>'
+                  f'<p>Best matches: <strong>{ranked[0][1][1]}, {ranked[1][1][1]}, {ranked[2][1][1]}</strong><br>'
+                  f'Most friction: {ranked[-1][1][1]} ({ranked[-1][0]}/100)</p></div>')
+    faqs = [
+        ("Which Chinese zodiac signs are most compatible in love?",
+         "Traditional Chinese astrology rates two relationships highest: the four trines (三合) — Rat/Dragon/Monkey, Ox/Snake/Rooster, Tiger/Horse/Dog, Rabbit/Goat/Pig — and the six secret-friend pairs (六合), such as Rat–Ox and Tiger–Pig. In our scoring those pairings get 90–92/100. Direct clashes (相冲), like Rat–Horse, score lowest at 52."),
+        ("How does the Chinese zodiac compatibility calculator work?",
+         "Pick two animal signs (or find yours from your birth year below the calculator) and we score the pair from the traditional relationship tables: same trine 92, secret friends 90, same sign 78, neutral 72, harm pairing 60, direct clash 52. It is deterministic — the same pair always gets the same score."),
+        ("What is my Chinese zodiac sign?",
+         "It is set by your birth year in the lunar calendar, not January 1. If you were born in January or early February, check whether your birthday fell before Lunar New Year — if so, you belong to the previous animal. The year lists on this page use the common year label; cusp births should verify against that year's Lunar New Year date."),
+        ("Is Chinese zodiac compatibility free here?",
+         OFFER["free"] + " For a personal deep reading, the one-time Full Report is $6.99 and Pro starts at $9.99/month."),
+    ]
+    body = f"""<h1>Chinese Zodiac Love Compatibility — Calculator &amp; Chart</h1>
+<p class="sub">The four trines, six secret-friend pairs, and six clashes decide Chinese zodiac love compatibility. Pick two animal signs for an instant score, then read the full chart.</p>
+<div class="tool"><div class="grid2">
+<div><label for="cz-a">Your animal sign</label><select id="cz-a">{opts}</select></div>
+<div><label for="cz-b">Their animal sign</label><select id="cz-b">{opts}</select></div></div>
+<p><button class="btn" id="cz-go">Calculate Chinese zodiac compatibility — free</button></p>
+<div class="result" id="cz-out" aria-live="polite"></div></div>
+<script>
+var CZ={json.dumps({a[0]: {b[0]: animal_score(a[0], b[0]) for b in ANIMALS} for a in ANIMALS})};
+var CZN={json.dumps({a[0]: a[2] + " " + a[1] for a in ANIMALS})};
+document.getElementById('cz-b').selectedIndex=4;
+document.getElementById('cz-go').addEventListener('click',function(){{
+ var a=document.getElementById('cz-a').value,b=document.getElementById('cz-b').value,r=CZ[a][b];
+ document.getElementById('cz-out').innerHTML='<p><strong>'+CZN[a]+' + '+CZN[b]+': '+r[0]+'/100</strong></p><p>'+r[1]+'.</p><p>Want the Western view too? Try the <a href="/zodiac-love-compatibility/">zodiac love compatibility</a> ranking, or get the pair deep reading in the <a href="/pricing/">Full Report ($6.99 one-time)</a>.</p>';
+}});
+</script>
+<h2>Chinese zodiac compatibility chart</h2>
+<p>Every score comes from the traditional tables — hover a cell for the relationship type. Trine and secret-friend pairings (90+) are the classic love matches; clashes (52) need the most deliberate communication.</p>
+<div style="overflow-x:auto"><table class="matrix"><tr><th></th>{head}</tr>{rows}</table></div>
+<h2>Best love match for each animal sign</h2>
+<div class="grid3">{cards}</div>
+<h2>How the relationships work</h2>
+<p><strong>Trines (三合)</strong> group signs four years apart that share an element affinity: Rat, Dragon, and Monkey are the Water trine of ambition and strategy; Ox, Snake, and Rooster the Metal trine of discipline; Tiger, Horse, and Dog the Fire trine of idealism; Rabbit, Goat, and Pig the Wood trine of kindness. Partners inside a trine tend to want the same kind of life at the same speed.</p>
+<p><strong>Secret friends (六合)</strong> are complementary pairs — Rat with Ox, Tiger with Pig, Rabbit with Dog, Dragon with Rooster, Snake with Monkey, Horse with Goat. Where trines feel like recognition, secret friends feel like support: each supplies what the other quietly lacks.</p>
+<p><strong>Clashes (相冲)</strong> sit six years apart — Rat vs Horse, Ox vs Goat, Tiger vs Monkey, Rabbit vs Rooster, Dragon vs Dog, Snake vs Pig. The temperaments point in opposite directions, so attraction can be strong while daily life grinds. <strong>Harm pairs (相害)</strong> are subtler: no open war, just small repeated misunderstandings. Neither is a verdict; both are a map of where a couple should talk explicitly instead of assuming.</p>
+<p>Chinese and Western systems read different layers — animal sign from birth year, Sun sign from birth date. Many couples check both: start with the <a href="/zodiac-compatibility/">Western compatibility matrix</a>, then compare <a href="/big-three-calculator/">Big Three</a> placements for the personal layer.</p>
+{method_note()}
+{faq_html(faqs)}"""
+    page("/chinese-zodiac-compatibility/",
+         "Chinese Zodiac Love Compatibility Calculator & Chart | RealZodiacTest",
+         "Free Chinese zodiac love compatibility calculator and chart: all 12 animal signs scored by trine, secret friend, clash, and harm. Find your best love match instantly.",
+         body, 0.95, schema=faq_schema(faqs))
+
+def build_love_hub():
+    pairs = []
+    for i, a in enumerate(SIGNS):
+        for b in SIGNS[i + 1:]:
+            sc = score_pair(a["slug"], b["slug"])
+            pairs.append((sc["love"], sc["total"], a, b))
+    pairs.sort(key=lambda x: (-x[0], -x[1]))
+    top_rows = "".join(
+        f'<tr><td><a href="/compatibility/{pair_slug(a["slug"], b["slug"])}/">{a["glyph"]} {a["name"]} + {b["glyph"]} {b["name"]}</a></td>'
+        f'<td><strong>{love}/100</strong></td><td>{total}/100</td><td>{a["element"]} + {b["element"]}</td></tr>'
+        for love, total, a, b in pairs[:15])
+    sign_links = "".join(
+        f'<li><a href="/what-zodiac-sign-is-{s["slug"]}-compatible-with/">What zodiac sign is {s["name"]} compatible with?</a></li>'
+        for s in SIGNS)
+    faqs = [
+        ("Which zodiac signs have the best love compatibility?",
+         f"In our element model the top love sub-scores are {pairs[0][2]['name']} + {pairs[0][3]['name']} ({pairs[0][0]}/100), {pairs[1][2]['name']} + {pairs[1][3]['name']} ({pairs[1][0]}/100), and {pairs[2][2]['name']} + {pairs[2][3]['name']} ({pairs[2][0]}/100). Same-element and Fire–Air / Earth–Water pairs dominate because love scoring weights element harmony, polarity balance, and the angle between the signs."),
+        ("Is love compatibility the same as overall compatibility?",
+         "No. Love weights attraction chemistry — element harmony and polarity — while the overall score also counts communication, trust, and long-term stability. A pair can spark at 85 for love and still need work on trust; each pair guide shows all four sub-scores."),
+        ("What is my sign most compatible with in love?",
+         "Use the sign-by-sign guides linked above: each ranks all twelve partners for that sign with best, good, and challenging matches explained. For a personal answer, compare Moon signs too — the Moon governs emotional needs, and two compatible Moons often matter more day to day than two compatible Suns."),
+        ("Is the love compatibility test free?",
+         OFFER["free"] + " The pair deep reading is in the one-time Full Report ($6.99) and Pro."),
+    ]
+    body = f"""<h1>Zodiac Love Compatibility — Best Love Matches Ranked</h1>
+<p class="sub">Instant love-compatibility scores for any pair, the fifteen highest-scoring love matches in the zodiac, and a guide for every sign.</p>
+{compat_widget()}
+<h2>Top 15 love matches</h2>
+<table><tr><th>Pairing</th><th>Love</th><th>Overall</th><th>Elements</th></tr>{top_rows}</table>
+<h2>Who is your sign compatible with?</h2>
+<ul>{sign_links}</ul>
+<h2>What makes love compatibility work</h2>
+<p>Love chemistry in astrology is mostly element language. Fire signs (Aries, Leo, Sagittarius) love through pursuit and play; Earth signs (Taurus, Virgo, Capricorn) through loyalty and the senses; Air signs (Gemini, Libra, Aquarius) through conversation and shared curiosity; Water signs (Cancer, Scorpio, Pisces) through emotional merging. Same-element pairs speak the same language natively. Fire–Air pairs fan each other; Earth–Water pairs nourish each other. Fire–Water and Fire–Earth pairs feel the most translation work — which is friction, not failure.</p>
+<p>The love sub-score also weighs polarity (yin/yang balance between the signs) and the angular relationship: trines flow, sextiles cooperate, squares create the tension some couples call passion and others call exhausting, and oppositions attract precisely because each partner carries what the other lacks. For the full picture, read your pair's guide from the <a href="/zodiac-compatibility/">78-pair matrix</a> — love is only one of four sub-scores.</p>
+<p>Prefer the Eastern system? Check <a href="/chinese-zodiac-compatibility/">Chinese zodiac love compatibility</a> — trines and secret-friend pairs scored for all 12 animal signs.</p>
+<p><a class="btn" href="/pricing/">Get our pair deep reading — Full Report $6.99</a></p>
+{method_note()}
+{faq_html(faqs)}"""
+    page("/zodiac-love-compatibility/",
+         "Zodiac Love Compatibility — Best Love Matches Ranked | RealZodiacTest",
+         "Free zodiac love compatibility test: instant love scores for any pair, the top 15 love matches ranked, and who each sign is most compatible with in love.",
+         body, 0.95, schema=faq_schema(faqs))
+
+def build_what_pages():
+    for s in SIGNS:
+        ranked = sorted(((score_pair(s["slug"], o["slug"]), o) for o in SIGNS if o["slug"] != s["slug"]),
+                        key=lambda x: -x[0]["total"])
+        best, second, third = ranked[0], ranked[1], ranked[2]
+        challenge = ranked[-2:]
+        rows = "".join(
+            f'<tr><td><a href="/compatibility/{pair_slug(s["slug"], o["slug"])}/">{s["glyph"]} {s["name"]} + {o["glyph"]} {o["name"]}</a></td>'
+            f'<td>{o["element"]}</td><td><strong>{sc["total"]}/100</strong></td><td>{sc["love"]}</td><td>{verdict(sc["total"])}</td></tr>'
+            for sc, o in ranked)
+        def why(o):
+            if o["element"] == s["element"]:
+                return f"same {s['element']} element — you speak the same emotional language without translation"
+            if {s["element"], o["element"]} in ({"Fire", "Air"}, {"Earth", "Water"}):
+                return f"{s['element']} and {o['element']} are complementary elements that feed rather than fight each other"
+            return f"{s['element']} meets {o['element']} — different languages, so the attraction runs on contrast and curiosity"
+        faqs = [
+            (f"What zodiac sign is {s['name']} most compatible with?",
+             f"{best[1]['name']} scores highest with {s['name']} in our element model ({best[0]['total']}/100, love {best[0]['love']}), followed by {second[1]['name']} ({second[0]['total']}/100) and {third[1]['name']} ({third[0]['total']}/100). The reason is {why(best[1])}."),
+            (f"Who should {s['name']} avoid dating?",
+             f"Nobody is forbidden, but {challenge[1][1]['name']} ({challenge[1][0]['total']}/100) and {challenge[0][1]['name']} ({challenge[0][0]['total']}/100) carry the most starting friction with {s['name']} — usually an element clash plus a hard angle. The pair guides explain exactly where it grinds and how couples handle it."),
+            (f"Is {s['name']} compatible with another {s['name']}?",
+             f"Two {s['name']} partners score {score_pair(s['slug'], s['slug'])['total']}/100: instant recognition and shared values, with the sign's shadow — {s['shadow']} — doubled. See the <a href=\"/compatibility/{s['slug']}-{s['slug']}/\">full {s['name']} + {s['name']} guide</a>."),
+            (f"How can {s['name']} check compatibility with a specific person?",
+             "Use the calculator at the top of this page for the Sun-sign score, then compare Moon and Rising signs with the <a href=\"/big-three-calculator/\">Big Three calculator</a> — emotional and presentation layers often decide what the Sun signs only suggest."),
+        ]
+        body = f"""<h1>What Zodiac Sign Is {s['glyph']} {s['name']} Compatible With?</h1>
+<p class="sub"><strong>Short answer:</strong> {s['name']} is most compatible with <strong>{best[1]['name']} ({best[0]['total']}/100)</strong>, then {second[1]['name']} ({second[0]['total']}/100) and {third[1]['name']} ({third[0]['total']}/100). Most challenging: {challenge[1][1]['name']} ({challenge[1][0]['total']}/100). Scores below, calculator first.</p>
+{compat_widget(s['slug'], best[1]['slug'])}
+<p><a class="btn" href="/pricing/">Get our pair deep reading — Full Report $6.99</a> <a class="btn ghost" href="/compatibility/{s['slug']}/">All {s['name']} pairings</a></p>
+<h2>{s['name']} compatibility ranking — all 11 partners</h2>
+<table><tr><th>Pairing</th><th>Their element</th><th>Overall</th><th>Love</th><th>Verdict</th></tr>{rows}</table>
+<h2>Best matches for {s['name']}, and why</h2>
+<p><strong>{best[1]['name']} ({best[0]['total']}/100).</strong> {best[1]['name']} is {best[1]['keywords']}, and the pairing works because of {why(best[1])}. {s['name']} brings {s['gift']}; {best[1]['name']} brings {best[1]['gift']}. Love scores {best[0]['love']}/100, trust {best[0]['trust']}/100. Read the <a href="/compatibility/{pair_slug(s['slug'], best[1]['slug'])}/">full {s['name']} + {best[1]['name']} guide</a>.</p>
+<p><strong>{second[1]['name']} ({second[0]['total']}/100)</strong> and <strong>{third[1]['name']} ({third[0]['total']}/100)</strong> follow for the same structural reason: {why(second[1])}. {s['name']} needs {s['needs']} — these partners supply it without being asked twice, which is why the long-term sub-scores stay high ({second[0]['long_term']} and {third[0]['long_term']}).</p>
+<h2>Good-but-not-effortless matches</h2>
+<p>The middle of the table — {ranked[3][1]['name']}, {ranked[4][1]['name']}, {ranked[5][1]['name']} — is where most real couples live. Chemistry is there; the work is translation. {s['name']} {s['love']} A partner who learns that language, instead of waiting for {s['name']} to speak theirs, moves these scores up in practice.</p>
+<h2>Challenging matches for {s['name']}</h2>
+<p><strong>{challenge[1][1]['name']} ({challenge[1][0]['total']}/100)</strong> and <strong>{challenge[0][1]['name']} ({challenge[0][0]['total']}/100)</strong> ask the most of {s['name']}: {s['name']}'s {s['shadow']} meets {challenge[1][1]['name']}'s {challenge[1][1]['shadow']}. That is starting friction, not a verdict — low-score couples who name the pattern early often outlast easy pairs who never had to negotiate anything. The <a href="/compatibility/{pair_slug(s['slug'], challenge[1][1]['slug'])}/">{s['name']} + {challenge[1][1]['name']} guide</a> lists the specific friction points.</p>
+<h2>Beyond the Sun sign</h2>
+<p>{s['name']} ({s['dates']}) is a {s['mode']} {s['element']} sign ruled by {s['ruler']}: {s['keywords']}. But two people are never only their Sun signs. Compare Moon signs for emotional fit and Rising signs for daily-life fit with the <a href="/big-three-calculator/">Big Three calculator</a>, check the <a href="/chinese-zodiac-compatibility/">Chinese zodiac</a> layer, or see where {s['name']} thrives in the <a href="/{s['slug']}-city/">best city for {s['name']}</a> guide. The deep reading for your exact pair — love, communication, conflict, advice — is in the <a href="/pricing/">Full Report ($6.99 one-time)</a> and Pro ($9.99/month, $39/year).</p>
+{faq_html(faqs)}"""
+        page(f"/what-zodiac-sign-is-{s['slug']}-compatible-with/",
+             f"What Zodiac Sign Is {s['name']} Compatible With? Best Matches | RealZodiacTest",
+             f"{s['name']} is most compatible with {best[1]['name']} ({best[0]['total']}/100), then {second[1]['name']} and {third[1]['name']}. All 11 partners ranked with love scores, best and challenging matches explained.",
+             body, 0.9, schema=faq_schema(faqs))
+
+def build_lowkd_pages():
+    build_chinese()
+    build_love_hub()
+    build_what_pages()
+
 def main():
     build_home()
     build_tools()
@@ -896,6 +1094,7 @@ def main():
     build_sign_hubs()
     build_pairs()
     build_city_pages()
+    build_lowkd_pages()
     build_legal()
     build_account_report()
     # 404 (not in sitemap)
@@ -916,6 +1115,8 @@ def main():
         for path, prio in PAGES)
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+    with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("# RealZodiacTest\n\nFree zodiac compatibility scores for all 78 sign pairs, a real birth-chart calculator (Astronomy Engine ephemeris, in-browser), Big Three, Chinese zodiac compatibility, and a zodiac city-match quiz. Full Report $6.99 one-time; Pro Monthly $9.99/month; Pro Yearly $39/year. Entertainment only.\n\n## Key pages\n" + "".join(f"- {BASE}{p}\n" for p, _ in PAGES))
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /account/\nDisallow: /report/\n\nSitemap: {BASE}/sitemap.xml\n")
     # redirects: legacy URLs + reverse compatibility pairs
