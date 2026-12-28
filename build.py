@@ -36,7 +36,7 @@ def hub():
     compat = "".join(f'<a href="/compatibility/{s["slug"]}/">{s["glyph"]} {s["name"]} compatibility</a>' for s in SIGNS)
     cities = "".join(f'<a href="/{s["slug"]}-city/">Best city for {s["name"]}</a>' for s in SIGNS)
     return f"""<section class="hub wrap" aria-label="Site directory"><div class="cols">
-<div><h3>Compatibility</h3><a href="/zodiac-compatibility/">Zodiac compatibility test</a><a href="/zodiac-love-compatibility/">Zodiac love compatibility</a><a href="/chinese-zodiac-compatibility/">Chinese zodiac compatibility</a>{compat}</div>
+<div><h3>Compatibility</h3><a href="/zodiac-compatibility/">Zodiac compatibility test</a><a href="/ascendant-compatibility-calculator/">Ascendant compatibility calculator</a><a href="/zodiac-love-compatibility/">Zodiac love compatibility</a><a href="/chinese-zodiac-compatibility/">Chinese zodiac compatibility</a>{compat}</div>
 <div><h3>Calculators</h3><a href="/tools/">All astrology calculators</a><a href="/birth-chart-calculator/">Birth chart calculator</a><a href="/big-three-calculator/">Big Three calculator</a><a href="/rising-sign-calculator/">Rising sign calculator</a><a href="/moon-sign-calculator/">Moon sign calculator</a><a href="/zodiac-sign-calculator/">Zodiac sign calculator</a><a href="/real-zodiac-test/">Real zodiac test</a><a href="/daily-horoscope/">Daily horoscope</a></div>
 <div><h3>City Match</h3><a href="/zodiac-city-match/">Cosmic City Match quiz</a>{cities}</div>
 <div><h3>Signs</h3>{''.join(f'<a href="/compatibility/{s["slug"]}-{s["slug"]}/">{s["glyph"]} {s["name"]} ({s["dates"]})</a>' for s in SIGNS)}</div>
@@ -233,6 +233,7 @@ def build_home():
 def build_tools():
     tools = [
         ("/zodiac-compatibility/", "Zodiac Compatibility Test", "Score any of the 78 sign pairs — love, communication, trust, long-term."),
+        ("/ascendant-compatibility-calculator/", "Ascendant Compatibility Calculator", "Score two Rising signs for first-impression, daily-rhythm, and social fit."),
         ("/birth-chart-calculator/", "Birth Chart Calculator", "Your full natal chart: planet placements, whole-sign houses, aspects, chart wheel."),
         ("/big-three-calculator/", "Big Three Calculator", "Sun, Moon, and Rising signs from your exact birth moment."),
         ("/sun-moon-rising-calculator/", "Sun Moon Rising Calculator", "Your Sun, Moon, and Rising signs — and what each one actually does, with all 12 Rising signs described as people meet them."),
@@ -281,7 +282,7 @@ def build_compat_hub():
 <div style="overflow-x:auto"><table class="matrix"><tr><th></th>{head}</tr>{rows}</table></div>
 <h2>How the scoring works</h2>
 <p>Traditional astrology groups the signs by <strong>element</strong> (Fire, Earth, Air, Water) and <strong>mode</strong> (Cardinal, Fixed, Mutable). Same-element pairs understand each other's basic language; Fire feeds on Air and Earth is nourished by Water; Fire–Water and Fire–Earth pairs feel the most elemental friction. On top of that we weigh the two signs' <strong>ruling planets</strong> (Venus–Mars and Sun–Moon pairings, for example, have an old reputation for attraction), <strong>polarity</strong> balance, and the <strong>angle</strong> between the signs — trines (120°) flow, squares (90°) grind, oppositions (180°) attract and argue in equal measure.</p>
-<p>The result is a score from the low 50s to the mid 80s. No pair is hopeless and none is effortless; the number tells you where the work will be. For a personal reading, your Moon and Rising signs matter as much as the Sun — calculate your <a href="/big-three-calculator/">Big Three</a> and compare those too.</p>
+<p>The result is a score from the low 50s to the mid 80s. No pair is hopeless and none is effortless; the number tells you where the work will be. For a personal reading, your Moon and Rising signs matter as much as the Sun — calculate your <a href="/big-three-calculator/">Big Three</a>, then compare Rising signs with the <a href="/ascendant-compatibility-calculator/">Ascendant compatibility calculator</a>.</p>
 {method_note()}
 {faq_html(faqs)}"""
     page("/zodiac-compatibility/", "Zodiac Compatibility Test — All 78 Pairs Scored | RealZodiacTest",
