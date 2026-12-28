@@ -215,6 +215,33 @@ document.querySelectorAll("[data-chart-form]").forEach(function(form){
     }else if(kind==="moon"){
       html+='<div class="big3" style="grid-template-columns:1fr;max-width:420px;margin:18px auto">'+big3Card("Moon",pl.Moon)+"</div>"+
         "<p>Your Moon was at <strong>"+degIn(pl.Moon)+" "+moon.name+"</strong>. The Moon changes sign roughly every 2.5 days, so birth time matters"+(meta.hasTime?" — and yours is included.":" — without a birth time this uses midday, and if you were born near a sign change the Moon could sit in the neighbouring sign. Add your birth time for certainty.")+"</p>";
+    }else if(kind==="sunmoonrising"){
+      html+='<div class="big3">'+big3Card("Sun",pl.Sun)+big3Card("Moon",pl.Moon)+
+        (angles?big3Card("Rising",angles.asc):
+          '<div class="card"><div class="small" style="letter-spacing:.1em;text-transform:uppercase">Rising</div><div class="glyph">?</div><p class="small">Needs your birth <strong>time</strong> and <strong>place</strong> — the Ascendant changes about every two hours, so we never guess it. Add both above to complete the trio.</p></div>')+"</div>";
+      var trio=[sun,moon]; if(angles)trio.push(signOf(angles.asc));
+      var counts={Fire:0,Earth:0,Air:0,Water:0};
+      trio.forEach(function(x){counts[x.element]++;});
+      var missing=Object.keys(counts).filter(function(e){return counts[e]===0;});
+      var missNote={Fire:"no Fire in the trio — spark and appetite have to be borrowed from other people or built deliberately",
+        Earth:"no Earth in the trio — practical follow-through is a learned skill, not a default",
+        Air:"no Air in the trio — feelings and instincts lead, and talking things through takes effort",
+        Water:"no Water in the trio — emotions get processed as problems to solve before they get felt"};
+      html+="<p><strong>In one line:</strong> a "+sun.name+" Sun (what you are becoming), a "+moon.name+" Moon (what you need to feel okay)"+
+        (angles?", and "+signOf(angles.asc).name+" Rising (how people meet you)":"")+". ";
+      var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];})[0];
+      if(counts[top]===3)html+="All three in "+top+" — one weather system, vivid and consistent, and genuinely puzzled by people who need what you never need. ";
+      else if(counts[top]===2)html+=top+" runs the trio ("+counts[top]+" of 3), so that element sets the default mood the third sign has to negotiate with. ";
+      else html+="Three different elements in one trio — no single default mode, which usually reads as versatile to others and slightly contradictory to yourself. ";
+      if(angles&&missing.length)html+="Note the gap: "+missing.map(function(e){return missNote[e];}).join("; ")+".";
+      html+="</p>";
+      if(!meta.hasTime){
+        var into=norm(pl.Moon)%30,edge=Math.min(into,30-into);
+        html+='<p class="small">No birth time entered, so the Moon above is computed for midday. '+
+          (edge<7?"<strong>Careful:</strong> your Moon sits only "+edge.toFixed(1)+"° from a sign boundary, and the Moon moves about 13° a day — born early or late in the day, it could sit in the neighbouring sign. A birth time settles it."
+                 :"Your Moon is "+edge.toFixed(1)+"° from the nearest sign boundary, so the time of day almost certainly does not change its sign.")+"</p>";
+      }
+      html+='<p class="small">Want the chart wheel, planet placements, and aspects behind this trio? The <a href="/big-three-calculator/">Big Three calculator</a> and <a href="/birth-chart-calculator/">birth chart calculator</a> run the same calculation with the wide shot.</p>';
     }else{
       html+='<div class="big3">'+big3Card("Sun",pl.Sun)+big3Card("Moon",pl.Moon)+
         (angles?big3Card("Rising",angles.asc):
