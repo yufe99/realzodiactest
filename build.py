@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""RealZodiacTest static generator: 133 sitemap pages.
+"""RealZodiacTest static generator: 134 sitemap pages.
 Template + structured data (content.py, score.py, city-quiz-data.json)
 -> static HTML in this directory. Never hand-edit generated pages;
 edit the template/data and re-run. Deploy from this directory so
@@ -132,7 +132,7 @@ def compat_widget(a="leo", b="aries"):
 </div>"""
 
 def chart_form(kind, need_time=True, need_place=True, cta="Calculate — free"):
-    time_field = f'<div><label>Birth time{" (exact, if you know it)" if kind in ("bigthree","birth") else ""}</label><input type="time" data-birth-time></div>' if need_time else ""
+    time_field = f'<div><label>Birth time{" (exact, if you know it)" if kind in ("bigthree","birth","sunmoonrising") else ""}</label><input type="time" data-birth-time></div>' if need_time else ""
     place_field = """<div><label>Birthplace (start typing, then pick your city)</label>
 <input type="text" data-city-input placeholder="e.g. New York, London, Sydney" autocomplete="off">
 <p class="small"><a href="#" data-manual-toggle>City not listed? Enter coordinates manually</a></p>
@@ -203,7 +203,7 @@ def build_home():
 <p class="sub">Pick your sign and theirs. Get an instant compatibility score with love, communication, trust, and long-term breakdowns — free, unlimited, and computed the same way every time.</p>
 {compat_widget()}
 <h2>More than a Sun sign: your Big Three</h2>
-<p>Compatibility between Sun signs is the headline, but your Moon sign decides what you need emotionally and your Rising sign decides how you meet the world. Calculate all three from your real birth moment — true ephemeris, in your browser, nothing uploaded.</p>
+<p>Compatibility between Sun signs is the headline, but your Moon sign decides what you need emotionally and your Rising sign decides how you meet the world. Calculate all three from your real birth moment — true ephemeris, in your browser, nothing uploaded. New to the trio? Start with the <a href="/sun-moon-rising-calculator/">Sun Moon Rising calculator</a>, which explains what each of the three actually does; the Big Three page adds the chart wheel, placements, and aspects.</p>
 <p><a class="btn" href="/big-three-calculator/">Calculate my Big Three — free</a> <a class="btn ghost" href="/birth-chart-calculator/">Full birth chart</a></p>
 <h2>Which city was made for your sign?</h2>
 <p>Our Cosmic City Match blends your sign's traits with 18 lifestyle questions and ranks 30 American cities for you. Your #1 match is free.</p>
@@ -235,6 +235,7 @@ def build_tools():
         ("/zodiac-compatibility/", "Zodiac Compatibility Test", "Score any of the 78 sign pairs — love, communication, trust, long-term."),
         ("/birth-chart-calculator/", "Birth Chart Calculator", "Your full natal chart: planet placements, whole-sign houses, aspects, chart wheel."),
         ("/big-three-calculator/", "Big Three Calculator", "Sun, Moon, and Rising signs from your exact birth moment."),
+        ("/sun-moon-rising-calculator/", "Sun Moon Rising Calculator", "Your Sun, Moon, and Rising signs — and what each one actually does, with all 12 Rising signs described as people meet them."),
         ("/rising-sign-calculator/", "Rising Sign Calculator", "Your Ascendant and Midheaven — needs birth time and place."),
         ("/moon-sign-calculator/", "Moon Sign Calculator", "Your Moon sign and degree — the Moon changes sign every 2.5 days."),
         ("/zodiac-sign-calculator/", "Zodiac Sign Calculator", "Your true Sun sign from the Sun's real longitude, cusp days included."),
@@ -303,7 +304,7 @@ def build_chart_pages():
 <p class="sub">Enter your birth date, time, and place. We compute the true positions of the Sun, Moon, and planets from an astronomical ephemeris — in your browser, nothing uploaded.</p>
 {chart_form("birth", cta="Calculate my birth chart — free")}
 <h2>What you get, free</h2>
-<p>Your Big Three (Sun, Moon, Rising) with degrees and plain-English readings; every planet's sign, degree, element, and whole-sign house; the chart wheel; and your major aspects (conjunction, sextile, square, trine, opposition) with orbs. Calculation is never paywalled — that is the industry standard and ours.</p>
+<p>Your Big Three (Sun, Moon, Rising) with degrees and plain-English readings; every planet's sign, degree, element, and whole-sign house; the chart wheel; and your major aspects (conjunction, sextile, square, trine, opposition) with orbs. Calculation is never paywalled — that is the industry standard and ours. If you only want the trio itself and what each sign is for, the <a href="/sun-moon-rising-calculator/">Sun Moon Rising calculator</a> is the lighter page; come back here when you want the rest of the chart.</p>
 <p>The <strong>deep reading</strong> — planet-by-planet interpretation, Big Three combination, and what to do with it — is included in Pro (Monthly $9.99/month with 3 chart archives, Yearly $39/year with 10) and in the one-time Full Report ($6.99), which also includes your compatibility deep reading and city Top 5.</p>
 <h2>Why birth time and place matter</h2>
 <p>The Ascendant moves through a whole sign roughly every two hours, and the Moon changes sign every two and a half days. A chart cast for noon in the wrong time zone can put both in the wrong sign — which is why this calculator asks for your birthplace, converts with real historical time-zone rules (daylight saving included), and refuses to invent a Rising sign when the time is unknown.</p>
@@ -328,7 +329,7 @@ def build_chart_pages():
 {chart_form("bigthree", cta="Calculate my Big Three — free")}
 <h2>Reading your Big Three together</h2>
 <p>A Leo Sun with a Capricorn Moon and Virgo Rising is not 'a Leo' in any simple sense: the identity wants the stage, the emotional system wants a plan, and the presentation is precise and understated. The combination — especially whether the three signs share elements or argue across them — is where a chart starts to feel personal. The free result gives you each sign with its degree and a plain-English reading; the deep combination reading is in Pro and the Full Report ($6.99 one-time).</p>
-<p>Want the whole picture? The <a href="/birth-chart-calculator/">birth chart calculator</a> adds Mercury through Pluto, houses, and aspects. Curious about one piece at a time? Try the <a href="/rising-sign-calculator/">rising sign calculator</a> or <a href="/moon-sign-calculator/">moon sign calculator</a>.</p>
+<p>Want the whole picture? The <a href="/birth-chart-calculator/">birth chart calculator</a> adds Mercury through Pluto, houses, and aspects. Curious about one piece at a time? Try the <a href="/rising-sign-calculator/">rising sign calculator</a> or <a href="/moon-sign-calculator/">moon sign calculator</a>. And if the three signs themselves are still fuzzy — what the Sun does versus the Moon versus the Rising — the <a href="/sun-moon-rising-calculator/">Sun Moon Rising calculator</a> walks through each role with real-life examples and all twelve Rising signs described the way strangers actually meet them.</p>
 {method_note()}
 {faq_html(faqs)}"""
     page("/big-three-calculator/", "Big Three Calculator — Sun, Moon & Rising Signs | RealZodiacTest",
@@ -463,6 +464,230 @@ def build_chart_pages():
     page("/zodiac-city-match/", "Zodiac City Match Quiz — Best City for Your Sign | RealZodiacTest",
          "Free zodiac city quiz: your sign plus 18 lifestyle questions matched against 30 US cities. Reveal your #1 cosmic city match instantly.",
          body, 0.9, schema=faq_schema(faqs), scripts=("app", "city"))
+
+def build_sun_moon_rising():
+    # Sun / Moon / Rising cluster page. Hand-written, deliberately not
+    # generated from sign data: the trio explained through behaviour, all
+    # twelve Rising signs described as strangers meet them, and an honest
+    # no-birth-time section. Distinct intent from /big-three-calculator/
+    # (that page carries the wheel, placements and aspects; this one is
+    # about what each of the three signs does). They cross-link.
+    faqs = [
+        ("Is a Sun Moon Rising calculator the same thing as a Big Three calculator?",
+         "The three placements are identical — Sun sign, Moon sign, and Rising sign (Ascendant) are exactly what astrologers nicknamed the Big Three. The difference is emphasis. This page is about reading the trio: what each sign governs, how they argue with each other, and what the twelve Rising signs look like in real life. Our <a href=\"/big-three-calculator/\">Big Three calculator</a> runs the same calculation and adds the chart wheel, every planet placement, and your major aspects. Use whichever question you actually came with."),
+        ("Can I calculate my Sun, Moon, and Rising without a birth time?",
+         "Two of the three, usually. The Sun sign comes from your birth date alone (add the time only if you were born on a cusp day, when the Sun changes sign). The Moon changes sign every two and a half days, so on most birthdays the date settles it — the exception is a day when the Moon crosses into a new sign, when a morning birth and an evening birth get different Moon signs. The Rising sign is the one that truly needs the clock: it rolls through a new sign roughly every two hours, so without a birth time and place anyone who names your Rising sign is guessing. This calculator says so instead of inventing one."),
+        ("Why do different websites give me a different Rising sign?",
+         "Four usual culprits, in order. First, AM/PM: a 7:40 birth recorded as evening instead of morning moves the Ascendant about six signs — the single most common error. Second, daylight saving: sites that ignore historical DST rules put summer births an hour off, which is half a Rising sign. Third, birthplace: using where you live now, or a capital city instead of your actual town, shifts the horizon. Fourth, zodiac system: sidereal (Vedic) charts sit about 24 degrees earlier than tropical (Western) ones, so the Rising sign often differs by one. This calculator uses your birthplace coordinates and its real historical time-zone rules, tropical zodiac, and shows the exact degree so you can see how close to a boundary you sit."),
+        ("My Rising sign does not sound like me. Is the calculation wrong?",
+         "Check the boring things first: AM/PM, daylight saving, and whether the time came from memory rather than a document. If the data is right, remember the Rising sign describes how you land on other people, not how you feel inside — plenty of Scorpio Risings feel like open books to themselves while everyone else reads them as private. It also gets coloured by its ruler: a Libra Rising whose Venus sits in Scorpio comes across warmer and more intense than the textbook Libra. And if your Sun or Moon is conjunct the Ascendant, that sign can shout over the Rising sign entirely."),
+        ("What does it mean if my Sun sign and Rising sign are the same?",
+         "You were probably born within a couple of hours of sunrise, when the sign climbing over the eastern horizon is the one the Sun is sitting in. People tend to read you accurately at first meeting — what they see is close to what they get — and astrologers treat the doubled sign as a life theme rather than a coincidence. The Moon then becomes the interesting plot twist, since it is the one member of the trio not singing the same note."),
+        ("Does the birthplace matter if I moved away as a baby?",
+         "Only the birthplace counts, and only for the Rising sign and houses. The Ascendant is the sign on the eastern horizon of the place and minute you were born; moving afterwards changes your life, not your chart. Your Sun and Moon signs barely care about location at all — they are set by the date and time, which is why two babies born the same morning on different continents share a Sun and Moon but usually not a Rising sign."),
+        ("I was a scheduled C-section. Does my Rising sign still count?",
+         "In astrological tradition, yes: the chart is cast for the moment of first breath, however that moment was chosen. Astrologers have argued about induced and surgical births for a century, but the working convention is simply to use the recorded birth time. If anything, a scheduled birth often comes with a more accurate time than a chaotic natural delivery at 3 a.m."),
+        ("Is this Sun Moon Rising calculator free?",
+         OFFER["free"] + " The deep reading of your full chart — how the trio combines with your planets, houses, and aspects — is in the Full Report ($6.99 one-time) and Pro ($9.99/month or $39/year)."),
+    ]
+    body = f"""<h1>Sun Moon Rising Calculator — Free Online</h1>
+<p class="sub">Your Sun sign is the one in the horoscope column. Your Moon and Rising signs are why that column so often misses. Enter your birth date, time, and place and get all three, with exact degrees.</p>
+{chart_form("sunmoonrising", cta="Calculate my Sun, Moon &amp; Rising — free")}
+<h2>Three signs, three different jobs</h2>
+<p>Take two Leos. Both like being the warm centre of a room; both wilt when nobody notices the effort. Now put them in an argument. The Leo with a Capricorn Moon goes quiet, tidies something, and comes back two hours later with a numbered list of what needs to change. The Leo with a Sagittarius Moon says the unforgivable thing at full volume, storms out, and is texting jokes by dinner. Same Sun sign, completely different emotional machinery. That gap is the whole reason astrologers ask for three signs instead of one.</p>
+<p><strong>The Sun sign is the engine.</strong> It is what you are trying to become and what makes you feel like yourself on a good day — the Leo need to be seen, the Virgo need to be useful, the Scorpio need to get to the bottom of things. It changes once a month, so it is the sign you share with everyone born in the same few weeks, which is exactly why it describes you only in outline.</p>
+<p><strong>The Moon sign is what you need at 11 p.m. after a bad day.</strong> Not your ambitions — your refuelling. A Taurus Moon needs food, a blanket, and nobody asking questions. A Gemini Moon needs to talk the day into a story before it will settle. A Cancer Moon needs home and one trusted person; an Aquarius Moon needs to be left alone with a weird documentary until the feelings sort themselves out. The Moon moves fast, changing sign every two and a half days, so it is far more personal than the Sun — and in relationships it is often the sign that decides whether living together feels like rest or like work.</p>
+<p><strong>The Rising sign (the Ascendant) is what strangers meet.</strong> It is the sign that was climbing over the eastern horizon in your birth minute, and it colours your first ten minutes with anyone: how you walk into a party, whether you look approachable or intimidating, whether people assume you are the organised one. Friends routinely guess a Rising sign before a Sun sign, because presentation is what they actually see. It also sets the layout of the whole birth chart — which sign falls in which house — so astrologers treat it as the front door everything else is read through.</p>
+<div style="overflow-x:auto"><table>
+<tr><th></th><th>Sun sign</th><th>Moon sign</th><th>Rising sign</th></tr>
+<tr><td><strong>Question it answers</strong></td><td>What am I here to do and become?</td><td>What do I need to feel okay?</td><td>How do people meet me, and how do I start things?</td></tr>
+<tr><td><strong>Where it shows</strong></td><td>Your direction, pride, and vitality</td><td>Your home life, moods, and comfort habits</td><td>First impressions, style, body language</td></tr>
+<tr><td><strong>What decides it</strong></td><td>Birth date (time only on cusp days)</td><td>Birth date, plus time near a sign change</td><td>Exact birth time <em>and</em> birthplace</td></tr>
+<tr><td><strong>How fast it moves</strong></td><td>One sign a month</td><td>One sign every ~2.5 days</td><td>One sign roughly every 2 hours</td></tr>
+</table></div>
+<h2>Reading the three together, not one at a time</h2>
+<p>The interesting part is rarely a single sign; it is the negotiation between them. A Gemini Sun with a Scorpio Moon and Leo Rising is the friend who works the room brilliantly, remembers everything you said, and tells you almost nothing real until year three. A Capricorn Sun with a Pisces Moon builds the spreadsheet, then cries at a song in the car on the way home and would deny both halves to different audiences. Neither person is being fake. The Sun is doing its job, the Moon is doing its job, and the Rising sign is handling the introductions.</p>
+<p>A few patterns worth looking for in your own result. <strong>Same element three times</strong> (say, Fire Sun, Fire Moon, Fire Rising) makes for a person who is all one weather system — vivid, consistent, and genuinely puzzled by people who need what they never need. <strong>A missing element</strong> is often louder: no Earth anywhere in the trio and practical follow-through has to be learned like a foreign language; no Water and feelings get processed as problems to solve. <strong>Sun opposite Moon</strong> means you were born near a full moon, and the tug between what you want (Sun) and what you need (Moon) tends to run through your relationships until you stop outsourcing one side of it. And when the Rising sign matches the Sun sign, you were likely born near sunrise, and people usually read you right the first time.</p>
+<p>None of this needs the rest of the chart to be useful, but the trio is still a summary. Mercury explains how you think and argue, Venus what you actually enjoy, Mars how you fight and pursue. When you want those, the <a href="/birth-chart-calculator/">birth chart calculator</a> casts the full chart from the same birth moment, and the <a href="/big-three-calculator/">Big Three calculator</a> shows the trio with the chart wheel, placements, and aspects. Think of this page as the close reading and those as the wide shot.</p>
+<h2>The twelve Rising signs, as people actually meet them</h2>
+<p>Descriptions of Rising signs usually fail by listing adjectives. Below is the behavioural version — what each Ascendant tends to do in the first ten minutes, before the Sun and Moon get a say. Find yours after you calculate, and check it against what new acquaintances assume about you.</p>
+<h3>♈ Aries Rising</h3>
+<p>Walks fast, answers before the question is finished, and treats a queue as a personal insult. Aries Rising people often have a direct, slightly impatient energy that others read as confidence even when they feel anything but. They start conversations, volunteer first, and get visibly bored during small talk that is not going anywhere. Mars rules this Ascendant, so where Mars sits in the chart shows where that charge gets spent.</p>
+<h3>♉ Taurus Rising</h3>
+<p>Unhurried in a way that calms a room down. Taurus Rising tends to have a steady gaze, a good voice, and strong opinions about food, fabric, and whether a chair is actually comfortable. They do not rush introductions and they do not perform enthusiasm they do not feel, which some people misread as aloofness until the warmth shows up — usually with snacks. Venus rules this Ascendant, and it shows in the attention to how things look and feel.</p>
+<h3>♊ Gemini Rising</h3>
+<p>Hands moving, questions queued up, already halfway into a second conversation. Gemini Rising often looks younger than their age and gets mistaken for flakier than they are, because the curiosity is real but so is the follow-through once something holds their attention. They collect people the way others collect books. Mercury rules this Ascendant, so their chart's Mercury sign flavours whether the talk runs witty, anxious, or encyclopaedic.</p>
+<h3>♋ Cancer Rising</h3>
+<p>Watchful first, warm second. Cancer Rising people clock the exits, the seating, and who looks uncomfortable, often before they have said hello. They remember how you take your coffee after one meeting and ask about your mother by name. The guardedness is real but it is a door, not a wall — once you are inside the circle, the loyalty is total. The Moon rules this Ascendant, which makes the Moon sign doubly important in the chart.</p>
+<h3>♌ Leo Rising</h3>
+<p>Enters like the room was expecting them, usually with the hair to match. Leo Rising is generous with compliments and attention, and people gravitate to that warmth without quite noticing they are doing it. The flip side: being overlooked in a group genuinely stings, even when they hide it well. The Sun rules this Ascendant, so the Sun sign and its house carry extra weight in how they shine.</p>
+<h3>♍ Virgo Rising</h3>
+<p>Neat, observant, and quietly fixing things nobody asked them to fix. Virgo Rising notices the typo in the menu, the wobbling table, and that you seem tired — then offers help so precisely it can feel like criticism until you realise it is care. They often look younger and more put-together than they feel. Mercury rules this Ascendant, but a Virgo-flavoured Mercury: analytical where Gemini Rising is chatty.</p>
+<h3>♎ Libra Rising</h3>
+<p>Gracious, well-presented, and tuned to the emotional temperature of whoever they are talking to. Libra Rising people mirror — your energy, your humour, sometimes your opinions — which makes them delightful company and occasionally hard to pin down. Ask where they want to eat and watch the diplomatic machinery engage. Venus rules this Ascendant, and the aesthetic sense is usually obvious within one outfit.</p>
+<h3>♏ Scorpio Rising</h3>
+<p>Still where others fidget. Scorpio Rising gives very little away for free: measured answers, steady eye contact, a sense that they have already decided what they think of you. Strangers confess things to them in taxis. They are not necessarily secretive people inside — that is the Moon's department — but the presentation is private, and small talk feels like a tax. Pluto rules this Ascendant in modern astrology, Mars traditionally; either way, intensity is the through-line.</p>
+<h3>♐ Sagittarius Rising</h3>
+<p>Big laugh, blunt honesty, restless legs. Sagittarius Rising tends to look like they just got back from somewhere and are already planning the next trip. They say the thing everyone else was politely not saying, usually with enough good humour to get away with it. Formal settings make them itch. Jupiter rules this Ascendant, which is why the optimism reads as physical, not just verbal.</p>
+<h3>♑ Capricorn Rising</h3>
+<p>Composed, dry-humoured, and somehow already three steps into a plan. Capricorn Rising people often seem older than they are when young — the serious kid, the reliable one — and then age in reverse, loosening up as the decades pass. Others hand them responsibility on sight. Saturn rules this Ascendant, so early life often involved being the adult in the room before it was fair.</p>
+<h3>♒ Aquarius Rising</h3>
+<p>Friendly, but at a slight angle to everyone else. Aquarius Rising usually has one unexpected detail — the shoes, the haircut, the opinion nobody saw coming — and a habit of observing the group while appearing to be in it. They collect unusual friends and are loyal to ideas as much as to people. Uranus rules this Ascendant in modern astrology, Saturn traditionally, which explains the mix of rebel and systems-thinker.</p>
+<h3>♓ Pisces Rising</h3>
+<p>Soft edges. Pisces Rising absorbs the mood of a room the way a sponge takes water, and can seem like a different person depending on the company — not from dishonesty, but from genuine permeability. People find them soothing and artistic, and sometimes frustratingly hard to schedule. Neptune rules this Ascendant, so boundaries are a lifelong practice rather than a default setting.</p>
+<h2>No birth time? Here is what you can and cannot know</h2>
+<p>This is where most calculators quietly cheat, so let us be specific. The Rising sign changes roughly every two hours — but not evenly. Because of the tilt of the ecliptic, some signs climb over the horizon much faster than others, and the effect grows with latitude. In New York, an Aries Ascendant can be gone in little over an hour while Libra Rising lingers for close to two and a half. Near the equator the signs take turns more evenly; in London or Toronto the fast signs get faster still. The practical meaning: "born sometime in the morning" narrows you to three or four possible Rising signs, not one, and twins born forty minutes apart can genuinely have different Ascendants if a boundary fell between them.</p>
+<p>The Moon is kinder. It moves about 13 degrees a day and spends roughly two and a half days in each sign, so for most birthdays the date alone gives the right Moon sign. The trap is the ingress day, when the Moon crosses into a new sign: a baby born at 2 a.m. and another at 10 p.m. on that date have different Moon signs. If you run this calculator without a birth time, we compute the Moon for midday and warn you when your result sits close enough to a boundary that the time of day could flip it. The Sun is kinder still — only cusp-day births need the clock, and the <a href="/zodiac-sign-calculator/">zodiac sign calculator</a> shows the exact ingress moment for those.</p>
+<p>Where do people actually find a birth time? The long-form birth certificate in many US states and countries records it, even when the short wallet version does not. Hospital medical records usually have it, and parents can request them. Baby books, baptism records, and the family story about "just after the evening news" are worth more than nothing — a two-hour window often leaves only one or two candidate Rising signs, and reading the twelve descriptions above against how strangers treat you is a reasonable tiebreaker, with the honest caveat that we all recognise ourselves in flattering text. What does not work is a calculator that asks only for your birthday and then announces a Rising sign. The astronomy does not allow it, and neither do we.</p>
+<h2>How this calculator works</h2>
+<p>Your birth date, time, and birthplace are converted to a single UTC moment using the birthplace's real time-zone rules, historical daylight saving included — a July birth in Chicago in 1990 is not treated like a January one. From that moment we compute the Sun's and Moon's true ecliptic longitudes with Astronomy Engine, an open-source ephemeris accurate to about an arcminute, and the Ascendant from local sidereal time and your birthplace latitude and longitude using the standard spherical-astronomy formula. Tropical zodiac, whole-sign houses, degrees shown to the minute. Everything runs in your browser; your birth data is not uploaded unless you sign in and save a chart.</p>
+<p>That precision matters at boundaries. If your Rising sign comes out at 29 degrees, you were minutes from the next sign, and a birth time rounded by a busy midwife could flip it — worth knowing before you build an identity on it. The same goes for a Moon at 0 degrees. We show the degree precisely so you can judge for yourself how solid each placement is.</p>
+<p>Once you have the trio, the natural next steps: compare Moon and Rising signs with a partner using the <a href="/ascendant-compatibility-calculator/">Ascendant compatibility calculator</a> and the <a href="/zodiac-compatibility/">Sun-sign compatibility test</a>, look at one placement at a time with the <a href="/moon-sign-calculator/">Moon sign calculator</a> and <a href="/rising-sign-calculator/">rising sign calculator</a>, or cast the <a href="/birth-chart-calculator/">full birth chart</a> and see where Mercury, Venus, and Mars landed. The trio is the summary; the chart is the book.</p>
+{method_note()}
+{faq_html(faqs)}"""
+    page("/sun-moon-rising-calculator/",
+         "Sun Moon Rising Calculator — Free Sun, Moon & Rising Sign | RealZodiacTest",
+         "Free online sun moon and rising sign calculator: your Sun, Moon, and Rising signs with exact degrees from a real ephemeris, what each sign actually does, all 12 Rising signs described, and honest answers if you do not know your birth time.",
+         body, 0.9, schema=faq_schema(faqs), scripts=("app", "astronomy.browser.min", "astro"))
+
+def build_ascendant_compat():
+    # Ascendant (Rising sign) compatibility + natal chart compatibility layer.
+    rising_style = {
+        "aries": "comes in fast and direct — first to speak, first to move, visibly impatient with small talk",
+        "taurus": "comes in calm and unhurried — grounded presence, good taste, and a pace that refuses to be rushed",
+        "gemini": "comes in curious and talkative — quick eyes, quicker questions, and an easy, youthful energy",
+        "cancer": "comes in soft and watchful — warm once comfortable, guarded until the room feels safe",
+        "leo": "comes in warm and noticeable — generous presence, expressive style, and natural stage light",
+        "virgo": "comes in precise and understated — observant, helpful, and quietly assessing the details",
+        "libra": "comes in gracious and polished — diplomatic, aesthetic, and tuned to everyone else in the room",
+        "scorpio": "comes in intense and private — still water, direct gaze, and very little given away for free",
+        "sagittarius": "comes in open and blunt — big laugh, bigger plans, and zero interest in pretending",
+        "capricorn": "comes in composed and capable — reserved, dry-humoured, and already three steps into a plan",
+        "aquarius": "comes in original and slightly detached — friendly but unconventional, watching the group as much as joining it",
+        "pisces": "comes in gentle and dreamy — soft edges, artistic style, and a mood that shifts with the room",
+    }
+    element_text = {
+        "Fire": "Two Fire Ascendants recognise each other's tempo instantly: direct, warm, and allergic to boredom. First impressions spark easily and daily life stays in motion; the work is pacing — two accelerators and no brake.",
+        "Earth": "Two Earth Ascendants present the same way: steady, practical, and hard to ruffle. Routines mesh, money and home decisions come naturally, and trust builds through consistency. The work is novelty — comfort can quietly become a rut.",
+        "Air": "Two Air Ascendants meet in conversation first: curious, social, and quick. You will rarely run out of things to say or people to see; the work is follow-through, because two ideas people can talk a plan to death instead of living it.",
+        "Water": "Two Water Ascendants read each other's moods before a word is spoken. The presentation layer is soft, intuitive, and protective; home feels like a refuge. The work is boundaries — two sponges can amplify each other's weather.",
+        "Air|Fire": "Fire presentation meets Air presentation and both light up: one brings the spark, the other brings the oxygen and the audience. Socially effortless and rarely dull; the work is depth — keep feeding the fire something real.",
+        "Earth|Water": "Earth steadiness and Water softness make the classic nourishing pairing: one builds the container, the other fills it with feeling. Daily life tends to feel safe and well-run; the work is change, which both of you would rather postpone.",
+        "Earth|Fire": "Fire wants to move now; Earth wants to check the ground first. The friction is mostly about pace and risk, not affection — Fire reads Earth as slow, Earth reads Fire as reckless. Explicit agreements about money and plans dissolve most of it.",
+        "Fire|Water": "The steam pairing: Fire presentation is direct and hot, Water presentation is indirect and cool. Each can feel scalded or extinguished by the other's default style. It works when Fire learns softness is not weakness and Water says needs out loud.",
+        "Air|Earth": "Air presents through ideas, Earth through results. Air can read Earth as unimaginative, Earth can read Air as all talk. In practice the pairing is complementary — vision plus execution — once each stops grading the other by their own rubric.",
+        "Air|Water": "Air wants to talk it through, Water wants to feel it through. The mismatch is in processing style, not care: logic can land as coldness, and hints can land as confusion. Naming feelings in plain words is the whole fix.",
+    }
+    mode_text = {
+        "Cardinal": "Both Cardinal: two initiators. Starting things together is easy; deciding whose direction wins is the recurring negotiation.",
+        "Fixed": "Both Fixed: two anchors. Loyalty and staying power are exceptional; so is the standoff when you disagree. Pick your hills carefully.",
+        "Mutable": "Both Mutable: two adapters. You flex around each other and around life easily; someone has to occasionally be the one who decides and finishes.",
+        "Cardinal|Fixed": "Cardinal starts, Fixed sustains. A workable engine — as long as the starter respects the sustainer's pace and the sustainer lets new things begin.",
+        "Cardinal|Mutable": "Cardinal leads, Mutable adjusts. Generally smooth daily rhythm, with the Mutable partner needing a real vote, not just a supporting role.",
+        "Fixed|Mutable": "Fixed holds the shape, Mutable keeps it livable. Comfortable once the Fixed partner stops reading flexibility as flakiness.",
+    }
+    angle_text = {
+        0: "Same Rising sign (conjunction): you present to the world almost identically — same first moves, same style signals, same blind spots. Instant recognition, and a shared chart ruler setting the tone for both of you.",
+        1: "Semi-sextile (30° apart): neighbouring styles that need small translations. Nothing dramatic — just different defaults about pace and presentation that reward a little curiosity.",
+        2: "Sextile (60° apart): an easy, friendly angle. Your presentation styles actively help each other — introductions, social settings, and first impressions tend to go well together.",
+        3: "Square (90° apart): the friction angle. You approach new situations in ways that can genuinely irritate each other, especially under stress. It is also the angle of growth: each of you is practising what the other does naturally.",
+        4: "Trine (120° apart): the flow angle. Same element, natural understanding — being together in public and in daily routines feels unforced.",
+        5: "Quincunx (150° apart): styles with almost nothing in common, which can feel oddly compelling. Daily-life logistics need explicit negotiation because your defaults simply do not overlap.",
+        6: "Opposite Rising signs (180° apart): each of you has the other's Descendant sign rising — the classic attraction signature. You present as exactly what the other looks for in a partner, which is magnetic and, on bad days, a mirror argument.",
+    }
+    sign_data = [dict(slug=s["slug"], name=s["name"], glyph=s["glyph"], element=s["element"],
+                      mode=s["mode"], ruler=s["ruler"], keywords=s["keywords"],
+                      rising=rising_style[s["slug"]]) for s in SIGNS]
+    options = "".join(f'<option value="{s["slug"]}">{s["glyph"]} {s["name"]} Rising ({s["element"]})</option>' for s in SIGNS)
+    data_json = json.dumps({"signs": sign_data, "element": element_text, "mode": mode_text,
+                            "angle": {str(k): v for k, v in angle_text.items()}}, ensure_ascii=False)
+    tool = f"""<div class="tool" data-asc-compat>
+<div class="grid2">
+<div><label for="asc-a">Your Rising sign (Ascendant)</label><select id="asc-a">{options}</select></div>
+<div><label for="asc-b">Their Rising sign (Ascendant)</label><select id="asc-b">{options}</select></div>
+</div>
+<p><button class="btn" id="asc-go" type="button">Calculate Ascendant compatibility — free</button></p>
+<p class="small">Don't know a Rising sign? It needs an exact birth time and place — use the <a href="/rising-sign-calculator/">rising sign calculator</a> or get the full picture with the <a href="/big-three-calculator/">Big Three calculator</a>, then come back.</p>
+<div class="result" id="asc-out" aria-live="polite"></div>
+</div>
+<script>
+(function(){{
+var D={data_json};
+var EL={{"Fire":92,"Earth":90,"Air":88,"Water":91,"Air|Fire":88,"Earth|Water":90,"Earth|Fire":58,"Fire|Water":52,"Air|Earth":60,"Air|Water":64}};
+var MD={{"Cardinal":55,"Fixed":50,"Mutable":78,"Cardinal|Fixed":62,"Cardinal|Mutable":74,"Fixed|Mutable":70}};
+var ANG={{0:70,1:62,2:88,3:48,4:95,5:58,6:66}};
+var RULER_EL={{"Mars":"Fire","Venus":"Earth","Mercury":"Air","the Moon":"Water","the Sun":"Fire","Pluto":"Water","Jupiter":"Fire","Saturn":"Earth","Uranus":"Air","Neptune":"Water"}};
+var RULER_BONUS={{"Mars|Venus":92,"the Moon|the Sun":90,"Jupiter|Mercury":80,"the Moon|Venus":86,"Mars|Pluto":78,"Mercury|Saturn":72,"Jupiter|Neptune":84,"Neptune|Venus":88,"Jupiter|the Sun":88,"Pluto|Saturn":60,"Mars|Saturn":55,"Mercury|Neptune":62}};
+function pk(x,y){{return x===y?x:[x,y].sort().join("|");}}
+function clamp(x){{return Math.max(35,Math.min(98,Math.round(x)));}}
+function esc(x){{return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");}}
+function bar(label,v){{return '<div class="bar-row"><span>'+label+'</span><span class="bar"><i style="width:'+v+'%"></i></span><b>'+v+'</b></div>';}}
+var selA=document.getElementById("asc-a"),selB=document.getElementById("asc-b"),out=document.getElementById("asc-out");
+selA.value="leo";selB.value="libra";
+function render(){{
+  var a=null,b=null;
+  D.signs.forEach(function(s,i){{s.i=i;if(s.slug===selA.value)a=s;if(s.slug===selB.value)b=s;}});
+  var element=EL[pk(a.element,b.element)],mode=MD[pk(a.mode,b.mode)];
+  var ruler=a.ruler===b.ruler?85:(RULER_BONUS[pk(a.ruler,b.ruler)]!=null?RULER_BONUS[pk(a.ruler,b.ruler)]:EL[pk(RULER_EL[a.ruler],RULER_EL[b.ruler])]-6);
+  var yang=function(e){{return e==="Fire"||e==="Air";}};
+  var polarity=yang(a.element)===yang(b.element)?72:84;
+  var d=Math.min(Math.abs(a.i-b.i),12-Math.abs(a.i-b.i)),angle=ANG[d];
+  var total=clamp(element*.40+mode*.20+ruler*.20+polarity*.10+angle*.10);
+  var verdict=total>=85?"A naturally harmonious presentation match":total>=75?"A strong match in daily life and first impressions":total>=65?"A workable match that rewards small translations":total>=55?"A challenging match with genuine growth in it":"A difficult match — chemistry must do heavy lifting";
+  out.innerHTML='<div class="score-ring"><b>'+total+'</b><span>/ 100 match</span></div>'
+    +'<p style="text-align:center" class="serif"><strong style="font-size:24px">'+a.glyph+" "+a.name+" Rising + "+b.glyph+" "+b.name+' Rising</strong><br>'+verdict+'</p>'
+    +bar("First impression",clamp(element*.55+angle*.45))
+    +bar("Daily rhythm",clamp(mode*.50+element*.50))
+    +bar("Social ease",clamp(polarity*.50+ruler*.50))
+    +bar("Long-term ease",clamp(element*.40+mode*.30+angle*.30))
+    +"<p><strong>"+a.name+" Rising</strong> "+esc(a.rising)+". <strong>"+b.name+" Rising</strong> "+esc(b.rising)+".</p>"
+    +"<p>"+esc(D.element[pk(a.element,b.element)])+"</p>"
+    +"<p>"+esc(D.mode[pk(a.mode,b.mode)])+" "+esc(D.angle[String(d)])+"</p>"
+    +'<p class="small">Free score from the same transparent element model as our <a href="/zodiac-compatibility/">zodiac compatibility test</a>: element 40% · mode 20% · chart rulers 20% · polarity 10% · sign angle 10%. Same pair, same score, every time. For entertainment.</p>';
+}}
+document.getElementById("asc-go").addEventListener("click",render);
+selA.addEventListener("change",render);selB.addEventListener("change",render);
+render();
+}})();
+</script>"""
+    element_rows = "".join(
+        f"<tr><td>{k.replace('|', ' + ')}</td><td>{v}</td></tr>"
+        for k, v in element_text.items())
+    faqs = [
+        ("What is Ascendant compatibility?",
+         "It compares the two Rising signs (Ascendants) in a pair of natal charts: how each person comes across, starts things, and moves through daily life. Because the Ascendant sets the chart's houses and ruler, astrologers treat Ascendant-to-Ascendant contact as the presentation and lifestyle layer of compatibility — the part friends see, and the part that decides whether ordinary Tuesdays feel easy."),
+        ("Is this a natal chart compatibility calculator?",
+         "It is one layer of one. Full natal chart compatibility (synastry) compares both complete charts: Sun, Moon, Venus, Mars, the Ascendant/Descendant axis, and the aspects between them. This calculator scores the Ascendant layer instantly; cast both charts free in the birth chart calculator and compare Big Threes for the personal layers, then use the zodiac compatibility test for the Sun-sign score."),
+        ("I don't know my Rising sign. Can I still use this?",
+         "You need it first — the Ascendant changes roughly every two hours, so it cannot be derived from a birth date alone, and we never guess it. With your birth date, time, and place, the rising sign calculator computes it astronomically in seconds; the Big Three calculator gives Sun, Moon, and Rising together."),
+        ("Is having the same Rising sign good for compatibility?",
+         "It usually feels like instant recognition: same presentation style, same first moves, same chart ruler. The shared blind spots are the trade-off — neither of you naturally supplies what the sign lacks, so the relationship does well to import that quality deliberately."),
+        ("What if our Rising signs are opposite each other?",
+         "That is the classic attraction signature: each person has the other's Descendant sign rising, so you present as what the other instinctively looks for in a partner. It is magnetic and complementary, with mirror-style arguments as the known cost. Many long marriages have it."),
+        ("Is the Ascendant compatibility calculator free?",
+         OFFER["free"] + " Deep readings are included in Pro and in the one-time Full Report ($6.99)."),
+    ]
+    body = f"""<h1>Ascendant Compatibility Calculator — Rising Sign Match</h1>
+<p class="sub">Pick two Rising signs for an instant Ascendant compatibility score — the presentation and daily-life layer of natal chart compatibility.</p>
+{tool}
+<h2>What Ascendant compatibility actually measures</h2>
+<p>Your Sun sign is identity, your Moon sign is emotional need, and your <strong>Ascendant (Rising sign)</strong> is the interface: first impressions, physical presence, style, and how you approach anything new. Two people can have harmonious Sun signs and still grate daily because their Ascendants run at different speeds — one charges in, the other watches from the doorway. That is the layer this calculator scores: whether your ways of showing up in the world help or hinder each other, at parties, at home, and under stress.</p>
+<p>It is also the layer other people notice. Friends routinely guess Rising signs before Sun signs, and couples often describe Ascendant harmony as 'we just move through life the same way' — or its absence as 'we want the same things, but getting anywhere together is exhausting.'</p>
+<h2>Natal chart compatibility: where the Ascendant fits</h2>
+<p>A full <strong>natal chart compatibility</strong> reading — synastry — overlays two complete birth charts and reads several layers at once: Sun-to-Sun for identity fit, Moon-to-Moon for emotional fit, Venus and Mars for attraction and desire, and the Ascendant/Descendant axis for presentation and partnership style. No single layer decides a relationship; each answers a different question.</p>
+<p>This page covers the Ascendant layer with the same transparent element model as our <a href="/zodiac-compatibility/">zodiac compatibility test</a>. For the rest of the picture, cast both charts in the <a href="/birth-chart-calculator/">birth chart calculator</a>, compare Sun, Moon, and Rising together with the <a href="/big-three-calculator/">Big Three calculator</a>, and read the pair guide from the <a href="/zodiac-compatibility/">compatibility matrix</a>. If the Ascendant score is low but the Moon and Venus contacts are strong, the relationship usually feels deep but logistically bumpy; the reverse feels smooth and social but can lack emotional glue.</p>
+<h2>How the score is calculated</h2>
+<p>Element harmony 40% (same element, Fire–Air, and Earth–Water pairings score highest), mode dynamic 20% (Cardinal/Fixed/Mutable — who starts, who sustains, who adapts), chart rulers 20% (the planets ruling each Ascendant, e.g. Venus-ruled Libra Rising meeting Mars-ruled Aries Rising), yin/yang polarity 10%, and the angle between the signs 10% (trines flow, squares grind, oppositions attract). Sub-scores re-weight the same ingredients for first impression, daily rhythm, social ease, and long-term ease. It is deterministic: the same pair always gets the same score, and no pair is hopeless — a low number tells you where the translation work will be, not whether to bother.</p>
+<h2>Element combinations at a glance</h2>
+<div style="overflow-x:auto"><table><tr><th>Ascendant elements</th><th>What it feels like</th></tr>{element_rows}</table></div>
+<h2>Don't know your Rising sign?</h2>
+<p>The Ascendant is whatever sign was rising on the eastern horizon at your birth minute, so it needs an exact birth time and place — a date alone cannot produce it, and anyone offering it from a date is guessing. Use the <a href="/rising-sign-calculator/">rising sign calculator</a> for the Ascendant and Midheaven, or the <a href="/big-three-calculator/">Big Three calculator</a> for Sun, Moon, and Rising in one pass. Both compute from a real ephemeris in your browser; your birth data is not uploaded. No birth time at all? Check a birth certificate or hospital record — and meanwhile the <a href="/zodiac-compatibility/">Sun-sign compatibility test</a> and Moon-sign comparison still give you two of the three main layers.</p>
+{method_note()}
+{faq_html(faqs)}"""
+    page("/ascendant-compatibility-calculator/",
+         "Ascendant Compatibility Calculator — Rising Sign & Natal Chart Match | RealZodiacTest",
+         "Free Ascendant compatibility calculator: score two Rising signs for first-impression, daily-rhythm and social fit — the presentation layer of natal chart compatibility.",
+         body, 0.85, schema=faq_schema(faqs))
 
 def build_pricing():
     faqs = [
@@ -1090,6 +1315,8 @@ def main():
     build_tools()
     build_compat_hub()
     build_chart_pages()
+    build_sun_moon_rising()
+    build_ascendant_compat()
     build_pricing()
     build_sign_hubs()
     build_pairs()
