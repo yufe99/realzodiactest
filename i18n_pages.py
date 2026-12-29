@@ -57,6 +57,10 @@ def _pricing_cards(c):
 <p class="small">{c['cancel_note']} {c['refund_note']}</p>"""
 
 
+CROSS_HD = {
+ "es": '<h2>Tu arcano de 2027: el año que viene, según tu fecha de nacimiento</h2><p>Tu signo dice quién eres; tu arcano del año dice qué te pide 2027. En nuestro sitio hermano, la <a href="https://humandesignchart.online/es/calculadora-de-arcanos/">calculadora de arcanos</a> es gratis y sin registro: tu arcano personal, de talento, central y tu tema de 2027 mes a mes. Y la <a href="https://humandesignchart.online/es/matriz-del-destino/">Matriz del Destino completa</a> suma corazón, línea del dinero y cola kármica. Como aquí, los cálculos son gratis; solo los informes profundos cuestan.</p>',
+ "pt": '<h2>Seu arcano de 2027: o ano que vem, pela sua data de nascimento</h2><p>Seu signo diz quem você é; seu arcano do ano diz o que 2027 pede de você. No nosso site irmão, a <a href="https://humandesignchart.online/pt/calculadora-de-arcanos/">calculadora de arcanos</a> é grátis e sem cadastro: seu arcano pessoal, de talento, central e seu tema de 2027 mês a mês. E a <a href="https://humandesignchart.online/pt/matriz-do-destino/">Matriz do Destino completa</a> soma coração, linha do dinheiro e cauda cármica. Como aqui, os cálculos são grátis; só os relatórios profundos custam.</p>',
+}
 def build_i18n(page, compat_widget, faq_html, faq_schema, esc):
     for lang in LANGS:
         c = CONTENT.get(lang)
@@ -79,6 +83,7 @@ def build_i18n(page, compat_widget, faq_html, faq_schema, esc):
 <ul class="hero-points"><li>{esc(c['free_note'])}</li></ul></div>
 <div>{compat_widget(labels=labels)}</div></section>
 <div class="grid3">{sign_cards}</div>
+{CROSS_HD.get(lang, "")}
 <h2>{esc(c['pricing_h1'])}</h2>
 {_pricing_cards(c)}
 {faq_html(faqs, c.get('faq_heading', 'FAQ'))}"""
