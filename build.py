@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://realzodiactest.com"
 GA4 = "G-7CVX1D4PLB"
 CLARITY = "zk6jgonxhs"
-LASTMOD = "2026-12-26"
+LASTMOD = "2026-12-29"
 HELLO = "hello@realzodiactest.com"
 CITY = json.load(open(os.path.join(ROOT, "city-quiz-data.json"), encoding="utf-8"))
 
@@ -43,22 +43,50 @@ def hub():
 <div><h3>Company</h3><a href="/pricing/">Pricing</a><a href="/about/">About &amp; method</a><a href="/contact/">Contact</a><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a><a href="/refund-policy/">Refund Policy</a><a href="mailto:{HELLO}">{HELLO}</a></div>
 </div></section>"""
 
-def page(path, title, desc, body, priority=0.8, noindex=False, schema=None, scripts=("app",), canonical=None):
+LANG_ORDER = ["en", "es", "pt", "de", "fr", "it", "nl", "pl"]
+HREFLANG = {"en": "en", "es": "es", "pt": "pt-BR", "de": "de", "fr": "fr", "it": "it", "nl": "nl", "pl": "pl"}
+ALT_EN = {"home": "/", "pricing": "/pricing/", "compat": "/zodiac-compatibility/",
+          "city": "/zodiac-city-match/", "guide": "/tools/"}
+def alt_path(lang, key):
+    if lang == "en":
+        return ALT_EN[key]
+    return f"/{lang}/" if key == "home" else f"/{lang}/{key}/"
+def lang_switch(lang, key):
+    items = []
+    for l in LANG_ORDER:
+        href = alt_path(l, key or "home")
+        items.append(f"<b>{l.upper()}</b>" if l == lang else f'<a href="{href}">{l.upper()}</a>')
+    return '<span class="lang-switch">' + " ".join(items) + "</span>"
+
+def page(path, title, desc, body, priority=0.8, noindex=False, schema=None, scripts=("app",), canonical=None,
+         lang="en", alt_key=None, nav=None, i18n_js=""):
     url = canonical or (BASE + path)
     robots = "noindex, follow" if noindex else "index, follow"
     ld = ""
     if schema:
         ld = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False) + "</script>"
     script_tags = "".join(f'<script src="/assets/{s}.js" defer></script>' for s in scripts)
+    alt_tags = ""
+    if alt_key:
+        alt_tags = "".join(
+            f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{BASE}{alt_path(l, alt_key)}">'
+            for l in LANG_ORDER)
+        alt_tags += f'<link rel="alternate" hreflang="x-default" href="{BASE}{ALT_EN[alt_key]}">'
+    nav = nav or {}
+    nav_compat = nav.get("compat", ("Compatibility", "/zodiac-compatibility/"))
+    nav_chart = nav.get("chart", ("Birth Chart", "/birth-chart-calculator/"))
+    nav_city = nav.get("city", ("City Match", "/zodiac-city-match/"))
+    nav_pricing = nav.get("pricing", ("Pricing", "/pricing/"))
+    home_href = "/" if lang == "en" else f"/{lang}/"
     doc = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{HREFLANG[lang]}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{alt_tags}
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -72,7 +100,7 @@ def page(path, title, desc, body, priority=0.8, noindex=False, schema=None, scri
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=20261225b">
+<link rel="stylesheet" href="/assets/style.css?v=20261229v3">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA4}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA4}');</script>
 <script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","{CLARITY}");</script>
@@ -81,13 +109,13 @@ def page(path, title, desc, body, priority=0.8, noindex=False, schema=None, scri
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <header class="site"><div class="nav">
-<a class="logo" href="/">✦ Real<span>ZodiacTest</span></a>
+<a class="logo" href="{home_href}">✦ Real<span>ZodiacTest</span></a>
 <nav class="main" aria-label="Main">
-<a href="/zodiac-compatibility/">Compatibility</a>
-<a href="/birth-chart-calculator/">Birth Chart</a>
-<a href="/zodiac-city-match/">City Match</a>
+<a href="{nav_compat[1]}">{nav_compat[0]}</a>
+<a href="{nav_chart[1]}">{nav_chart[0]}</a>
+<a href="{nav_city[1]}">{nav_city[0]}</a>
 </nav>
-<div class="nav-right"><a class="pricing" href="/pricing/">Pricing</a><span id="accountSlot"></span></div>
+<div class="nav-right">{lang_switch(lang, alt_key)}<a class="pricing" href="{nav_pricing[1]}">{nav_pricing[0]}</a><span id="accountSlot"></span></div>
 </div></header>
 <main class="wrap">
 {body}
@@ -97,7 +125,7 @@ def page(path, title, desc, body, priority=0.8, noindex=False, schema=None, scri
 <p>© 2026 RealZodiacTest · <a href="mailto:{HELLO}">{HELLO}</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund-policy/">Refunds</a></p>
 <p>RealZodiacTest is for entertainment. Compatibility scores use a traditional element model; birth charts use a real astronomical ephemeris (Astronomy Engine, MIT) with whole-sign houses. Nothing here is medical, financial, or relationship advice, and no prediction is guaranteed.</p>
 </div></footer>
-{script_tags}
+{i18n_js}{script_tags}
 </body>
 </html>
 """
@@ -117,17 +145,18 @@ def faq_schema(faqs):
             "mainEntity": [{"@type": "Question", "name": q,
                             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
 
-def faq_html(faqs):
+def faq_html(faqs, heading="Frequently asked questions"):
     items = "".join(f"<details><summary>{esc(q)}</summary><p>{a}</p></details>" for q, a in faqs)
-    return f'<section class="faq"><h2>Frequently asked questions</h2>{items}</section>'
+    return f'<section class="faq"><h2>{esc(heading)}</h2>{items}</section>'
 
-def compat_widget(a="leo", b="aries"):
+def compat_widget(a="leo", b="aries", labels=None):
+    labels = labels or {}
     return f"""<div class="tool" data-compat data-a="{a}" data-b="{b}">
 <div class="grid2">
-<div><label for="sign-a-{a}-{b}">Your sign</label><select id="sign-a-{a}-{b}" data-sign-a></select></div>
-<div><label for="sign-b-{a}-{b}">Their sign</label><select id="sign-b-{a}-{b}" data-sign-b></select></div>
+<div><label for="sign-a-{a}-{b}">{labels.get("your_sign", "Your sign")}</label><select id="sign-a-{a}-{b}" data-sign-a></select></div>
+<div><label for="sign-b-{a}-{b}">{labels.get("their_sign", "Their sign")}</label><select id="sign-b-{a}-{b}" data-sign-b></select></div>
 </div>
-<p><button class="btn" data-compat-go>Calculate compatibility — free</button></p>
+<p><button class="btn" data-compat-go>{labels.get("calc_btn", "Calculate compatibility — free")}</button></p>
 <div class="result" data-compat-out aria-live="polite"></div>
 </div>"""
 
@@ -195,13 +224,14 @@ def build_home():
         f'<li><a href="/compatibility/{pair_slug(a,b)}/">{BY_SLUG[a]["glyph"]} {BY_SLUG[a]["name"]} and {BY_SLUG[b]["glyph"]} {BY_SLUG[b]["name"]} compatibility</a> — {score_pair(a,b)["total"]}/100</li>'
         for a, b in top_pairs)
     sign_cards = "".join(
-        f'<div class="card" style="margin:0;text-align:center"><div style="font-size:40px;color:var(--gold2)">{s["glyph"]}</div>'
+        f'<div class="card" style="margin:0;text-align:center"><div style="font-size:40px;color:var(--wine2)">{s["glyph"]}</div>'
         f'<div class="serif" style="font-size:24px">{s["name"]}</div><div class="small">{s["dates"]}<br>{s["element"]} · {s["mode"]}</div>'
         f'<p class="small"><a href="/compatibility/{s["slug"]}/">Compatibility</a> · <a href="/{s["slug"]}-city/">Best city</a></p></div>'
         for s in SIGNS)
-    body = f"""<h1>Zodiac Compatibility Test — Are You Two Written in the Stars?</h1>
+    body = f"""<section class="hero"><div><h1>Zodiac Compatibility Test — Are You Two Written in the Stars?</h1>
 <p class="sub">Pick your sign and theirs. Get an instant compatibility score with love, communication, trust, and long-term breakdowns — free, unlimited, and computed the same way every time.</p>
-{compat_widget()}
+<ul class="hero-points"><li>Free · no sign-up</li><li>All 78 sign pairs</li><li>Real ephemeris birth charts</li></ul></div>
+<div>{compat_widget()}</div></section>
 <h2>More than a Sun sign: your Big Three</h2>
 <p>Compatibility between Sun signs is the headline, but your Moon sign decides what you need emotionally and your Rising sign decides how you meet the world. Calculate all three from your real birth moment — true ephemeris, in your browser, nothing uploaded. New to the trio? Start with the <a href="/sun-moon-rising-calculator/">Sun Moon Rising calculator</a>, which explains what each of the three actually does; the Big Three page adds the chart wheel, placements, and aspects.</p>
 <p><a class="btn" href="/big-three-calculator/">Calculate my Big Three — free</a> <a class="btn ghost" href="/birth-chart-calculator/">Full birth chart</a></p>
@@ -228,7 +258,7 @@ def build_home():
         faq_schema(faqs)]}
     page("/", "Zodiac Compatibility Test & Birth Chart Calculator | RealZodiacTest",
          "Free zodiac compatibility test with love, communication, trust and long-term scores for all 78 sign pairs, plus a real birth chart calculator, Big Three, and zodiac city match.",
-         body, 1.0, schema=schema)
+         body, 1.0, schema=schema, alt_key="home")
 
 def build_tools():
     tools = [
@@ -253,7 +283,7 @@ def build_tools():
 {method_note()}"""
     page("/tools/", "Astrology Calculators — Compatibility, Birth Chart, Big Three | RealZodiacTest",
          "Free astrology calculators: zodiac compatibility, birth chart, Big Three, rising sign, moon sign, zodiac sign, daily horoscope, and city match.",
-         body, 0.9)
+         body, 0.9, alt_key="guide")
 
 def build_compat_hub():
     head = "".join(f"<th>{s['glyph']}<br>{s['name'][:3]}</th>" for s in SIGNS)
@@ -287,7 +317,7 @@ def build_compat_hub():
 {faq_html(faqs)}"""
     page("/zodiac-compatibility/", "Zodiac Compatibility Test — All 78 Pairs Scored | RealZodiacTest",
          "Free zodiac compatibility test: instant scores for all 78 sign pairs with love, communication, trust and long-term breakdowns, plus a detailed guide for every pair.",
-         body, 0.95, schema=faq_schema(faqs))
+         body, 0.95, schema=faq_schema(faqs), alt_key="compat")
 
 def build_chart_pages():
     # Birth chart
@@ -464,7 +494,7 @@ def build_chart_pages():
 {faq_html(faqs)}"""
     page("/zodiac-city-match/", "Zodiac City Match Quiz — Best City for Your Sign | RealZodiacTest",
          "Free zodiac city quiz: your sign plus 18 lifestyle questions matched against 30 US cities. Reveal your #1 cosmic city match instantly.",
-         body, 0.9, schema=faq_schema(faqs), scripts=("app", "city"))
+         body, 0.9, schema=faq_schema(faqs), scripts=("app", "city"), alt_key="city")
 
 def build_sun_moon_rising():
     # Sun / Moon / Rising cluster page. Hand-written, deliberately not
@@ -709,7 +739,7 @@ def build_pricing():
 {faq_html(faqs)}"""
     page("/pricing/", "Pricing — Free, Full Report $6.99, Pro $9.99/mo or $39/yr | RealZodiacTest",
          "RealZodiacTest pricing: free calculators, one-time Full Report $6.99, Pro Monthly $9.99/month, Pro Yearly $39/year best value. 14-day refund, cancel by email.",
-         body, 0.9, schema=faq_schema(faqs))
+         body, 0.9, schema=faq_schema(faqs), alt_key="pricing")
 
 # ---------------------------------------------------------------- pair pages
 def element_key(a, b):
@@ -1325,6 +1355,8 @@ def main():
     build_lowkd_pages()
     build_legal()
     build_account_report()
+    from i18n_pages import build_i18n
+    build_i18n(page, compat_widget, faq_html, faq_schema, esc)
     # 404 (not in sitemap)
     page("/404", "Page Not Found | RealZodiacTest", "This page drifted out of orbit.",
          """<h1>404 — Lost in Space</h1><p class="sub">This page is not in any constellation we know.</p>
@@ -1362,7 +1394,7 @@ def main():
         "short_name": "RealZodiacTest",
         "description": "Free zodiac compatibility test, birth chart calculator, Big Three, and zodiac city match. Full Report $6.99 one-time; Pro Monthly $9.99/month; Pro Yearly $39/year.",
         "start_url": "/", "display": "standalone",
-        "background_color": "#050914", "theme_color": "#050914",
+        "background_color": "#fdfbfe", "theme_color": "#4a2266",
         "icons": [{"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
                   {"src": "/favicon.png", "sizes": "32x32", "type": "image/png"}],
     }
