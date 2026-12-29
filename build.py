@@ -296,7 +296,7 @@ def build_tools():
         ("/zodiac-sign-calculator/", "Zodiac Sign Calculator", "Your true Sun sign from the Sun's real longitude, cusp days included."),
         ("/real-zodiac-test/", "Real Zodiac Test", "Tropical vs sidereal, Ophiuchus, and what your 'real' sign actually is."),
         ("/daily-horoscope/", "Daily Horoscope", "Today's Sun and Moon read against your sign — personalised edition for Pro."),
-        ("/zodiac-city-match/", "Cosmic City Match", "18 questions + your sign = your best-matching American city."),
+        ("/zodiac-city-match/", "Cosmic City Match", "Zodiac city match quiz: 18 questions + your sign = your best-matching American city."),
         ("/zodiac-love-compatibility/", "Zodiac Love Compatibility", "The highest-scoring love pairings, ranked — plus who each sign matches with."),
         ("/chinese-zodiac-compatibility/", "Chinese Zodiac Compatibility", "12 animal signs scored by trine, secret friend, clash, and harm — with calculator."),
         ("https://humandesignchart.online/2027-arcana-calculator/", "2027 Arcana Calculator", "Your personal 2027 year arcana from your birth date — free on our sister site, with month-by-month preview."),
@@ -306,14 +306,15 @@ def build_tools():
     body = f"""<h1>Astrology Calculators &amp; Tools</h1>
 <p class="sub">Every tool is free to calculate. Birth charts use a real ephemeris in your browser; compatibility uses a transparent element model.</p>
 <div class="grid3">{cards}</div>
+<p><strong>Not sure where to start?</strong> Most people begin with the <a href="/zodiac-compatibility/">zodiac compatibility test</a> or the <a href="/birth-chart-calculator/">birth chart calculator</a>. If you are asking which city fits you, the <a href="/zodiac-city-match/">zodiac city match quiz</a> matches your sign and 18 lifestyle answers against 30 US cities — your best city match and match score are free.</p>
 {method_note()}"""
     schema = {"@context": "https://schema.org", "@type": "ItemList",
               "name": "Astrology Calculators & Tools",
               "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t,
                                    "url": u if u.startswith("http") else BASE + u}
                                   for i, (u, t, d) in enumerate(tools)]}
-    page("/tools/", "Astrology Calculators — Compatibility, Birth Chart, Big Three | RealZodiacTest",
-         "Free astrology calculators: zodiac compatibility, birth chart, Big Three, rising sign, moon sign, zodiac sign, daily horoscope, and city match.",
+    page("/tools/", "Free Astrology Calculators & Zodiac Tools — Compatibility, Birth Chart, City Match | RealZodiacTest",
+         "Free astrology calculators and zodiac tools: compatibility test, birth chart, Big Three, rising sign, moon sign, daily horoscope, and the zodiac city match quiz.",
          body, 0.9, schema=schema, alt_key="guide")
 
 def build_compat_hub():
@@ -515,16 +516,17 @@ def build_chart_pages():
          "No — it is entertainment and daydream fuel, albeit with real city data underneath. Visit before you move, and check jobs, housing, and climate with your head as well as your chart."),
     ]
     body = f"""<h1>Zodiac City Match — Which City Was Made for Your Sign?</h1>
-<p class="sub">Your birthday plus 18 lifestyle questions, matched against 30 American cities. Your #1 city is free.</p>
+<p class="sub">A free zodiac city match: your birthday plus 18 lifestyle questions, matched against 30 American cities. Your #1 city is free.</p>
 <div class="tool" data-city-quiz>
 <div data-quiz-out aria-live="polite"><p>Loading the quiz…</p></div>
 </div>
 <h2>Why a city quiz on an astrology site?</h2>
-<p>Because 'where should I live?' is the most practical question people bring to their chart. Astrocartography maps planetary lines across the globe; our Cosmic City Match takes the friendlier route — your sign's temperament plus your actual lifestyle answers, scored against real cities on pace, outdoors, career, culture, budget, and values. Browse the <a href="/leo-city/">best city for Leo</a> style guides for each sign, the element guides — <a href="/best-cities-for-fire-signs/">fire</a>, <a href="/best-cities-for-earth-signs/">earth</a>, <a href="/best-cities-for-air-signs/">air</a>, <a href="/best-cities-for-water-signs/">water</a> — <a href="/zodiac-signs-perfect-us-cities-ranked/">every sign's perfect US city ranked</a>, and the <a href="/zodiac-relocation-guide/">zodiac relocation guide</a>, or take the quiz for a ranking that is yours alone.</p>
+<p>Because 'where should I live?' is the most practical question people bring to their chart. Astrocartography maps planetary lines across the globe; our Cosmic City Match takes the friendlier route — a zodiac city match built from your sign's temperament plus your actual lifestyle answers, scored against real cities on pace, outdoors, career, culture, budget, and values. Browse the <a href="/leo-city/">best city for Leo</a> style guides for each sign, the element guides — <a href="/best-cities-for-fire-signs/">fire</a>, <a href="/best-cities-for-earth-signs/">earth</a>, <a href="/best-cities-for-air-signs/">air</a>, <a href="/best-cities-for-water-signs/">water</a> — <a href="/zodiac-signs-perfect-us-cities-ranked/">every sign's perfect US city ranked</a>, and the <a href="/zodiac-relocation-guide/">zodiac relocation guide</a>, or take the quiz for a ranking that is yours alone.</p>
+<p>Not sure where to start? Browse all our free <a href="/tools/">astrology calculators and tools</a> — compatibility, birth chart, Big Three, rising and moon signs — in one directory, then come back to compare cities.</p>
 {method_note()}
 {faq_html(faqs)}"""
-    page("/zodiac-city-match/", "Zodiac City Match Quiz — Best City for Your Sign | RealZodiacTest",
-         "Free zodiac city quiz: your sign plus 18 lifestyle questions matched against 30 US cities. Reveal your #1 cosmic city match instantly.",
+    page("/zodiac-city-match/", "Zodiac City Match Quiz — Which City Matches Your Sign? | RealZodiacTest",
+         "Free zodiac city match: your sign plus 18 lifestyle questions, matched against 30 US cities to reveal your best city match instantly. Your #1 zodiac city is free.",
          body, 0.9, schema=faq_schema(faqs), scripts=("app", "city"), alt_key="city")
 
 def build_sun_moon_rising():
