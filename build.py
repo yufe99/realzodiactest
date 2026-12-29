@@ -307,9 +307,14 @@ def build_tools():
 <p class="sub">Every tool is free to calculate. Birth charts use a real ephemeris in your browser; compatibility uses a transparent element model.</p>
 <div class="grid3">{cards}</div>
 {method_note()}"""
+    schema = {"@context": "https://schema.org", "@type": "ItemList",
+              "name": "Astrology Calculators & Tools",
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t,
+                                   "url": u if u.startswith("http") else BASE + u}
+                                  for i, (u, t, d) in enumerate(tools)]}
     page("/tools/", "Astrology Calculators — Compatibility, Birth Chart, Big Three | RealZodiacTest",
          "Free astrology calculators: zodiac compatibility, birth chart, Big Three, rising sign, moon sign, zodiac sign, daily horoscope, and city match.",
-         body, 0.9, alt_key="guide")
+         body, 0.9, schema=schema, alt_key="guide")
 
 def build_compat_hub():
     head = "".join(f"<th>{s['glyph']}<br>{s['name'][:3]}</th>" for s in SIGNS)
