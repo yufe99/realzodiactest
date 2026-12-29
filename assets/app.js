@@ -3,6 +3,8 @@
 (function(){
 "use strict";
 var SIGNS=[{"slug": "aries", "name": "Aries", "glyph": "\u2648", "dates": "Mar 21 \u2013 Apr 19", "element": "Fire", "mode": "Cardinal", "ruler": "Mars", "keywords": "bold, direct, pioneering", "gift": "igniting momentum where everyone else is still hesitating", "shadow": "impatience that turns small delays into personal insults"}, {"slug": "taurus", "name": "Taurus", "glyph": "\u2649", "dates": "Apr 20 \u2013 May 20", "element": "Earth", "mode": "Fixed", "ruler": "Venus", "keywords": "steady, sensual, loyal", "gift": "building comfort that actually lasts \u2014 money, home, and trust included", "shadow": "stubbornness that mistakes every change for a loss"}, {"slug": "gemini", "name": "Gemini", "glyph": "\u264a", "dates": "May 21 \u2013 Jun 20", "element": "Air", "mode": "Mutable", "ruler": "Mercury", "keywords": "curious, quick, versatile", "gift": "connecting ideas and people that nobody else thought to introduce", "shadow": "scattered attention that leaves conversations \u2014 and partners \u2014 half-finished"}, {"slug": "cancer", "name": "Cancer", "glyph": "\u264b", "dates": "Jun 21 \u2013 Jul 22", "element": "Water", "mode": "Cardinal", "ruler": "the Moon", "keywords": "intuitive, protective, devoted", "gift": "making people feel genuinely at home, wherever that home happens to be", "shadow": "retreating into the shell and expecting others to guess why"}, {"slug": "leo", "name": "Leo", "glyph": "\u264c", "dates": "Jul 23 \u2013 Aug 22", "element": "Fire", "mode": "Fixed", "ruler": "the Sun", "keywords": "radiant, generous, proud", "gift": "making ordinary moments feel like occasions worth dressing up for", "shadow": "pride that hears every critique as a demotion"}, {"slug": "virgo", "name": "Virgo", "glyph": "\u264d", "dates": "Aug 23 \u2013 Sep 22", "element": "Earth", "mode": "Mutable", "ruler": "Mercury", "keywords": "precise, helpful, discerning", "gift": "quietly fixing the system everyone else had learned to live with", "shadow": "criticism \u2014 of self first, then of everyone within range"}, {"slug": "libra", "name": "Libra", "glyph": "\u264e", "dates": "Sep 23 \u2013 Oct 22", "element": "Air", "mode": "Cardinal", "ruler": "Venus", "keywords": "graceful, fair, partnership-minded", "gift": "turning conflict into conversation and rooms into places people want to stay", "shadow": "indecision that outsources every hard choice to whoever is nearest"}, {"slug": "scorpio", "name": "Scorpio", "glyph": "\u264f", "dates": "Oct 23 \u2013 Nov 21", "element": "Water", "mode": "Fixed", "ruler": "Pluto", "keywords": "intense, private, transformative", "gift": "seeing exactly what is going on beneath the polite surface", "shadow": "control and suspicion that test people until they fail"}, {"slug": "sagittarius", "name": "Sagittarius", "glyph": "\u2650", "dates": "Nov 22 \u2013 Dec 21", "element": "Fire", "mode": "Mutable", "ruler": "Jupiter", "keywords": "honest, adventurous, philosophical", "gift": "turning setbacks into stories and strangers into travel companions", "shadow": "restlessness and bluntness that trample feelings on the way to the truth"}, {"slug": "capricorn", "name": "Capricorn", "glyph": "\u2651", "dates": "Dec 22 \u2013 Jan 19", "element": "Earth", "mode": "Cardinal", "ruler": "Saturn", "keywords": "ambitious, disciplined, dry-witted", "gift": "climbing steadily while everyone else is still announcing the climb", "shadow": "workaholism and emotional armour that partners have to excavate"}, {"slug": "aquarius", "name": "Aquarius", "glyph": "\u2652", "dates": "Jan 20 \u2013 Feb 18", "element": "Air", "mode": "Fixed", "ruler": "Uranus", "keywords": "original, humane, independent", "gift": "imagining the future early and inviting everyone else into it", "shadow": "detachment that treats feelings as an interesting weather report"}, {"slug": "pisces", "name": "Pisces", "glyph": "\u2653", "dates": "Feb 19 \u2013 Mar 20", "element": "Water", "mode": "Mutable", "ruler": "Neptune", "keywords": "compassionate, artistic, dreamy", "gift": "feeling what a room needs before anyone says it out loud", "shadow": "escapism and boundaries so soft they dissolve under pressure"}];
+var I18N=window.RZT_I18N||null;
+if(I18N&&I18N.signs)SIGNS.forEach(function(s,i){if(I18N.signs[i])s.name=I18N.signs[i];});
 var bySlug={}; SIGNS.forEach(function(s,i){s.i=i;bySlug[s.slug]=s;});
 function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 window.RZT={SIGNS:SIGNS,bySlug:bySlug,esc:esc};
@@ -47,24 +49,28 @@ function scorePair(aSlug,bSlug){
     long_term:clamp(element*.35+mode*.25+ruler*.20+angle*.20)};
 }
 window.RZT.scorePair=scorePair;
-function verdict(t){return t>=85?"A rare, naturally harmonious match":t>=75?"A strong match with real staying power":t>=65?"A workable match that rewards effort":t>=55?"A challenging match with genuine growth in it":"A difficult match — chemistry must do heavy lifting";}
+function verdict(t){if(I18N&&I18N.verdicts)return I18N.verdicts[t>=85?0:t>=75?1:t>=65?2:t>=55?3:4];
+return t>=85?"A rare, naturally harmonious match":t>=75?"A strong match with real staying power":t>=65?"A workable match that rewards effort":t>=55?"A challenging match with genuine growth in it":"A difficult match — chemistry must do heavy lifting";}
 function pairSlug(a,b){return bySlug[a].i<=bySlug[b].i?a+"-"+b:b+"-"+a;}
 window.RZT.pairSlug=pairSlug;
 
 function bar(label,v){return '<div class="bar-row"><span>'+label+'</span><span class="bar"><i style="width:'+v+'%"></i></span><b>'+v+'</b></div>';}
 function compatResultHTML(aSlug,bSlug){
   var a=bySlug[aSlug],b=bySlug[bSlug],s=scorePair(aSlug,bSlug);
-  var brief=a.name+" ("+a.element+", "+a.keywords+") meets "+b.name+" ("+b.element+", "+b.keywords+"). "+
+  var el=function(e){return I18N&&I18N.elements&&I18N.elements[e]?I18N.elements[e]:e;};
+  var brief=I18N? (a.glyph+" "+a.name+" ("+el(a.element)+") + "+b.glyph+" "+b.name+" ("+el(b.element)+") — "+verdict(s.total)+".")
+    : a.name+" ("+a.element+", "+a.keywords+") meets "+b.name+" ("+b.element+", "+b.keywords+"). "+
     a.name+" brings "+a.gift+"; "+b.name+" brings "+b.gift+". Watch "+a.name+"'s "+a.shadow+
     (aSlug===bSlug?" — doubled, because you share it.":" and "+b.name+"'s "+b.shadow+".");
-  return '<div class="score-ring"><b>'+s.total+'</b><span>/ 100 match</span></div>'+
+  var B=I18N&&I18N.bars?I18N.bars:{love:"Love",communication:"Communication",trust:"Trust",long_term:"Long-term"};
+  return '<div class="score-ring"><b>'+s.total+'</b><span>/ 100 '+(I18N&&I18N.match_word?esc(I18N.match_word):"match")+'</span></div>'+
    '<p style="text-align:center" class="serif"><strong style="font-size:24px">'+a.glyph+" "+a.name+" + "+b.glyph+" "+b.name+"</strong><br>"+verdict(s.total)+"</p>"+
-   bar("Love",s.love)+bar("Communication",s.communication)+bar("Trust",s.trust)+bar("Long-term",s.long_term)+
+   bar(B.love,s.love)+bar(B.communication,s.communication)+bar(B.trust,s.trust)+bar(B.long_term,s.long_term)+
    "<p>"+esc(brief)+"</p>"+
-   '<p><a class="btn ghost" href="/compatibility/'+pairSlug(aSlug,bSlug)+'/">Read the full '+a.name+" and "+b.name+' compatibility guide</a> '+
-   '<button class="btn" data-deep-compat="'+aSlug+"|"+bSlug+'">Deep reading (Pro / Report)</button></p>'+
+   '<p><a class="btn ghost" href="/compatibility/'+pairSlug(aSlug,bSlug)+'/">'+(I18N&&I18N.guide_link_text?esc(I18N.guide_link_text):"Read the full "+a.name+" and "+b.name+" compatibility guide")+'</a> '+
+   '<button class="btn" data-deep-compat="'+aSlug+"|"+bSlug+'">'+(I18N&&I18N.deep_btn?esc(I18N.deep_btn):"Deep reading (Pro / Report)")+'</button></p>'+
    '<div class="deep-out"></div>'+
-   '<p class="small">Free score from our element model: element 40% · mode 20% · rulers 20% · polarity 10% · sign angle 10%. Same pair, same score, every time. For entertainment.</p>';
+   '<p class="small">'+(I18N&&I18N.free_note?esc(I18N.free_note):"Free score from our element model: element 40% · mode 20% · rulers 20% · polarity 10% · sign angle 10%. Same pair, same score, every time. For entertainment.")+'</p>';
 }
 window.RZT.compatResultHTML=compatResultHTML;
 
@@ -128,7 +134,7 @@ window.RZT.me=function(){
         '<a href="/account/" style="color:var(--ink);text-decoration:none">'+esc(me.name||me.email)+'</a>'+
         '<span class="planpill'+(tier==="free"?" free":"")+'">'+(tier==="free"?"Free":tier==="yearly"?"Pro Yearly":"Pro Monthly")+"</span>";
     }else{
-      slot.innerHTML='<a class="btn ghost" style="padding:8px 16px;min-height:40px" href="/api/auth/google/start?returnTo='+encodeURIComponent(location.pathname)+'">Login</a>';
+      slot.innerHTML='<a class="btn ghost" style="padding:8px 16px;min-height:40px" href="/api/auth/google/start?returnTo='+encodeURIComponent(location.pathname)+'">' + (I18N&&I18N.login?esc(I18N.login):"Login") + '</a>';
     }
   });
 })();
