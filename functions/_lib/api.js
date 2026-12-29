@@ -10,6 +10,7 @@
 //   waffo:order:<id>        pending/credited checkout orders
 //   waffo:dedup:<env>-<id>  webhook idempotency markers
 //   quiz:<token>/paid:<token> legacy city-quiz unlock records (kept readable)
+//   lead:<email>            saved city-quiz result summaries (opt-in flag kept)
 //
 // Canonical offer (home/pricing/terms/privacy/refund/manifest aligned):
 // Free: unlimited compatibility scores + brief reading, Big Three +
@@ -745,6 +746,38 @@ async function legacyVerify(env, url) {
   return json({ paid: Boolean(paid), orderId: paid?.orderId ?? null, quiz: quiz ? { zodiac: quiz.zodiac ?? null, answers: quiz.answers ?? null } : null });
 }
 
+
+// --- Saved city-quiz results (email capture, real KV storage) ----------------
+// Stores the email + a result summary (#1 city only, never the paid Top 5)
+// so the result can be retrieved on request. Marketing use requires the
+// separate opt-in flag; without it the record is storage only. No email is
+// sent by this endpoint (no sending infrastructure bound yet).
+const LEAD_SIGNS = new Set(["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"]);
+async function saveResultsLead(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (!kvBound(env)) return kvNotBound();
+  if (rateLimited(`lead:${clientIp(request)}`, 10, 3600 * 1000)) return json({ error: "rate_limited" }, 429);
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+  if (body.website) return json({ ok: true, saved: true }); // honeypot: silently drop bots
+  const email = String(body.email || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) return json({ error: "invalid_email" }, 400);
+  const sign = String(body.sign || "").toLowerCase();
+  if (!LEAD_SIGNS.has(sign)) return json({ error: "invalid_sign" }, 400);
+  const city = String(body.city || "").trim().slice(0, 80);
+  const state = String(body.state || "").trim().slice(0, 40);
+  const score = Math.round(Number(body.score));
+  if (!city || !Number.isFinite(score) || score < 0 || score > 100) return json({ error: "invalid_result" }, 400);
+  const key = `lead:${email}`;
+  const existing = (await kvJson(env, key)) || { email, results: [], opt_in: false, created_at: new Date().toISOString() };
+  existing.results = [{ sign, city, state, score, saved_at: new Date().toISOString(), source: "zodiac-city-match" },
+    ...(Array.isArray(existing.results) ? existing.results : [])].slice(0, 20);
+  if (body.opt_in === true) existing.opt_in = true;
+  existing.updated_at = new Date().toISOString();
+  await kvPut(env, key, existing);
+  return json({ ok: true, saved: true, opt_in: existing.opt_in });
+}
+
 // --- Status + router --------------------------------------------------------------
 async function payStatus(env) {
   const mode = waffoMode(env);
@@ -783,6 +816,7 @@ export async function handleApi(request, env) {
   if (path === "/api/daily") return dailyApi(request, env);
   if (path === "/api/report") return reportApi(request, env, url);
   if (path === "/api/verify") return legacyVerify(env, url);
+  if (path === "/api/leads/save-results") return saveResultsLead(request, env);
   if (path === "/api/pay/status") return payStatus(env);
   if (path === "/api/waffo/admin-setup") return waffoAdminSetup(request, env, url);
   if (path === "/api/waffo/checkout" || path === "/api/pay/checkout" || path === "/api/checkout") return waffoCheckout(request, env);

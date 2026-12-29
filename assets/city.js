@@ -39,11 +39,27 @@ function renderStart(){
   month.addEventListener("change",update);day.addEventListener("input",update);
   start.addEventListener("click",function(){step=0;answers={};renderQuestion();});
 }
+var FEEDBACK={
+  pace:"Pace noted — your ideal Tuesday is coming into focus ✦",
+  outdoor:"Climate and outdoors logged. Some cities just quietly left your list.",
+  career_ambition:"Ambition calibrated. The ladder-climbers and lifestyle-first cities are sorting themselves out.",
+  nightlife:"Culture taste recorded — your future Friday nights thank you.",
+  budget_flex:"Budget honesty noted. That answer moves rankings more than any other.",
+  liberal:"Values in. One last stretch — your city is almost named."};
+function microFeedback(){
+  if(step===0||step%3!==0)return "";
+  var prev=flat[step-1];
+  var msg=FEEDBACK[prev.dim]||"";
+  if(step===flat.length-3)msg="Almost there — three questions between you and your city ✦";
+  return msg?'<p class="small" style="color:var(--wine);font-weight:600" aria-live="polite">'+esc(msg)+"</p>":"";
+}
 function renderQuestion(){
   if(step>=flat.length){renderResults();return;}
   var item=flat[step];
-  out.innerHTML='<div class="small">'+esc(item.label)+" · Question "+(step+1)+" of "+flat.length+'</div>'+
-    '<div class="progress"><i style="width:'+Math.round(step/flat.length*100)+'%"></i></div>'+
+  var pct=Math.round(step/flat.length*100);
+  out.innerHTML='<div class="small">'+esc(item.label)+" · Question "+(step+1)+" of "+flat.length+" · "+pct+'% there</div>'+
+    '<div class="progress" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Quiz progress"><i style="width:'+pct+'%"></i></div>'+
+    microFeedback()+
     '<h3 style="margin-top:6px">'+esc(item.q.text)+"</h3>"+
     item.q.options.map(function(o,i){return '<button class="quiz-opt" data-opt="'+i+'">'+esc(o.text)+"</button>";}).join("")+
     (step>0?'<button class="btn ghost" data-back>Back</button>':"");
@@ -95,6 +111,30 @@ function renderResults(){
     "<p>"+esc(first.city.desc)+"</p>"+(hookText?"<p>"+esc(hookText)+"</p>":"")+
     "<p>For a "+sign.name+" ("+sign.element+", "+sign.keywords+"), this city fits because it rewards "+sign.gift+" — while giving your shadow side ("+sign.shadow+") less room to run the show.</p>"+
     locked+
+    '<div class="card"><h3>Share your city match</h3>'+
+    '<p data-share-text>\u201cI\'m a '+sign.name+' and my #1 city is '+esc(first.city.name)+'\u201d — '+first.score+'% match. '+
+    'Make a share card image, copy the text, or send it straight to a friend.</p>'+
+    '<p><button class="btn" data-share-card>Create my share card image</button> '+
+    '<button class="btn ghost" data-copy-share>Copy share text</button> '+
+    '<button class="btn ghost" data-native-share>Share\u2026</button></p>'+
+    '<div data-share-out aria-live="polite"></div></div>'+
+    '<div class="card"><h3>Inside the Full Report — chapter preview</h3>'+
+    '<p class="small">A preview of the contents only; the readings themselves unlock with the report.</p><ol>'+
+    '<li><strong>Your city Top 5, ranked</strong> — all five cities with match scores</li>'+
+    '<li><strong>Six-dimension breakdown</strong> — pace, outdoors, career, culture, budget and values for each city</li>'+
+    '<li><strong>Why each city fits you</strong> — a personalised story per city, from your answers and your sign</li>'+
+    '<li><strong>Compatibility deep reading</strong> — love, communication, conflict and advice for your pair</li>'+
+    '<li><strong>Birth-chart deep reading</strong> — your placements interpreted as one story</li></ol>'+
+    '<p class="small">Your #1 city and match score above are free and stay free. The Full Report ($6.99 one-time) contains the chapters above; Pro Monthly ($9.99/month) and Pro Yearly ($39/year) include them repeatedly.</p></div>'+
+    '<div class="card"><h3>Save your results</h3>'+
+    '<p>Leave your email and we will store your result summary — '+sign.name+', #1 city '+esc(first.city.name)+', '+first.score+'% match — in our system so it can be retrieved for you later. '+
+    'We do not sell your data. Tick the box only if you also want occasional astrology emails; leave it unticked and we simply keep the summary on file. '+
+    'See our <a href="/privacy/">Privacy Policy</a>.</p>'+
+    '<label for="cq-save-email">Email</label><input id="cq-save-email" type="email" autocomplete="email" placeholder="you@example.com">'+
+    '<input type="text" data-honeypot tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">'+
+    '<label style="font-weight:400"><input type="checkbox" data-opt-in style="width:auto;min-height:0"> Also email me occasional astrology tips and new tools (optional)</label>'+
+    '<p><button class="btn" data-save-results>Save my results</button></p>'+
+    '<div data-save-out aria-live="polite"></div></div>'+
     '<div class="card"><h3>See your full Top 5</h3><p>The complete ranking with your six-dimension breakdown (pace, outdoors, career, culture, budget, values) and a personalised story for each city is in the <strong>Full Report — $6.99 one-time</strong>, which also includes your compatibility deep reading and birth-chart deep reading. Pro Monthly ($9.99/month) includes 3 full city reports a month; Pro Yearly ($39/year) is unlimited (fair use 100/month).</p>'+
     '<p><button class="btn" data-plan="report">Get the Full Report — $6.99</button> <a class="btn ghost" href="/pricing/">Compare Pro plans</a></p>'+
     '<div data-checkout-msg></div>'+
@@ -128,6 +168,107 @@ function renderResults(){
     }).catch(function(){proBtn.disabled=false;});
   });
   out.querySelector("[data-restart]").addEventListener("click",renderStart);
+  bindShareAndSave(first);
   out.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function shareText(first){
+  return "I'm a "+sign.name+" and my #1 city is "+first.city.name+", "+first.city.state+
+    " ("+first.score+"% match) \u2014 find yours free at realzodiactest.com/zodiac-city-match/";
+}
+function drawShareCard(first){
+  var c=document.createElement("canvas");c.width=1080;c.height=1350;
+  var x=c.getContext("2d");
+  var g=x.createLinearGradient(0,0,1080,1350);
+  g.addColorStop(0,"#2a1245");g.addColorStop(.55,"#4a2266");g.addColorStop(1,"#8e4a7a");
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  var seed=42;
+  for(var i=0;i<140;i++){seed=(seed*1103515245+12345)%2147483648;
+    var sx=seed%1080;seed=(seed*1103515245+12345)%2147483648;var sy=seed%1350;
+    x.fillStyle="rgba(255,255,255,"+(0.25+(seed%60)/100)+")";
+    x.beginPath();x.arc(sx,sy,1+(seed%3),0,7);x.fill();}
+  x.textAlign="center";x.fillStyle="#f4c6de";
+  x.font="600 44px Georgia,serif";x.fillText("\u2726 RealZodiacTest \u2726",540,150);
+  x.font="160px Georgia,serif";x.fillStyle="#ffffff";x.fillText(sign.glyph,540,380);
+  x.font="italic 54px Georgia,serif";x.fillStyle="#efe3fa";
+  x.fillText("I'm a "+sign.name+" and my #1 city is",540,500);
+  x.font="700 96px Georgia,serif";x.fillStyle="#ffffff";
+  var cityLine=first.city.name+", "+first.city.state;
+  while(x.measureText(cityLine).width>940&&x.font.indexOf("96px")>-1){x.font="700 76px Georgia,serif";}
+  x.fillText(cityLine,540,640);
+  x.beginPath();x.arc(540,830,120,0,7);x.strokeStyle="#f4c6de";x.lineWidth=5;x.stroke();
+  x.font="700 84px Georgia,serif";x.fillText(first.score+"%",540,855);
+  x.font="30px Georgia,serif";x.fillStyle="#f4c6de";x.fillText("MATCH",540,905);
+  x.font="38px Georgia,serif";x.fillStyle="#efe3fa";
+  x.fillText(first.city.vibe.slice(0,3).join(" \u00b7 "),540,1080);
+  x.font="34px Georgia,serif";x.fillStyle="#ffffff";
+  x.fillText("Find yours free: realzodiactest.com/zodiac-city-match",540,1240);
+  return c;
+}
+function bindShareAndSave(first){
+  var shareOut=out.querySelector("[data-share-out]");
+  var cardBtn=out.querySelector("[data-share-card]");
+  cardBtn.addEventListener("click",function(){
+    var canvas=drawShareCard(first);
+    var url=canvas.toDataURL("image/png");
+    shareOut.innerHTML='<p><img alt="Share card: '+esc(shareText(first))+'" src="'+url+'" style="max-width:320px;width:100%;border-radius:16px"></p>'+
+      '<p><a class="btn" download="my-zodiac-city-'+sign.slug+'.png" href="'+url+'">Download share card (PNG)</a></p>'+
+      '<p class="small">Post it anywhere — the card carries your sign, city and score, nothing else.</p>';
+  });
+  out.querySelector("[data-copy-share]").addEventListener("click",function(){
+    var text=shareText(first);
+    function done(){shareOut.innerHTML='<p class="small ok">Copied: \u201c'+esc(text)+'\u201d</p>';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");}catch(e){}
+      document.body.removeChild(ta);done();
+    }
+  });
+  out.querySelector("[data-native-share]").addEventListener("click",function(){
+    var text=shareText(first);
+    var canvas=drawShareCard(first);
+    function shareTextOnly(){
+      if(navigator.share){navigator.share({title:"My zodiac city match",text:text,url:"https://realzodiactest.com/zodiac-city-match/"}).catch(function(){});}
+      else shareOut.innerHTML='<p class="small">Sharing is not available in this browser — use \u201cCopy share text\u201d or download the card image instead.</p>';
+    }
+    if(canvas.toBlob&&navigator.canShare){
+      canvas.toBlob(function(blob){
+        if(!blob){shareTextOnly();return;}
+        var file=new File([blob],"my-zodiac-city-"+sign.slug+".png",{type:"image/png"});
+        if(navigator.canShare({files:[file]})){
+          navigator.share({title:"My zodiac city match",text:text,files:[file]}).catch(function(){});
+        }else shareTextOnly();
+      },"image/png");
+    }else shareTextOnly();
+  });
+  var saveBtn=out.querySelector("[data-save-results]");
+  saveBtn.addEventListener("click",function(){
+    var email=out.querySelector("#cq-save-email").value.trim();
+    var saveOut=out.querySelector("[data-save-out]");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      saveOut.innerHTML='<div class="notice err">Please enter a valid email so we can store your result against it.</div>';return;
+    }
+    saveBtn.disabled=true;saveBtn.textContent="Saving\u2026";
+    fetch("/api/leads/save-results",{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({email:email,sign:sign.slug,city:first.city.name,state:first.city.state,
+        score:first.score,opt_in:out.querySelector("[data-opt-in]").checked,
+        website:out.querySelector("[data-honeypot]").value})})
+    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
+    .then(function(res){
+      saveBtn.disabled=false;saveBtn.textContent="Save my results";
+      if(res.ok&&res.j.saved){
+        saveOut.innerHTML='<div class="notice ok">Saved \u2713 Your '+sign.name+' result ('+esc(first.city.name)+', '+first.score+'%) is stored against '+esc(email)+'. '+
+          (res.j.opt_in?"You also opted in to occasional astrology emails — thank you.":"No marketing emails will be sent; the summary is simply on file.")+
+          ' To retrieve or delete it, email hello@realzodiactest.com.</div>';
+      }else{
+        saveOut.innerHTML='<div class="notice err">That could not be saved just now — please try again in a moment, or email hello@realzodiactest.com and we will keep your result on file manually.</div>';
+      }
+    }).catch(function(){
+      saveBtn.disabled=false;saveBtn.textContent="Save my results";
+      saveOut.innerHTML='<div class="notice err">Network hiccup — your result is still on screen above. Please try saving again.</div>';
+    });
+  });
 }
 })();
