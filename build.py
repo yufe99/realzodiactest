@@ -58,6 +58,25 @@ def lang_switch(lang, key):
         items.append(f"<b>{l.upper()}</b>" if l == lang else f'<a href="{href}">{l.upper()}</a>')
     return '<span class="lang-switch">' + " ".join(items) + "</span>"
 
+PROMO_2027={
+ "en":("✦ Free: Your 2027 Arcana — see what the year holds →","Close"),
+ "es":("✦ Gratis: Tu arcano de 2027 — descubre qué te depara el año →","Cerrar"),
+ "pt":("✦ Grátis: Seu arcano de 2027 — veja o que o ano reserva →","Fechar"),
+ "de":("✦ Kostenlos: Dein Arkana für 2027 — sieh, was das Jahr bringt →","Schließen"),
+ "fr":("✦ Gratuit : votre arcane 2027 — découvrez ce que l'année vous réserve →","Fermer"),
+ "it":("✦ Gratis: il tuo arcano del 2027 — scopri cosa ti riserva l'anno →","Chiudi"),
+ "nl":("✦ Gratis: jouw arcana voor 2027 — ontdek wat het jaar brengt →","Sluiten"),
+ "pl":("✦ Za darmo: Twoje arkanum na 2027 rok — zobacz, co przyniesie ten rok →","Zamknij"),
+}
+def promo_bar(path,lang):
+    if path not in ("/","/es/","/pt/","/de/","/fr/","/it/","/nl/","/pl/"): return ""
+    text,close=PROMO_2027.get(lang,PROMO_2027["en"])
+    href={"es":"https://humandesignchart.online/es/calculadora-de-arcanos/",
+          "pt":"https://humandesignchart.online/pt/calculadora-de-arcanos/"}.get(lang,"https://humandesignchart.online/2027-arcana-calculator/")
+    return (f'<div class="promo-bar" id="promo-2027"><a href="{href}">{text}</a>'
+      f'<button type="button" class="promo-close" aria-label="{close}">×</button></div>'
+      "<script>(function(){var b=document.getElementById('promo-2027');try{if(localStorage.getItem('promo2027closed')){b.remove();return}}catch(e){}"
+      "b.querySelector('.promo-close').onclick=function(){try{localStorage.setItem('promo2027closed','1')}catch(e){}b.remove()}})();</script>")
 def page(path, title, desc, body, priority=0.8, noindex=False, schema=None, scripts=("app",), canonical=None,
          lang="en", alt_key=None, nav=None, i18n_js=""):
     url = canonical or (BASE + path)
@@ -100,7 +119,7 @@ def page(path, title, desc, body, priority=0.8, noindex=False, schema=None, scri
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=20261229v3">
+<link rel="stylesheet" href="/assets/style.css?v=20261229promo">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA4}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA4}');</script>
 <script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","{CLARITY}");</script>
@@ -108,7 +127,7 @@ def page(path, title, desc, body, priority=0.8, noindex=False, schema=None, scri
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
-<header class="site"><div class="nav">
+{promo_bar(path,lang)}<header class="site"><div class="nav">
 <a class="logo" href="{home_href}">✦ Real<span>ZodiacTest</span></a>
 <nav class="main" aria-label="Main">
 <a href="{nav_compat[1]}">{nav_compat[0]}</a>
