@@ -37,7 +37,7 @@ def hub():
     cities = "".join(f'<a href="/{s["slug"]}-city/">Best city for {s["name"]}</a>' for s in SIGNS)
     return f"""<section class="hub wrap" aria-label="Site directory"><div class="cols">
 <div><h3>Compatibility</h3><a href="/zodiac-compatibility/">Zodiac compatibility test</a><a href="/ascendant-compatibility-calculator/">Ascendant compatibility calculator</a><a href="/zodiac-love-compatibility/">Zodiac love compatibility</a><a href="/chinese-zodiac-compatibility/">Chinese zodiac compatibility</a>{compat}</div>
-<div><h3>Calculators</h3><a href="/tools/">All astrology calculators</a><a href="/birth-chart-calculator/">Birth chart calculator</a><a href="/big-three-calculator/">Big Three calculator</a><a href="/rising-sign-calculator/">Rising sign calculator</a><a href="/moon-sign-calculator/">Moon sign calculator</a><a href="/zodiac-sign-calculator/">Zodiac sign calculator</a><a href="/real-zodiac-test/">Real zodiac test</a><a href="/daily-horoscope/">Daily horoscope</a></div>
+<div><h3>Calculators</h3><a href="/tools/">All astrology calculators</a><a href="/birth-chart-calculator/">Birth chart calculator</a><a href="/big-three-calculator/">Big Three calculator</a><a href="/rising-sign-calculator/">Rising sign calculator</a><a href="/moon-sign-calculator/">Moon sign calculator</a><a href="/zodiac-sign-calculator/">Zodiac sign calculator</a><a href="/real-zodiac-test/">Real zodiac test</a><a href="/daily-horoscope/">Daily horoscope</a><a href="https://humandesignchart.online/2027-arcana-calculator/">2027 arcana calculator (sister site)</a><a href="https://humandesignchart.online/matrix-of-destiny-calculator/">Matrix of Destiny chart</a></div>
 <div><h3>City Match</h3><a href="/zodiac-city-match/">Cosmic City Match quiz</a>{cities}</div>
 <div><h3>Signs</h3>{''.join(f'<a href="/compatibility/{s["slug"]}-{s["slug"]}/">{s["glyph"]} {s["name"]} ({s["dates"]})</a>' for s in SIGNS)}</div>
 <div><h3>Company</h3><a href="/pricing/">Pricing</a><a href="/about/">About &amp; method</a><a href="/contact/">Contact</a><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a><a href="/refund-policy/">Refund Policy</a><a href="mailto:{HELLO}">{HELLO}</a></div>
@@ -246,6 +246,8 @@ def build_home():
 <h2>Love compatibility, sign by sign</h2>
 <p>Asking who your sign actually matches with? Start with <a href="/zodiac-love-compatibility/">zodiac love compatibility</a> for the highest-scoring love pairings, or go sign by sign: {''.join(f'<a href="/what-zodiac-sign-is-{x["slug"]}-compatible-with/">What is {x["name"]} compatible with?</a> · ' for x in SIGNS)}</p>
 <p>Prefer the Eastern system? Our <a href="/chinese-zodiac-compatibility/">Chinese zodiac compatibility</a> chart scores all 12 animal signs by trine, secret-friend, clash, and harm relationships.</p>
+<h2>Your 2027 arcana: the year ahead, by birth date</h2>
+<p>Signs describe who you are; your year arcana describes what 2027 asks of you. On our sister site, the free <a href="https://humandesignchart.online/2027-arcana-calculator/">2027 arcana calculator</a> turns your birth date into your personal 2027 theme (2027 is an 11, Strength, year for everyone) with a month-by-month preview — free, no sign-up, same as our calculators. Want the whole map? The <a href="https://humandesignchart.online/matrix-of-destiny-calculator/">Matrix of Destiny chart</a> adds heart, money line and karmic tail, and the <a href="https://humandesignchart.online/arcana-calculator/">arcana calculator</a> shows your personal, talent and center arcanas. Calculations there are free too; only the deep written reports cost.</p>
 <h2>Pricing</h2>
 {pricing_cards()}
 {method_note()}
@@ -275,6 +277,8 @@ def build_tools():
         ("/zodiac-city-match/", "Cosmic City Match", "18 questions + your sign = your best-matching American city."),
         ("/zodiac-love-compatibility/", "Zodiac Love Compatibility", "The highest-scoring love pairings, ranked — plus who each sign matches with."),
         ("/chinese-zodiac-compatibility/", "Chinese Zodiac Compatibility", "12 animal signs scored by trine, secret friend, clash, and harm — with calculator."),
+        ("https://humandesignchart.online/2027-arcana-calculator/", "2027 Arcana Calculator", "Your personal 2027 year arcana from your birth date — free on our sister site, with month-by-month preview."),
+        ("https://humandesignchart.online/matrix-of-destiny-calculator/", "Matrix of Destiny Chart", "Full free matrix chart: center, heart, money line and karmic tail from your birth date."),
     ]
     cards = "".join(f'<div class="card" style="margin:0"><h3><a href="{u}">{t}</a></h3><p>{d}</p></div>' for u, t, d in tools)
     body = f"""<h1>Astrology Calculators &amp; Tools</h1>
