@@ -248,6 +248,7 @@ def build_home():
         f'<p class="small"><a href="/compatibility/{s["slug"]}/">Compatibility</a> · <a href="/{s["slug"]}-city/">Best city</a></p></div>'
         for s in SIGNS)
     body = f"""<section class="hero"><div><h1>Which US City Matches Your Zodiac?</h1>
+<p class="hint">Pick any two signs for an instant compatibility score — free, no sign-up.</p>
 <p class="sub">Your sign plus 18 lifestyle questions, matched against 30 American cities — then stay for the compatibility test: pick your sign and theirs for an instant score with love, communication, trust, and long-term breakdowns, computed the same way every time.</p>
 <p><a class="btn" href="/zodiac-city-match/">Take the free city match quiz →</a></p>
 <p class="sub" style="font-size:16px">Free city match quiz · No sign-up · Instant results</p>
@@ -304,7 +305,9 @@ def build_tools():
     ]
     cards = "".join(f'<div class="card" style="margin:0"><h3><a href="{u}">{t}</a></h3><p>{d}</p></div>' for u, t, d in tools)
     body = f"""<h1>Astrology Calculators &amp; Tools</h1>
+<p class="hint">Pick any two signs for an instant compatibility score — free, no sign-up.</p>
 <p class="sub">Every tool is free to calculate. Birth charts use a real ephemeris in your browser; compatibility uses a transparent element model.</p>
+{compat_widget()}
 <div class="grid3">{cards}</div>
 {method_note()}"""
     schema = {"@context": "https://schema.org", "@type": "ItemList",
