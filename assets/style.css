@@ -114,3 +114,22 @@ footer.site a{color:#f4c6de}
 .promo-close{position:absolute;right:.7rem;top:50%;transform:translateY(-50%);background:none;border:0;color:rgba(255,255,255,.85);font-size:1.25rem;line-height:1;cursor:pointer;padding:.25rem .45rem}
 .promo-close:hover{color:#fff}
 @media(max-width:640px){.promo-bar{padding:.55rem 2.4rem}.promo-bar a{font-size:.9rem}}
+
+/* Libra compatibility hub: keep the calculator inside the first screen at 320x568 */
+@media(max-width:520px){
+.libra-compat-hub header.site{position:static}
+.libra-compat-hub header.site .nav{padding:8px 14px;gap:8px 10px}
+.libra-compat-hub .logo{font-size:22px}
+.libra-compat-hub nav.main{gap:10px}
+.libra-compat-hub nav.main a{font-size:13.5px}
+.libra-compat-hub .lang-switch{font-size:.74rem}
+.libra-compat-hub .nav-right{gap:8px}
+.libra-compat-hub .nav-right a.pricing{font-size:14px}
+.libra-compat-hub main.wrap{padding-top:14px}
+.libra-compat-hub h1{font-size:30px;margin:4px 0 6px}
+.libra-compat-hub .sub{font-size:16px;margin:6px 0 10px}
+.libra-compat-hub .tool{padding:18px;margin:12px 0}
+.libra-compat-hub .tool label{margin:8px 0 4px}
+.libra-compat-hub .tool input,.libra-compat-hub .tool select{min-height:44px;padding:10px 12px}
+.libra-compat-hub .bar-row{grid-template-columns:92px 1fr 38px;font-size:13px}
+}
