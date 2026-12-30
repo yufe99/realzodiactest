@@ -1,0 +1,8 @@
+*.py
+*.md
+city-quiz-data.json
+hidden-checks
+shots
+__pycache__
+.wrangler
+.gitignore
