@@ -14,14 +14,14 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://realzodiactest.com"
 GA4 = "G-7CVX1D4PLB"
 CLARITY = "zk6jgonxhs"
-LASTMOD = "2026-12-29"
+LASTMOD = "2026-12-30"
 HELLO = "hello@realzodiactest.com"
 CITY = json.load(open(os.path.join(ROOT, "city-quiz-data.json"), encoding="utf-8"))
 
 # Canonical offer — keep byte-identical meaning everywhere (Waffo audit).
 OFFER = {
-    "free": "Free: unlimited compatibility scores with brief readings, your Big Three and full birth-chart placements, the city quiz with your #1 match, and the Sun-sign daily horoscope. No sign-up needed.",
-    "report": "Full Report $6.99 one-time: one complete report with the compatibility deep reading, birth-chart deep reading, and your city Top 5 with six-dimension breakdown. No subscription, no auto-renewal; viewable permanently by report link or account.",
+    "free": "Free: unlimited compatibility scores with brief readings, your Big Three and full birth-chart placements, the city quiz with your #3 match revealed free (Top 3 total; #1 best match and #2 locked), and the Sun-sign daily horoscope. No sign-up needed.",
+    "report": "Full Report $6.99 one-time: one complete report with the compatibility deep reading, birth-chart deep reading, and your city Top 3 with six-dimension breakdown. No subscription, no auto-renewal; viewable permanently by report link or account.",
     "monthly": "Pro Monthly $9.99/month: 30 compatibility deep readings/month, 3 birth-chart archives, 3 full city reports/month, personalised daily horoscope, save 10 reports.",
     "yearly": "Pro Yearly $39/year (best value, save 67% vs monthly): 300 compatibility deep readings/month, 10 birth-chart archives, unlimited full city reports (fair use 100/month), personalised daily horoscope plus 1 annual outlook report/year, save 100 reports, priority support.",
     "cancel": f"Subscriptions auto-renew. To cancel, email {HELLO} with the subject \"Cancel Pro\" at least 24 hours before renewal; access continues to the end of the paid period.",
@@ -38,9 +38,9 @@ def hub():
     return f"""<section class="hub wrap" aria-label="Site directory"><div class="cols">
 <div><h3>Compatibility</h3><a href="/zodiac-compatibility/">Zodiac compatibility test</a><a href="/ascendant-compatibility-calculator/">Ascendant compatibility calculator</a><a href="/zodiac-love-compatibility/">Zodiac love compatibility</a><a href="/chinese-zodiac-compatibility/">Chinese zodiac compatibility</a>{compat}</div>
 <div><h3>Calculators</h3><a href="/tools/">All astrology calculators</a><a href="/birth-chart-calculator/">Birth chart calculator</a><a href="/big-three-calculator/">Big Three calculator</a><a href="/rising-sign-calculator/">Rising sign calculator</a><a href="/moon-sign-calculator/">Moon sign calculator</a><a href="/zodiac-sign-calculator/">Zodiac sign calculator</a><a href="/real-zodiac-test/">Real zodiac test</a><a href="/daily-horoscope/">Daily horoscope</a><a href="https://humandesignchart.online/2027-arcana-calculator/">2027 arcana calculator (sister site)</a><a href="https://humandesignchart.online/matrix-of-destiny-calculator/">Matrix of Destiny chart</a></div>
-<div><h3>City Match</h3><a href="/zodiac-city-match/">Cosmic City Match quiz</a><a href="/best-cities-for-fire-signs/">Best cities for fire signs</a><a href="/best-cities-for-earth-signs/">Best cities for earth signs</a><a href="/best-cities-for-air-signs/">Best cities for air signs</a><a href="/best-cities-for-water-signs/">Best cities for water signs</a><a href="/zodiac-signs-perfect-us-cities-ranked/">Every sign's perfect US city, ranked</a><a href="/zodiac-relocation-guide/">Zodiac relocation guide</a>{cities}</div>
+<div><h3>City Match</h3><a href="/zodiac-city-match/">Cosmic City Match quiz</a><a href="/best-cities-for-fire-signs/">Best cities for fire signs</a><a href="/best-cities-for-earth-signs/">Best cities for earth signs</a><a href="/best-cities-for-air-signs/">Best cities for air signs</a><a href="/best-cities-for-water-signs/">Best cities for water signs</a><a href="/zodiac-signs-perfect-us-cities-ranked/">Every sign's perfect US city, ranked</a><a href="/zodiac-relocation-guide/">Zodiac relocation guide</a><a href="/2027-zodiac-city-outlook/">2027 zodiac city outlook</a>{cities}</div>
 <div><h3>Signs</h3>{''.join(f'<a href="/compatibility/{s["slug"]}-{s["slug"]}/">{s["glyph"]} {s["name"]} ({s["dates"]})</a>' for s in SIGNS)}</div>
-<div><h3>Company</h3><a href="/pricing/">Pricing</a><a href="/about/">About &amp; method</a><a href="/contact/">Contact</a><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a><a href="/refund-policy/">Refund Policy</a><a href="mailto:{HELLO}">{HELLO}</a></div>
+<div><h3>Company</h3><a href="/pricing/">Pricing</a><a href="/about/">About &amp; method</a><a href="/contact/">Contact</a><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a><a href="/refund-policy/">Refund Policy</a><a href="/affiliate-disclosure/">Affiliate Disclosure</a><a href="mailto:{HELLO}">{HELLO}</a></div>
 </div></section>"""
 
 LANG_ORDER = ["en", "es", "pt", "de", "fr", "it", "nl", "pl"]
@@ -84,7 +84,7 @@ def page(path, title, desc, body, priority=0.8, noindex=False, schema=None, scri
     ld = ""
     if schema:
         ld = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False) + "</script>"
-    script_tags = "".join(f'<script src="/assets/{s}.js?v=20261229city" defer></script>' for s in scripts)
+    script_tags = "".join(f'<script src="/assets/{s}.js?v=20261230top3" defer></script>' for s in scripts)
     alt_tags = ""
     if alt_key:
         alt_tags = "".join(
@@ -141,7 +141,7 @@ def page(path, title, desc, body, priority=0.8, noindex=False, schema=None, scri
 </main>
 {hub()}
 <footer class="site"><div class="wrap">
-<p>© 2026 RealZodiacTest · <a href="mailto:{HELLO}">{HELLO}</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund-policy/">Refunds</a></p>
+<p>© 2026 RealZodiacTest · <a href="mailto:{HELLO}">{HELLO}</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund-policy/">Refunds</a> · <a href="/affiliate-disclosure/">Affiliate Disclosure</a></p>
 <p>RealZodiacTest is for entertainment. Compatibility scores use a traditional element model; birth charts use a real astronomical ephemeris (Astronomy Engine, MIT) with whole-sign houses. Nothing here is medical, financial, or relationship advice, and no prediction is guaranteed.</p>
 </div></footer>
 {i18n_js}{script_tags}
@@ -163,6 +163,19 @@ def faq_schema(faqs):
     return {"@context": "https://schema.org", "@type": "FAQPage",
             "mainEntity": [{"@type": "Question", "name": q,
                             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
+
+def graph_schema(*items):
+    return {"@context":"https://schema.org","@graph":list(items)}
+def howto_schema(name,desc,steps,url):
+    return {"@type":"HowTo","name":name,"description":desc,"url":BASE+url,
+      "step":[{"@type":"HowToStep","position":i+1,"name":s[0],"text":s[1]} for i,s in enumerate(steps)]}
+def article_schema(title,desc,url):
+    return {"@type":"Article","headline":title,"description":desc,"url":BASE+url,
+      "dateModified":LASTMOD,"author":{"@type":"Organization","name":"RealZodiacTest"},
+      "publisher":{"@type":"Organization","name":"RealZodiacTest","url":BASE+"/"}}
+def itemlist_schema(name,items,url):
+    return {"@type":"ItemList","name":name,"url":BASE+url,"itemListElement":[
+      {"@type":"ListItem","position":i+1,"name":n} for i,n in enumerate(items)]}
 
 def faq_html(faqs, heading="Frequently asked questions"):
     items = "".join(f"<details><summary>{esc(q)}</summary><p>{a}</p></details>" for q, a in faqs)
@@ -205,13 +218,13 @@ def chart_form(kind, need_time=True, need_place=True, cta="Calculate — free"):
 def pricing_cards():
     return f"""<div class="cards cards4">
 <div class="price-card"><h3>Free</h3><div class="price">$0</div>
-<ul><li>Unlimited compatibility scores + brief readings</li><li>Big Three + full birth-chart placements</li><li>City quiz — your #1 match revealed</li><li>Sun-sign daily horoscope</li><li>No sign-up needed</li></ul>
+<ul><li>Unlimited compatibility scores + brief readings</li><li>Big Three + full birth-chart placements</li><li>City quiz — your #3 match revealed free (#1/#2 locked)</li><li>Sun-sign daily horoscope</li><li>No sign-up needed</li></ul>
 <button class="btn ghost" data-plan="free">Start free</button></div>
 <div class="price-card"><h3>Full Report</h3><div class="price">$6.99<small> one-time</small></div>
-<ul><li>Compatibility deep reading for your pair</li><li>Birth-chart deep reading</li><li>City Top 5 with six-dimension breakdown</li><li>Permanent report link, no subscription</li><li>Claim into your account after signing in</li></ul>
+<ul><li>Compatibility deep reading for your pair</li><li>Birth-chart deep reading</li><li>City Top 3 with six-dimension breakdown</li><li>Permanent report link, no subscription</li><li>Claim into your account after signing in</li></ul>
 <button class="btn" data-plan="report">Get the Full Report — $6.99</button></div>
 <div class="price-card"><h3>Pro Monthly</h3><div class="price">$9.99<small>/month</small></div>
-<ul><li>30 compatibility deep readings/month</li><li>3 birth-chart archives</li><li>3 full city reports/month (Top 5 + breakdown)</li><li>Personalised daily horoscope</li><li>Save 10 reports</li></ul>
+<ul><li>30 compatibility deep readings/month</li><li>3 birth-chart archives</li><li>3 full city reports/month (Top 3 + breakdown)</li><li>Personalised daily horoscope</li><li>Save 10 reports</li></ul>
 <button class="btn" data-plan="monthly">Go Pro Monthly — $9.99</button></div>
 <div class="price-card best"><span class="badge">Best value · save 67%</span><h3>Pro Yearly</h3><div class="price">$39<small>/year</small></div>
 <ul><li>300 compatibility deep readings/month</li><li>10 birth-chart archives</li><li>Unlimited full city reports (fair use 100/month)</li><li>Personalised daily horoscope + 1 annual outlook report/year</li><li>Save 100 reports · priority support</li></ul>
@@ -233,7 +246,7 @@ def build_home():
         ("What are the Big Three in astrology?",
          "Your Sun sign (identity), Moon sign (emotional needs), and Rising sign or Ascendant (how you come across). Together they describe far more than the Sun sign alone. The <a href=\"/big-three-calculator/\">Big Three calculator</a> needs your birth date, time, and place — the Rising sign changes about every two hours."),
         ("Which city matches my zodiac sign?",
-         "Take the <a href=\"/zodiac-city-match/\">Cosmic City Match quiz</a>: your sign plus 18 lifestyle questions, matched against 30 US cities across pace, outdoors, career, culture, budget, and values. Your #1 city and match score are free; the full Top 5 is in the Full Report ($6.99 one-time) or Pro."),
+         "Take the <a href=\"/zodiac-city-match/\">Cosmic City Match quiz</a>: your sign plus 18 lifestyle questions, matched against 30 US cities across pace, outdoors, career, culture, budget, and values. Your #3 city and match score are free; your #1 best match and #2 runner-up are in the Full Report ($6.99 one-time) or Pro."),
         ("Is RealZodiacTest free?",
          OFFER["free"] + " " + OFFER["report"] + " " + OFFER["monthly"] + " " + OFFER["yearly"]),
     ]
@@ -251,13 +264,13 @@ def build_home():
 <p class="sub">Your sign plus 18 lifestyle questions, matched against 30 American cities — then stay for the compatibility test: pick your sign and theirs for an instant score with love, communication, trust, and long-term breakdowns, computed the same way every time.</p>
 <p><a class="btn" href="/zodiac-city-match/">Take the free city match quiz →</a></p>
 <p class="sub" style="font-size:16px">Free city match quiz · No sign-up · Instant results</p>
-<ul class="hero-points"><li>Your #1 city free</li><li>All 78 sign pairs</li><li>Real ephemeris birth charts</li></ul></div>
+<ul class="hero-points"><li>Your #3 city free — #1 best match locked</li><li>All 78 sign pairs</li><li>Real ephemeris birth charts</li></ul></div>
 <div>{compat_widget()}</div></section>
 <h2>More than a Sun sign: your Big Three</h2>
 <p>Compatibility between Sun signs is the headline, but your Moon sign decides what you need emotionally and your Rising sign decides how you meet the world. Calculate all three from your real birth moment — true ephemeris, in your browser, nothing uploaded. New to the trio? Start with the <a href="/sun-moon-rising-calculator/">Sun Moon Rising calculator</a>, which explains what each of the three actually does; the Big Three page adds the chart wheel, placements, and aspects.</p>
 <p><a class="btn" href="/big-three-calculator/">Calculate my Big Three — free</a> <a class="btn ghost" href="/birth-chart-calculator/">Full birth chart</a></p>
 <h2>Which city was made for your sign?</h2>
-<p>Our Cosmic City Match blends your sign's traits with 18 lifestyle questions and ranks 30 American cities for you. Your #1 match is free.</p>
+<p>Our Cosmic City Match blends your sign's traits with 18 lifestyle questions and ranks 30 American cities for you into a Top 3. Your #3 match is free; #1 and #2 stay locked.</p>
 <p><a class="btn" href="/zodiac-city-match/">Take the city quiz — free</a></p>
 <p>Browse by element: <a href="/best-cities-for-fire-signs/">best cities for fire signs</a> · <a href="/best-cities-for-earth-signs/">earth signs</a> · <a href="/best-cities-for-air-signs/">air signs</a> · <a href="/best-cities-for-water-signs/">water signs</a> — or see <a href="/zodiac-signs-perfect-us-cities-ranked/">every sign's perfect US city, ranked</a> and our <a href="/zodiac-relocation-guide/">zodiac relocation guide</a>.</p>
 <h2>Popular compatibility pairings</h2>
@@ -367,7 +380,7 @@ def build_chart_pages():
 {chart_form("birth", cta="Calculate my birth chart — free")}
 <h2>What you get, free</h2>
 <p>Your Big Three (Sun, Moon, Rising) with degrees and plain-English readings; every planet's sign, degree, element, and whole-sign house; the chart wheel; and your major aspects (conjunction, sextile, square, trine, opposition) with orbs. Calculation is never paywalled — that is the industry standard and ours. If you only want the trio itself and what each sign is for, the <a href="/sun-moon-rising-calculator/">Sun Moon Rising calculator</a> is the lighter page; come back here when you want the rest of the chart.</p>
-<p>The <strong>deep reading</strong> — planet-by-planet interpretation, Big Three combination, and what to do with it — is included in Pro (Monthly $9.99/month with 3 chart archives, Yearly $39/year with 10) and in the one-time Full Report ($6.99), which also includes your compatibility deep reading and city Top 5.</p>
+<p>The <strong>deep reading</strong> — planet-by-planet interpretation, Big Three combination, and what to do with it — is included in Pro (Monthly $9.99/month with 3 chart archives, Yearly $39/year with 10) and in the one-time Full Report ($6.99), which also includes your compatibility deep reading and city Top 3.</p>
 <h2>Why birth time and place matter</h2>
 <p>The Ascendant moves through a whole sign roughly every two hours, and the Moon changes sign every two and a half days. A chart cast for noon in the wrong time zone can put both in the wrong sign — which is why this calculator asks for your birthplace, converts with real historical time-zone rules (daylight saving included), and refuses to invent a Rising sign when the time is unknown.</p>
 <h2>Method, honestly stated</h2>
@@ -508,24 +521,26 @@ def build_chart_pages():
     # City match
     faqs = [
         ("How does the Cosmic City Match work?",
-         "Your sign contributes its trait profile (pace, outdoors, career, culture, budget, values); your 18 answers contribute yours. We blend answers 60% with sign traits 40% and score 30 US cities on the same six dimensions. Your #1 city and match percentage are free."),
+         "Your sign contributes its trait profile (pace, outdoors, career, culture, budget, values); your 18 answers contribute yours. We blend answers 60% with sign traits 40% and score 30 US cities on the same six dimensions. Your #3 city and match percentage are free; #1 and #2 are locked."),
         ("What is in the full city report?",
-         "Your complete Top 5 ranking, the six-dimension breakdown for each city, and a personalised story for why each city fits you. It is included in the one-time Full Report ($6.99, with compatibility and chart deep readings), Pro Monthly (3 full city reports/month), and Pro Yearly (unlimited, fair use 100/month)."),
+         "Your #1 best match and #2 runner-up (your #3 is free), the six-dimension breakdown for each Top 3 city, and a personalised story for why each city fits you. It is included in the one-time Full Report ($6.99, with compatibility and chart deep readings), Pro Monthly (3 full city reports/month), and Pro Yearly (unlimited, fair use 100/month)."),
         ("Is this relocation advice?",
          "No — it is entertainment and daydream fuel, albeit with real city data underneath. Visit before you move, and check jobs, housing, and climate with your head as well as your chart."),
     ]
     body = f"""<h1>Zodiac City Match — Which City Was Made for Your Sign?</h1>
-<p class="sub">Your birthday plus 18 lifestyle questions, matched against 30 American cities. Your #1 city is free.</p>
+<p class="sub">Your birthday plus 18 lifestyle questions, matched against 30 American cities. Your #3 city is free — #1 best match locked.</p>
 <div class="tool" data-city-quiz>
 <div data-quiz-out aria-live="polite"><p>Loading the quiz…</p></div>
 </div>
 <h2>Why a city quiz on an astrology site?</h2>
 <p>Because 'where should I live?' is the most practical question people bring to their chart. Astrocartography maps planetary lines across the globe; our Cosmic City Match takes the friendlier route — your sign's temperament plus your actual lifestyle answers, scored against real cities on pace, outdoors, career, culture, budget, and values. Browse the <a href="/leo-city/">best city for Leo</a> style guides for each sign, the element guides — <a href="/best-cities-for-fire-signs/">fire</a>, <a href="/best-cities-for-earth-signs/">earth</a>, <a href="/best-cities-for-air-signs/">air</a>, <a href="/best-cities-for-water-signs/">water</a> — <a href="/zodiac-signs-perfect-us-cities-ranked/">every sign's perfect US city ranked</a>, and the <a href="/zodiac-relocation-guide/">zodiac relocation guide</a>, or take the quiz for a ranking that is yours alone.</p>
+<h2>How to take the Cosmic City Match quiz</h2><ol><li><strong>Enter your birthday</strong> so we can place your Sun sign (cusp births use the real Sun position).</li><li><strong>Answer 18 lifestyle questions</strong> on pace, outdoors, career, culture, budget and values — answer for the life you want, not the one you have.</li><li><strong>Reveal your #3 city free</strong>, with its match score.</li><li><strong>Share your result card</strong>, save it by email, or unlock #1 and #2 in the full Top 3 in the Full Report ($6.99 one-time) or Pro.</li></ol>
+<p>Planning a move next year? Read the <a href="/2027-zodiac-city-outlook/">2027 zodiac city outlook</a> for every sign, then take the quiz for a ranking that is yours.</p>
 {method_note()}
 {faq_html(faqs)}"""
     page("/zodiac-city-match/", "Zodiac City Match Quiz — Best City for Your Sign | RealZodiacTest",
-         "Free zodiac city quiz: your sign plus 18 lifestyle questions matched against 30 US cities. Reveal your #1 cosmic city match instantly.",
-         body, 0.9, schema=faq_schema(faqs), scripts=("app", "city"), alt_key="city")
+         "Free zodiac city quiz: your sign plus 18 lifestyle questions matched against 30 US cities. Reveal your #3 cosmic city match free — #1 best match locked.",
+         body, 0.9, schema=graph_schema(faq_schema(faqs), howto_schema("How to take the Cosmic City Match quiz","Find your best-matching US city from your zodiac sign plus 18 lifestyle answers; your #3 city is free, #1 and #2 locked.",[("Enter your birthday","We place your Sun sign from your birth date."),("Answer 18 lifestyle questions","Pace, outdoors, career, culture, budget and values."),("Reveal your #3 city free","See your #3 city and match score; #1 and #2 stay locked."),("Share or unlock the Top 3","Share the result card, or unlock #1 and #2 in the Full Report or Pro.")],"/zodiac-city-match/")), scripts=("app", "city"), alt_key="city")
 
 def build_sun_moon_rising():
     # Sun / Moon / Rising cluster page. Hand-written, deliberately not
@@ -772,15 +787,15 @@ def build_pricing():
 <tr><td>Compatibility deep readings</td><td>—</td><td>1 pair, in your report</td><td>30/month</td><td>300/month</td></tr>
 <tr><td>Big Three + full birth-chart placements</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Birth-chart deep reading / archives</td><td>—</td><td>1 chart, in your report</td><td>3 archives</td><td>10 archives</td></tr>
-<tr><td>City quiz — your #1 match + score</td><td>Free</td><td>Free</td><td>Free</td><td>Free</td></tr>
-<tr><td>Full city Top 5 + six-dimension breakdown</td><td>—</td><td>1 full city report</td><td>3/month</td><td>Unlimited (fair use 100/month)</td></tr>
+<tr><td>City quiz — your #3 match + score (#1/#2 locked)</td><td>Free</td><td>Free</td><td>Free</td><td>Free</td></tr>
+<tr><td>Full city Top 3 + six-dimension breakdown</td><td>—</td><td>1 full city report</td><td>3/month</td><td>Unlimited (fair use 100/month)</td></tr>
 <tr><td>Daily horoscope</td><td>Sun-sign edition</td><td>Sun-sign edition</td><td>Personalised</td><td>Personalised + 1 annual outlook/year</td></tr>
 <tr><td>Saved reports</td><td>—</td><td>Permanent report link</td><td>Save 10</td><td>Save 100</td></tr>
 <tr><td>Subscription / auto-renewal</td><td>None</td><td>None — one-time</td><td>Auto-renews; cancel by email</td><td>Auto-renews; cancel by email</td></tr>
 </table>
-<p class="small">Free means free: no sign-up for the calculators, compatibility scores, or your city #1. Paid plans buy depth — deep readings, the full city Top 5, saved charts and reports — never the basic answer.</p>
+<p class="small">Free means free: no sign-up for the calculators, compatibility scores, or your city #3. Paid plans buy depth — deep readings, your #1 best match and #2 runner-up, saved charts and reports.</p>
 <h2>Refunds, in short</h2>
-<p>{OFFER['refund']} Full details are in our <a href="/refund-policy/">Refund Policy</a>; to claim one, email <a href="mailto:{HELLO}">{HELLO}</a> from your order email and we will process it to your original payment method via Waffo.</p>
+<p>{OFFER['refund']} Full details are in our <a href="/refund-policy/">Refund Policy</a><a href="/affiliate-disclosure/">Affiliate Disclosure</a>; to claim one, email <a href="mailto:{HELLO}">{HELLO}</a> from your order email and we will process it to your original payment method via Waffo.</p>
 <h2>Secure checkout via Waffo</h2>
 <p>Payments are processed by <strong>Waffo</strong>, our payment provider. When you choose a plan, you are taken to Waffo's hosted checkout to enter your payment details there — RealZodiacTest never sees or stores your card number. We store only the order reference, plan, amount and entitlement status needed to unlock what you bought. Prices are in US dollars; any taxes that apply are shown at checkout where required. Questions about a charge: <a href="mailto:{HELLO}">{HELLO}</a>.</p>
 <h2>Which should you choose?</h2>
@@ -919,10 +934,11 @@ def build_city_pages():
         top_score, top = ranked[0]
         hook = CITY["hooks"].get(top["name"], {})
         hook_text = hook.get("fast") if s["element"] in ("Fire", "Air") else hook.get("slow")
+        # Locked generic cards carry NO city name/score in the DOM.
         locked = "".join(
-            f'<div class="card locked" style="margin:12px 0"><div class="blur"><h3>#{i+2} {esc(c["name"])}, {esc(c["state"])} — {v}% match</h3><p>{esc(c["desc"])}</p></div>'
-            f'<div class="lock-note">#{i+2} · {esc(c["name"][0])}···· · {v}% — unlock the full Top 5</div></div>'
-            for i, (v, c) in enumerate(ranked[1:5]))
+            f'<div class="card locked" style="margin:12px 0"><div class="lock-note" style="position:static;transform:none">'
+            f'🔒 #{i+2} generic match — locked<br><span class="small">Your personal Top 3 (free #3, locked #1/#2) comes from the quiz; full breakdowns are in the Full Report ($6.99) or Pro.</span></div></div>'
+            for i in range(2))
         worst_score, worst = ranked[-1]
         zodiac = next(z for z in CITY["zodiacs"] if z["sign"] == s["name"])
         dim_rows = "".join(
@@ -930,7 +946,7 @@ def build_city_pages():
             for k in dim_labels)
         faqs = [
             (f"What is the best city for {s['name']}?",
-             f"By sign traits alone, {top['name']}, {top['state']} ranks #1 for {s['name']} at {top_score}% in our six-dimension model. Your personal ranking can differ once your own lifestyle answers count for 60% — take the <a href=\"/zodiac-city-match/\">Cosmic City Match quiz</a> for a Top 5 that is yours."),
+             f"By sign traits alone, {top['name']}, {top['state']} ranks #1 for {s['name']} at {top_score}% in our six-dimension model. Your personal ranking can differ once your own lifestyle answers count for 60% — take the <a href=\"/zodiac-city-match/\">Cosmic City Match quiz</a> for a Top 3 that is yours."),
             (f"Where should a {s['name']} live?",
              f"Somewhere that provides {s['needs']}. {s['city']}"),
             (f"Which city should {s['name']} avoid?",
@@ -939,7 +955,7 @@ def build_city_pages():
         el_slug = s["element"].lower()
         body = f"""<h1>Best City for {s['glyph']} {s['name']} — Where Should {s['name']} Live?</h1>
 <p class="sub">The best city for {s['name']} in our six-dimension model is {esc(top['name'])}, {esc(top['state'])}, at a {top_score}% generic match. {s['city']}</p>
-<p>That ranking is sign-only — pace, outdoors, career, culture, budget and values scored from {s['name']}'s trait profile against 30 US cities. Your personal best city for {s['name']} can differ once your own answers count for 60%: take the <a href="/zodiac-city-match/">free Cosmic City Match quiz</a> to reveal your #1, compare <a href="/best-cities-for-{el_slug}-signs/">best cities for {el_slug} signs</a>, or see <a href="/zodiac-signs-perfect-us-cities-ranked/">every sign's perfect US city ranked</a>. Moving for real? Read the <a href="/zodiac-relocation-guide/">zodiac relocation guide</a> first. And if a partner is moving with you, check <a href="/compatibility/{s['slug']}/">{s['name']} compatibility</a> and <a href="/what-zodiac-sign-is-{s['slug']}-compatible-with/">what sign {s['name']} is compatible with</a> before you compare leases.</p>
+<p>That ranking is sign-only — pace, outdoors, career, culture, budget and values scored from {s['name']}'s trait profile against 30 US cities. Your personal best city for {s['name']} can differ once your own answers count for 60%: take the <a href="/zodiac-city-match/">free Cosmic City Match quiz</a> to reveal your #3 free, compare <a href="/best-cities-for-{el_slug}-signs/">best cities for {el_slug} signs</a>, or see <a href="/zodiac-signs-perfect-us-cities-ranked/">every sign's perfect US city ranked</a>. Moving for real? Read the <a href="/zodiac-relocation-guide/">zodiac relocation guide</a> first. And if a partner is moving with you, check <a href="/compatibility/{s['slug']}/">{s['name']} compatibility</a> and <a href="/what-zodiac-sign-is-{s['slug']}-compatible-with/">what sign {s['name']} is compatible with</a> before you compare leases.</p>
 <div class="card">
 <p class="small" style="letter-spacing:.1em;text-transform:uppercase">#{1} generic match for {s['name']}</p>
 <h2 style="margin-top:4px">{esc(top['name'])}, {esc(top['state'])} — {top_score}% match</h2>
@@ -949,11 +965,11 @@ def build_city_pages():
 <table><tr><th>Dimension</th><th>{s['name']} wants</th><th>{esc(top['name'])} offers</th></tr>{dim_rows}</table>
 </div>
 <h2>Why {esc(top['name'])} ranks #1 for {s['name']}</h2>
-<p>The table above is the reasoning, dimension by dimension: where {esc(top['name'])}'s scores sit closest to what {s['name']} wants, the match climbs; where they pull apart, it falls. {s['name']} is {s['keywords']} — a {s['mode']} {s['element']} sign ruled by {s['ruler']} — and a city works for this sign when it provides {s['needs']}. {esc(top['name'])} ({esc(' · '.join(top['vibe']))}; cost {esc(top['stats']['cost']).lower()}, climate {esc(top['stats']['climate']).lower()}) comes closest of our 30 cities on that combined profile, which is why it leads the generic list even though a different city may lead yours. The locked cards below show the rest of the generic Top 5 scores; names and breakdowns are part of the paid report, while your personal #1 from the quiz is free.</p>
-<h2>{s['name']}'s Top 5 cities</h2>
-<p>The ranking below is the <em>generic</em> {s['name']} ranking — sign traits only. Your personalised ranking blends your own answers (60%) with your sign (40%) and often reorders it. The full Top 5 with breakdowns is in the Full Report ($6.99 one-time) and Pro; your personal #1 from the quiz is always free.</p>
+<p>The table above is the reasoning, dimension by dimension: where {esc(top['name'])}'s scores sit closest to what {s['name']} wants, the match climbs; where they pull apart, it falls. {s['name']} is {s['keywords']} — a {s['mode']} {s['element']} sign ruled by {s['ruler']} — and a city works for this sign when it provides {s['needs']}. {esc(top['name'])} ({esc(' · '.join(top['vibe']))}; cost {esc(top['stats']['cost']).lower()}, climate {esc(top['stats']['climate']).lower()}) comes closest of our 30 cities on that combined profile, which is why it leads the generic list even though a different city may lead yours. The locked cards below are the rest of the generic Top 3; names and breakdowns are not shown here, while your personal #3 from the quiz is free (#1/#2 locked).</p>
+<h2>{s['name']}'s Top 3 cities</h2>
+<p>The ranking below is the <em>generic</em> {s['name']} ranking — sign traits only. Your personalised ranking blends your own answers (60%) with your sign (40%) and often reorders it. The full Top 3 with breakdowns is in the Full Report ($6.99 one-time) and Pro; your personal #3 from the quiz is always free (#1/#2 locked).</p>
 {locked}
-<p><a class="btn" href="/zodiac-city-match/">Take the quiz — reveal my personal #1 free</a> <a class="btn ghost" href="/pricing/">Unlock the full Top 5</a></p>
+<p><a class="btn" href="/zodiac-city-match/">Take the quiz — reveal my personal #3 free</a> <a class="btn ghost" href="/pricing/">Unlock the full Top 3</a></p>
 <h2>What {s['name']} needs from a city</h2>
 <p>{s['name']} ({s['dates']}, {s['mode']} {s['element']}, ruled by {s['ruler']}) is {s['keywords']}. The gift is {s['gift']}; the shadow is {s['shadow']}. A city works for {s['name']} when it provides {s['needs']} — and quietly fails when it does the opposite, however good it looks in rankings.</p>
 <h2>Cities {s['name']} should think twice about</h2>
@@ -962,10 +978,42 @@ def build_city_pages():
 {faq_html(faqs)}"""
         page(f"/{s['slug']}-city/",
              f"Best City for {s['name']} — Where Should {s['name']} Live? | RealZodiacTest",
-             f"The best city for {s['name']} is {top['name']}, {top['state']} ({top_score}% generic match). {s['name']} city needs, Top 5 ranking, cities to avoid, and the free personalised quiz.",
-             body, 0.85, schema=faq_schema(faqs))
+             f"The best city for {s['name']} is {top['name']}, {top['state']} ({top_score}% generic match). {s['name']} city needs, Top 3 ranking, cities to avoid, and the free personalised quiz.",
+             body, 0.85, schema=graph_schema(faq_schema(faqs), article_schema(f"Best City for {s['name']}",f"Where {s['name']} should live: generic #1 city, needs, and cities to avoid.",f"/{s['slug']}-city/"), itemlist_schema(f"Best city for {s['name']} — generic #1",[f"{top['name']}, {top['state']} — {top_score}% generic match"],f"/{s['slug']}-city/")))
 
 # ---------------------------------------------------------------- legal etc.
+
+def build_2027_and_disclosure():
+    rows=""
+    for s in SIGNS:
+        ranked=city_ranking(s["slug"]); top_score,top=ranked[0]
+        rows+=f'<div class="card" style="margin:12px 0"><h3>{s["glyph"]} {s["name"]} in 2027 — start from {esc(top["name"])}, {esc(top["state"])}</h3><p>{s["name"]} ({s["mode"]} {s["element"]}, ruled by {s["ruler"]}) is {s["keywords"]}. For a 2027 move, test any shortlist against what this sign actually needs: {s["needs"]}. Our generic model puts <a href="/{s["slug"]}-city/">{esc(top["name"])}</a> first for {s["name"]} ({top_score}%), but your own answers count for 60% in the quiz — a 2027 relocation is exactly when pace, budget and values answers change, so retake it before you sign a lease. Compare the <a href="/best-cities-for-{s["element"].lower()}-signs/">best cities for {s["element"].lower()} signs</a> and check <a href="/compatibility/{s["slug"]}/">{s["name"]} compatibility</a> if someone is moving with you.</p></div>'
+    faqs=[("What is the best city for my zodiac sign in 2027?","Start from your sign's generic #1 above, then take the free Cosmic City Match quiz: your #3 city is free (#1/#2 locked), and your 2027 answers on pace, budget and values count for 60% of the ranking. The full Top 3 is in the Full Report ($6.99 one-time) or Pro."),
+          ("Is the 2027 zodiac city outlook a prediction?","No. It is entertainment built on our transparent six-dimension city model, not a forecast and not relocation advice. Visit before you move and check jobs, housing and climate directly."),
+          ("How is this different from the best-city guides?","The guides rank cities by sign traits alone. This outlook frames the same model as a 2027 move checklist per sign, and the quiz personalises it with your own lifestyle answers.")]
+    body=f"""<h1>2027 Zodiac City Outlook — Where Each Sign Should Live Next Year</h1>
+<p class="sub">A 2027 move, sign by sign: each sign's generic #1 city, what to test a shortlist against, and the free quiz that makes the ranking yours. Your personal #3 is free; #1 and #2 in the full Top 3 are in the Full Report ($6.99 one-time) or Pro.</p>
+<p><a class="btn" href="/zodiac-city-match/">Take the free city quiz — reveal my #3</a> <a class="btn ghost" href="/zodiac-relocation-guide/">Read the relocation guide</a></p>
+{rows}
+<h2>Before a 2027 move</h2>
+<p>Use this outlook as daydream fuel with real data underneath: visit your top city in the season you would actually live there, price the neighbourhoods you would really rent in, and read our <a href="/zodiac-relocation-guide/">zodiac relocation guide</a> and <a href="/zodiac-signs-perfect-us-cities-ranked/">every sign's perfect US city, ranked</a>. For the year's personal timing, our sister site's <a href="https://humandesignchart.online/2027-arcana-calculator/">2027 arcana calculator</a> is free.</p>
+{faq_html(faqs)}"""
+    page("/2027-zodiac-city-outlook/","2027 Zodiac City Outlook — Best City for Every Sign in 2027 | RealZodiacTest",
+         "2027 zodiac city outlook: every sign's best city for a 2027 move, what to test a shortlist against, and the free Cosmic City Match quiz (your #3 free, #1 locked).",
+         body,0.85,schema=graph_schema(faq_schema(faqs),article_schema("2027 Zodiac City Outlook","Where each zodiac sign should live in 2027, by our six-dimension city model.","/2027-zodiac-city-outlook/"),
+         itemlist_schema("2027 generic #1 city by sign",[f"{s['name']}: {city_ranking(s['slug'])[0][1]['name']}, {city_ranking(s['slug'])[0][1]['state']}" for s in SIGNS],"/2027-zodiac-city-outlook/")))
+    body=f"""<h1>Affiliate Disclosure</h1>
+<p class="sub">How RealZodiacTest makes money, in plain language.</p>
+<h2>Our own products first</h2>
+<p>{OFFER['free']} {OFFER['report']} {OFFER['monthly']} {OFFER['yearly']}</p>
+<h2>Affiliate links</h2>
+<p>As of {LASTMOD}, RealZodiacTest does <strong>not</strong> currently run affiliate links or display advertising: no link on this site earns us a commission, and no ranking, score or city result is influenced by any advertiser or partner. If we add affiliate links in future (for example relocation, travel or astrology products we genuinely use), they will be labelled where they appear, this page will name the programmes, and clicking them will never change your price or your results.</p>
+<h2>Editorial independence</h2>
+<p>Compatibility scores and city rankings come from the transparent models described on our <a href="/about/">about &amp; method</a> page. They are entertainment, not advice, and they are never sold or adjusted for sponsors. Questions: <a href="mailto:{HELLO}">{HELLO}</a>.</p>"""
+    page("/affiliate-disclosure/","Affiliate Disclosure | RealZodiacTest",
+         "RealZodiacTest affiliate disclosure: no affiliate links or advertising as of 2026-12-30; revenue is our own Full Report and Pro plans. Rankings are never sponsored.",
+         body,0.5)
+
 def build_legal():
     body = f"""<h1>About RealZodiacTest</h1>
 <p class="sub">A zodiac compatibility engine, a real birth-chart calculator, and a city-matching quiz — built on transparent models and honest labelling.</p>
@@ -995,7 +1043,7 @@ def build_legal():
 <p><strong>Privacy &amp; data deletion:</strong> email us to export or delete your account data (saved charts, reports, entitlement record).</p>
 </div>
 <h2>Before you write</h2>
-<p>Compatibility scores, Big Three and birth-chart placements, your city #1 match, and the Sun-sign daily horoscope are free without an account. If a paid feature did not unlock after checkout, sign in with the same Google account you paid with and open your <a href="/account/">account page</a> — then email us if it still looks wrong, and we will fix or refund it.</p>"""
+<p>Compatibility scores, Big Three and birth-chart placements, your city #3 match, and the Sun-sign daily horoscope are free without an account. If a paid feature did not unlock after checkout, sign in with the same Google account you paid with and open your <a href="/account/">account page</a> — then email us if it still looks wrong, and we will fix or refund it.</p>"""
     page("/contact/", "Contact RealZodiacTest — Support, Cancel Pro, Refunds",
          f"Contact RealZodiacTest at {HELLO} for support, Pro cancellation (subject: Cancel Pro), refunds, and privacy requests.",
          body, 0.7)
@@ -1015,7 +1063,7 @@ def build_legal():
 <h2>4. Auto-renewal and cancellation</h2>
 <p>{OFFER['cancel']} The Full Report is a one-time purchase and does not renew.</p>
 <h2>5. Refunds</h2>
-<p>{OFFER['refund']} See the <a href="/refund-policy/">Refund Policy</a> for details.</p>
+<p>{OFFER['refund']} See the <a href="/refund-policy/">Refund Policy</a><a href="/affiliate-disclosure/">Affiliate Disclosure</a> for details.</p>
 <h2>6. Acceptable use</h2>
 <p>Do not scrape the site at a rate that degrades it for others, attempt to bypass paid-feature checks or usage limits, resell access, or use the service to harass anyone. We may suspend accounts that abuse the service or its payment systems.</p>
 <h2>7. Intellectual property</h2>
@@ -1036,7 +1084,7 @@ def build_legal():
 <p><strong>Birth data</strong> (date, time, place) is processed in your browser to calculate charts and is not uploaded, unless you sign in and explicitly save a chart archive or buy a Full Report containing your chart reading; saved data is stored in your account record until you delete it.</p>
 <p><strong>Account data:</strong> if you sign in with Google we store your email, name, profile picture URL, plan/entitlement status, usage counters, saved charts, and claimed reports.</p>
 <p><strong>Quiz and report data:</strong> a Full Report snapshot (your compatibility pair, chart placements, and city ranking at purchase) is stored so the report remains viewable by its link or your account. Guest report links act as bearer tokens — treat them like passwords.</p>
-<p><strong>Saved city results:</strong> if you use \u201cSave your results\u201d after the city quiz, we store the email you enter with a summary of your result (sign, #1 city and match score) so we can retrieve it for you and, only if you tick the separate opt-in box, send occasional astrology emails. We do not sell this data; email us to delete it.</p>
+<p><strong>Saved city results:</strong> if you use \u201cSave your results\u201d after the city quiz, we store the email you enter with a summary of your result (sign, #3 city and match score) so we can retrieve it for you and, only if you tick the separate opt-in box, send occasional astrology emails. We do not sell this data; email us to delete it.</p>
 <p><strong>Payments</strong> are processed by Waffo. We never see or store your card number; we store order references, plan, amount, and entitlement status.</p>
 <p><strong>Analytics:</strong> we use Google Analytics 4 and Microsoft Clarity with cookies to understand aggregate usage. They may collect device, browser, and interaction data under their own policies.</p>
 <h2>What we do not do</h2>
@@ -1131,7 +1179,7 @@ def build_account_report():
          body, 0, noindex=True)
 
     body = f"""<h1>Your Full Report</h1>
-<p class="sub">Compatibility deep reading · birth-chart deep reading · city Top 5. One purchase, permanently viewable here.</p>
+<p class="sub">Compatibility deep reading · birth-chart deep reading · city Top 3. One purchase, permanently viewable here.</p>
 <div data-report-out aria-live="polite"><p>Loading your report…</p></div>
 <script>
 (function(){{
@@ -1169,12 +1217,12 @@ def build_account_report():
       html+='<div class="card"><h2>Birth chart</h2><p>No chart was calculated before purchase. Use the <a href="/birth-chart-calculator/">birth chart calculator</a> free, any time.</p></div>';
     }}
     if(snap.city&&snap.city.top){{
-      html+='<div class="card"><h2>Your city Top 5</h2>'+snap.city.top.map(function(t,i){{
+      html+='<div class="card"><h2>Your city Top 3</h2>'+snap.city.top.slice(0,3).map(function(t,i){{
         var bd=t.breakdown?Object.keys(t.breakdown).map(function(k){{return k.replace("_"," ")+" "+t.breakdown[k]+"%";}}).join(" · "):"";
         return '<p><strong>#'+(i+1)+' '+esc(t.name)+', '+esc(t.state)+' — '+esc(t.score)+'% match.</strong> '+esc(t.desc||"")+(bd?'<br><span class="small">'+esc(bd)+"</span>":"")+"</p>";
       }}).join("")+"</div>";
     }}else{{
-      html+='<div class="card"><h2>City match</h2><p>No quiz result was saved before purchase. Take the <a href="/zodiac-city-match/">city quiz</a> free — your #1 match is always revealed.</p></div>';
+      html+='<div class="card"><h2>City match</h2><p>No quiz result was saved before purchase. Take the <a href="/zodiac-city-match/">city quiz</a> free — your #3 match is always revealed free.</p></div>';
     }}
     html+='<p class="small">For entertainment. Questions: {HELLO}</p>';
     out.innerHTML=html;
@@ -1198,7 +1246,7 @@ def build_account_report():
   load();
 }})();
 </script>"""
-    page("/report/", "Your Full Report | RealZodiacTest", "Your purchased RealZodiacTest Full Report: compatibility, birth chart, and city Top 5.",
+    page("/report/", "Your Full Report | RealZodiacTest", "Your purchased RealZodiacTest Full Report: compatibility, birth chart, and city Top 3.",
          body, 0, noindex=True)
 
 # ---------------------------------------------------------------- main
@@ -1406,6 +1454,7 @@ def main():
     build_sign_hubs()
     build_pairs()
     build_city_pages()
+    build_2027_and_disclosure()
     from city_guides import build_city_guides
     build_city_guides(page, faq_html, faq_schema)
     build_lowkd_pages()
