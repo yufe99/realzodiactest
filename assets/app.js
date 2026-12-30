@@ -144,7 +144,9 @@ function reportSnapshot(){
   try{
     var c=JSON.parse(localStorage.getItem("rzt_compat")||"null"); if(c)snap.compat=c;
     var ch=JSON.parse(localStorage.getItem("rzt_chart")||"null"); if(ch)snap.chart=ch;
-    var ci=JSON.parse(localStorage.getItem("rzt_city")||"null"); if(ci)snap.city=ci;
+    var ci=JSON.parse(localStorage.getItem("rzt_city")||"null");
+    if(ci&&ci.result_id)snap.city={sign:ci.sign,result_id:ci.result_id,free:ci.free||null};
+    else if(ci&&ci.top)localStorage.removeItem("rzt_city"); /* legacy Top5 purge */
   }catch(e){}
   return snap;
 }
