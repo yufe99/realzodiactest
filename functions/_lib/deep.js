@@ -54,12 +54,12 @@ export function chartDeep(placements, ascLon) {
 export function cityDeep(top, signSlug) {
   if (!Array.isArray(top) || !top.length) return null;
   const s = SIGNS[signSlug];
-  const rows = top.slice(0, 5).map((t, i) => {
+  const rows = top.slice(0, 3).map((t, i) => {
     const bd = t.breakdown || {};
     const dims = Object.entries(bd).map(([k, v]) => `${k.replace("_", " ")} ${v}%`).join(" · ");
-    return `<p><strong>#${i + 1} ${esc(t.name)}, ${esc(t.state)} — ${esc(t.score)}% match.</strong> ${dims ? `Breakdown: ${esc(dims)}.` : ""} ${i === 0 ? "This is your cosmic home base: the strongest overall fit across pace, outdoors, career, culture, budget, and values." : i === 1 ? "A seriously strong runner-up — compare it with #1 on the dimension you care about most." : "Worth exploring, especially if one dimension matters more to you than the total."}</p>`;
+    return `<p><strong>#${i + 1} ${esc(t.name)}, ${esc(t.state)} — ${esc(t.score)}% match.</strong> ${dims ? `Breakdown: ${esc(dims)}.` : ""} ${i === 0 ? "This is your cosmic home base: the strongest overall fit across pace, outdoors, career, culture, budget, and values." : i === 1 ? "A seriously strong runner-up — compare it with #1 on the dimension you care about most." : "Your free #3 reveal — a genuine fit, and the two cities above it fit even better."}</p>`;
   }).join("");
-  return `<h3>Your full Top 5 city matches${s ? ` as a ${s.name}` : ""}</h3>${rows}
+  return `<h3>Your full Top 3 city matches${s ? ` as a ${s.name}` : ""}</h3>${rows}
 <p>${s ? `For ${s.name} (${s.element}, ${s.keywords}), the pattern to notice is which dimensions carry your top cities — that is your sign's gift (${s.gift}) finding a place that rewards it, while your shadow (${s.shadow}) gets less room to run the show.` : ""}</p>
 <p class="small">Scoring: your 18 answers (60%) blended with your sign's traits (40%) across six dimensions, against 30 US cities. For entertainment and relocation daydreaming.</p>`;
 }
