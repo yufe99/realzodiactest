@@ -7,7 +7,8 @@ edit the template/data and re-run. Deploy from this directory so
 functions/ is packaged: wrangler pages deploy . --project-name zodiac-test
 """
 import html, json, os, shutil
-from content import SIGNS, BY_SLUG, ELEMENT_PAIRS, MODE_PAIRS, RULER_MEANING
+from content import (SIGNS, BY_SLUG, ELEMENT_PAIRS, MODE_PAIRS, RULER_MEANING,
+                    ZODIAC_COMPATIBILITY_BODY)
 from score import score_pair, pair_slug, verdict
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -348,6 +349,20 @@ def build_compat_hub():
         ("Is the compatibility test free?",
          OFFER["free"] + " Deep readings for a pair are included in Pro and in the one-time Full Report ($6.99)."),
     ]
+    body = f"""{ZODIAC_COMPATIBILITY_BODY}
+{compat_widget()}
+<h2>The compatibility matrix</h2>
+<p>Every cell is a real page: scores, element and mode dynamics, ruling planets, strengths, friction points, and advice for that exact pair.</p>
+<div style="overflow-x:auto"><table class="matrix"><tr><th></th>{head}</tr>{rows}</table></div>
+<h2>How the scoring works</h2>
+<p>Traditional astrology groups the signs by <strong>element</strong> (Fire, Earth, Air, Water) and <strong>mode</strong> (Cardinal, Fixed, Mutable). Same-element pairs understand each other's basic language; Fire feeds on Air and Earth is nourished by Water; Fire–Water and Fire–Earth pairs feel the most elemental friction. On top of that we weigh the two signs' <strong>ruling planets</strong> (Venus–Mars and Sun–Moon pairings, for example, have an old reputation for attraction), <strong>polarity</strong> balance, and the <strong>angle</strong> between the signs — trines (120°) flow, squares (90°) grind, oppositions (180°) attract and argue in equal measure.</p>
+<p>The result is a score from the low 50s to the mid 80s. No pair is hopeless and none is effortless; the number tells you where the work will be. For a personal reading, your Moon and Rising signs matter as much as the Sun — calculate your <a href="/big-three-calculator/">Big Three</a>, then compare Rising signs with the <a href="/ascendant-compatibility-calculator/">Ascendant compatibility calculator</a>.</p>
+{method_note()}
+{faq_html(faqs)}"""
+    page("/zodiac-compatibility/", "Zodiac Compatibility Test — All 78 Pairs Scored | RealZodiacTest",
+         "Free zodiac compatibility test: instant scores for all 78 sign pairs with love, communication, trust and long-term breakdowns, plus a detailed guide for every pair.",
+         body, 0.95, schema=faq_schema(faqs), alt_key="compat")
+
     body = f"""<h1>Zodiac Compatibility Test — All 78 Sign Pairs Scored</h1>
 <p class="sub">Choose two signs for an instant score with love, communication, trust, and long-term breakdowns — then read the full guide for your pair.</p>
 <p class="small">Use the editable <a href="/zodiac-compatibility/">zodiac compatibility test</a> below: select two signs, calculate, and read the four breakdowns below the tool.</p>
@@ -388,10 +403,6 @@ def build_compat_hub():
 <p>The result is a score from the low 50s to the mid 80s. No pair is hopeless and none is effortless; the number tells you where the work will be. For a personal reading, your Moon and Rising signs matter as much as the Sun — calculate your <a href="/big-three-calculator/">Big Three</a>, then compare Rising signs with the <a href="/ascendant-compatibility-calculator/">Ascendant compatibility calculator</a>.</p>
 {method_note()}
 {faq_html(faqs)}"""
-    page("/zodiac-compatibility/", "Zodiac Compatibility Test — All 78 Pairs Scored | RealZodiacTest",
-         "Free zodiac compatibility test: instant scores for all 78 sign pairs with love, communication, trust and long-term breakdowns, plus a detailed guide for every pair.",
-         body, 0.95, schema=faq_schema(faqs), alt_key="compat")
-
 def build_chart_pages():
     # Birth chart
     faqs = [
