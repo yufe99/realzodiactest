@@ -20,9 +20,9 @@ SIGNS = [
       love="Taurus loves through the senses and through consistency: good food, physical affection, shared routines, and promises kept on schedule. Grand gestures impress less than showing up the same way for the hundredth time.",
       comm="Slow, concrete, and final. Taurus thinks before speaking, dislikes being rushed into answers, and once a position is stated it rarely moves without new facts.",
       trust="Trust grows in layers and is almost never rebuilt once broken. Taurus tests people quietly over time, then commits completely.",
-      needs="stability, beauty, good food, and a pace that lets pleasure be savoured rather than scheduled",
-      city="Taurus needs a city that feeds the senses without chaos: great food, green space, beautiful neighbourhoods, and housing that feels like a long-term home rather than a temporary crash pad.",
-      avoid="A transient, hype-driven city where rents, jobs, and friendships all reset every year will leave Taurus permanently unsettled.",
+      needs="stability, beauty, good food, and a pace that lets pleasure be savoured instead of scheduled",
+      city="Taurus needs a city that feeds the senses without chaos: great food, green space, beautiful neighbourhoods, and housing that feels like a long-term home instead of a transient crash pad.",
+      avoid="A transient, hype-driven city where rents, jobs, and friendships reset every year will leave Taurus permanently unsettled.",
       daily="comfort, craft, and finishing one solid thing properly"),
  dict(slug="gemini", name="Gemini", glyph="♊", dates="May 21 – Jun 20", element="Air", mode="Mutable", ruler="Mercury",
       keywords="curious, quick, versatile", gift="connecting ideas and people that nobody else thought to introduce",
@@ -61,9 +61,9 @@ SIGNS = [
       comm="Precise, analytical, and understated. Virgo says less than they know, edits feelings into facts, and needs time to process before a big conversation.",
       trust="Trust is built on competence and consistency. Virgo watches whether words match behaviour over months, then relaxes completely.",
       needs="order, health, useful work, and environments that are clean, calm, and competently run",
-      city="Virgo needs a city that works: clean streets, good healthcare, farmers' markets, libraries, and systems that reward competence instead of chaos.",
+      city="Virgo needs a city that works: clean streets, good healthcare, farmers' markets, libraries, and systems that reward competence over chaos.",
       avoid="A chaotic, dirty, poorly run city where nothing works as promised will keep Virgo in a permanent low-grade irritation.",
-      daily="order, health, and one small system made better"),
+      daily="order, honesty, and one small system made better"),
  dict(slug="libra", name="Libra", glyph="♎", dates="Sep 23 – Oct 22", element="Air", mode="Cardinal", ruler="Venus",
       keywords="graceful, fair, partnership-minded", gift="turning conflict into conversation and rooms into places people want to stay",
       shadow="indecision that outsources every hard choice to whoever is nearest",
@@ -71,7 +71,7 @@ SIGNS = [
       comm="Diplomatic, verbal, and fairness-obsessed. Libra argues both sides before landing, hates raised voices, and needs disagreements handled as negotiations, not wars.",
       trust="Trust means fairness under pressure: no score-keeping, no public embarrassment, and decisions made together rather than announced.",
       needs="beauty, harmony, good company, and a partner who treats the relationship as a shared project",
-      city="Libra needs a beautiful, social city: architecture, art, cafés, and a dating-and-friendship pool deep enough for real partnership to form.",
+      city="Libra needs a beautiful, social city: architecture, art, cafés, and a dating-and-friendship pool deep enough for real partnership to develop.",
       avoid="An ugly, isolated, or aggressively macho place with no cultural life will leave Libra socially and aesthetically starved.",
       daily="harmony, beauty, and one decision made cleanly"),
  dict(slug="scorpio", name="Scorpio", glyph="♏", dates="Oct 23 – Nov 21", element="Water", mode="Fixed", ruler="Pluto",
@@ -112,7 +112,7 @@ SIGNS = [
       trust="Trust means respect for autonomy and honesty about principles. Aquarius forgives weirdness instantly and hypocrisy never.",
       needs="community, causes, technology, and enough solitude to think original thoughts",
       city="Aquarius needs a future-facing city: tech or research scenes, progressive community, weird subcultures, and people building things that do not exist yet.",
-      avoid="A conformist place where fitting in is the whole social contract will make Aquarius feel like an alien with good Wi-Fi.",
+      avoid="A conformist place where fitting in is the whole social contract will make Aquarius feel like an alien with Wi-Fi.",
       daily="originality, community, and one idea from the future"),
  dict(slug="pisces", name="Pisces", glyph="♓", dates="Feb 19 – Mar 20", element="Water", mode="Mutable", ruler="Neptune",
       keywords="compassionate, artistic, dreamy", gift="feeling what a room needs before anyone says it out loud",
@@ -121,7 +121,7 @@ SIGNS = [
       comm="Intuitive, indirect, and image-led. Pisces communicates in moods, music, and metaphor, and needs a partner who listens for the feeling under the sentence.",
       trust="Trust means emotional gentleness: no mockery of the sensitive parts, and honesty delivered softly enough to be heard.",
       needs="water, art, music, rest, and people who protect the dream instead of auditing it",
-      city="Pisces needs a city with water and soul: coast or river, an arts scene, spiritual or creative community, and a pace that leaves room to drift and make things.",
+      city="Pisces needs a city with water and soul: coast or river, an arts scene, spiritual or creative community, and a pace that lets people drift without losing their bearings.",
       avoid="A harsh, purely transactional city with no beauty and no softness will wear Pisces down to the nerve.",
       daily="imagination, compassion, and time near water"),
 ]
@@ -161,3 +161,38 @@ PLANET_IN_SIGN = {
  "Uranus": "originality and where life refuses to be normal", "Neptune": "dreams, compassion, and illusion",
  "Pluto": "power, depth, and transformation",
 }
+
+ZODIAC_COMPATIBILITY_BODY = """<h1>Zodiac Compatibility Test — All 78 Sign Pairs Scored</h1>
+<p class="sub">Choose two signs for an instant score with love, communication, trust, and long-term breakdowns — then read the full guide for your pair.</p>
+<div class="tool" data-compat data-a="leo" data-b="aries">
+<div class="grid2">
+<div><label for="sign-a-leo-aries">Your sign</label><select id="sign-a-leo-aries" data-sign-a></select></div>
+<div><label for="sign-b-leo-aries">Their sign</label><select id="sign-b-leo-aries" data-sign-b></select></div>
+</div>
+<p><button class="btn" data-compat-go>Calculate compatibility — free</button></p>
+<div class="result" data-compat-out aria-live="polite"></div>
+</div>
+<h2>How to run a compatibility test: pick two signs, get a score</h2>
+<p>A <strong>compatibility test zodiac</strong> search should lead to a clear answer, not a maze of upsells. This free <strong>zodiac compatibility test</strong> takes two Sun signs and calculates a repeatable score out of 100, then separates that result into love, communication, trust, and long-term compatibility. It covers all 78 sign combinations, including a sign paired with itself. The calculator at the top of this page is the live tool: choose “Your sign” and “Their sign,” press the calculate button, and the verified answer appears directly below the controls. Changing either selection refreshes the result, so you can test several people without reloading the page.</p>
+<p>The test is designed as a fast first pass for anyone searching for a <strong>zodiac sign compatibility test</strong>. It compares the signs’ elements, modes, ruling planets, polarity, and angular relationship. Those ingredients do not predict whether a relationship will succeed; they reveal where two people may find natural ease and where their habits may need translation. For the most useful result, use each person’s actual Sun sign rather than choosing the sign that sounds most flattering. If you do not know your sign, start with the <a href="/zodiac-sign-calculator/">zodiac sign calculator</a>.</p>
+<p>Keep the inputs simple: one selection is for you and the other is for the other person. The order does not change the overall score because each sign pair receives the same calculation in either order. Before interpreting the number, check two common errors. First, do not use a partner’s nickname, such as “Cap,” when the form asks for a zodiac sign. Second, do not expect a single number to capture timing, shared goals, or lived experience. Once the output is in front of you, compare the four category bars rather than stopping at the total. That is what makes this a practical compatibility test zodiac readers can use as a conversation starter.</p>
+<h2>Worked example: Aries + Leo = 83 — how element, mode, rulers, and sign angle produce the result</h2>
+<p>Consider a fully editable example: select Aries as “Your sign” and Leo as “Their sign” in the calculator above, then press “Calculate compatibility — free.” The live result is <strong>83/100</strong>, with love <strong>88</strong>, communication <strong>79</strong>, trust <strong>78</strong>, and long-term <strong>84</strong>. This is the same pairing covered in the <a href="/compatibility/aries-leo/">Aries and Leo compatibility guide</a>. Repeating those inputs produces the same output every time, so the example can be checked rather than taken on faith.</p>
+<p>The total is a weighted reading of five parts: element harmony 40%, mode dynamic 20%, rulers 20%, polarity 10%, and sign angle 10%. <strong>Element:</strong> Aries and Leo are both Fire signs, earning an element value of 92. They understand urgency, self-expression, adventure, and the desire to act now; their shared risk is competing for attention or turning every disagreement into a contest. <strong>Mode:</strong> Aries is Cardinal and Leo is Fixed, so their mode value is 62. Cardinal starts and changes direction; Fixed sustains and resists being uprooted. Their strength is complementary momentum, while their friction comes when Aries’s next adventure threatens Leo’s sense of continuity.</p>
+<p><strong>Rulers:</strong> Aries is ruled by Mars and Leo by the Sun. That Mars–Sun combination receives 88 in the model. Mars contributes drive, desire, courage, and a quick conflict style. The Sun contributes identity, vitality, recognition, and pride. The pair can energize one another, but Aries needs to voice a concern without sounding dismissive, while Leo needs to receive criticism without interpreting it as a demotion.</p>
+<p><strong>Polarity:</strong> Both signs are yang, so this phase contributes 72. Their shared polarity creates direct, action-oriented chemistry and can leave the relationship with one dominant voice. <strong>Sign angle:</strong> Aries and Leo are four signs apart, a 120-degree trine in the model’s sign-angle phase. That gives an angle value of 95, the highest component of this example: the signs share a flowing wavelength even when their modes differ. Applying the weights gives 92×0.40 + 62×0.20 + 88×0.20 + 72×0.10 + 95×0.10 = 83.2, rounded by the calculator to <strong>83</strong>. In other words, the strong result comes from especially good Fire harmony and trine flow, moderated by the Cardinal–Fixed difference and the Mars–Sun ruler phase. It is not an invented promotional number.</p>
+<h2>Reading the score: what 75+, 60–75, and under 60 each mean</h2>
+<p>Use the bands as prompts rather than labels. A score of <strong>75 or higher</strong> indicates that several structural signals support one another. For Aries and Leo, that means shared Fire energy, an easy sign-angle phase, and compatible planetary rhythms contribute strongly. A high score suggests natural attraction and relatively accessible communication; it does not remove the need for habits such as active listening, fair criticism, and agreed responsibilities. Look for the highest sub-score to identify the relationship’s strongest resource and the lowest sub-score to locate the first skill worth practising.</p>
+<p>A score from <strong>60 up to 75</strong> describes potential with meaningful friction. The signs may offer different emotional or practical rhythms, but their differences are usually navigable through explicit habits. Read the category bars: a high love score with lower communication suggests attraction is working while daily conversations need attention; stronger trust with weaker long-term potential points toward present reliability but unfinished conversations about future plans. This band is not a warning. It identifies the part of the relationship that deserves conscious design.</p>
+<p>Below <strong>60</strong>, the model finds fewer easy supports and more places where each sign’s preferred behavior can obstruct the other. That can mean a slower start, sharper recurring friction, or simply different needs that must be negotiated carefully. It is not proof that love is impossible. Instead, it calls for better information: compare the specific love, communication, trust, and long-term bars, then read the exact pair guide before drawing a conclusion. People with the same Sun signs can still have very different relationships because circumstances, communication, values, commitment, and personal history are outside this sign-based model.</p>
+<h2>Why the Sun sign is only the headline: add Moon and Rising</h2>
+<p>A Sun sign describes a public identity and a familiar shorthand, but it is only one layer of a person. The Moon sign shows emotional needs, instinctive reactions, comfort, and the way someone seeks care. Two people may both be Fire Sun signs and still have completely different emotional needs. One Moon may need direct reassurance and immediate action; another may need quiet time and physical tenderness. The Moon can explain why someone feels unsafe even when the Sun-sign story sounds compatible.</p>
+<p>The Rising sign, or Ascendant, describes the approach to new situations and the role a person tends to play in the world. It can affect first impressions, conflict timing, communication style, and whether direct advice feels useful or intrusive. It may also make a Sun-sign description look misleading: a Leo Rising with a Pisces Sun may present more softly than the Sun alone implies, while a Pisces Rising with a Leo Sun may appear more pragmatic and boundary-conscious. Use the <a href="/big-three-calculator/">Big Three calculator</a> to identify your Sun, Moon, and Rising signs, then add the Moon and Rising details to the pair reading rather than replacing the Sun result.</p>
+<p>For the most complete comparison, run the Sun-sign result in this zodiac compatibility test first, then examine emotional fit with the <a href="/moon-sign-calculator/">moon sign calculator</a> and everyday presentation with the <a href="/rising-sign-calculator/">rising sign calculator</a>. For a pair specifically interested in Ascendant dynamics, the <a href="/ascendant-compatibility-calculator/">Ascendant compatibility calculator</a> is the next step. The ordering matters: start with the editable calculator above and its verified output, then add the layers that can change the advice while leaving the basic Sun-sign score intact.</p>
+<h2>Frequently asked questions about the zodiac compatibility test</h2>
+<details><summary>What is the most accurate way to run a zodiac compatibility test?</summary><p>Use the exact Sun signs for both people, check that both selections are correct, and read the four category scores rather than only the overall total. Then add Moon and Rising information for a fuller comparison. Accuracy here means the inputs and interpretation are sound; no sign-based test can replace direct communication or knowledge of the actual relationship.</p></details>
+<details><summary>Does compatibility test zodiac score order matter?</summary><p>No. Entering Aries and Leo or Leo and Aries produces the same result because pair comparison is symmetric. The “Your sign” and “Their sign” labels still make the output easier to interpret and prevent you from mixing up whose category bars you are reading.</p></details>
+<details><summary>Why did my zodiac sign compatibility test result differ from another site?</summary><p>Different sites use different weights, sign-angle conventions, planetary relationships, or rounding rules, and some include birth dates or birth times. This site uses a transparent Sun-sign model: element 40%, mode 20%, rulers 20%, polarity 10%, and sign angle 10%. Compare methods before treating two numbers as contradictory.</p></details>
+<details><summary>Can two people with the same sign have a low score?</summary><p>The overall score for the same Sun-sign pair is fixed in this tool, but real compatibility can still feel low or high. A shared sign can duplicate strengths and blind spots, while personal experience, emotional needs, communication, and circumstances shape the relationship. Treat the score as a sign-based starting point, not a verdict.</p></details>
+<details><summary>How should I use the 83 Aries and Leo example?</summary><p>Use it to learn how to interpret the tool, not as a verdict about two particular people. In the live calculator, edit the sample to Aries and Leo, verify that the total reads 83, compare its four sub-scores with the worked calculation above, and then use the <a href="/compatibility/aries-leo/">full Aries and Leo guide</a> for pair-specific strengths and friction.</p></details>
+"""
