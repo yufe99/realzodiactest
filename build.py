@@ -78,8 +78,9 @@ def promo_bar(path,lang):
       "<script>(function(){var b=document.getElementById('promo-2027');try{if(localStorage.getItem('promo2027closed')){b.remove();return}}catch(e){}"
       "b.querySelector('.promo-close').onclick=function(){try{localStorage.setItem('promo2027closed','1')}catch(e){}b.remove()}})();</script>")
 def page(path, title, desc, body, priority=0.8, noindex=False, schema=None, scripts=("app",), canonical=None,
-         lang="en", alt_key=None, nav=None, i18n_js=""):
+         lang="en", alt_key=None, nav=None, i18n_js="", body_class=""):
     url = canonical or (BASE + path)
+    body_attr = f' class="{body_class}"' if body_class else ""
     robots = "noindex, follow" if noindex else "index, follow"
     ld = ""
     if schema:
@@ -125,7 +126,7 @@ def page(path, title, desc, body, priority=0.8, noindex=False, schema=None, scri
 <script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","{CLARITY}");</script>
 {ld}
 </head>
-<body>
+<body{body_attr}>
 <canvas id="stars" aria-hidden="true"></canvas>
 {promo_bar(path,lang)}<header class="site"><div class="nav">
 <a class="logo" href="{home_href}">✦ Real<span>ZodiacTest</span></a>
@@ -885,6 +886,71 @@ def build_pairs():
                  f"{title_pair} compatibility score {sc['total']}/100: love {sc['love']}, communication {sc['communication']}, trust {sc['trust']}, long-term {sc['long_term']}. Element, mode, rulers, strengths, friction, and advice.",
                  body, 0.8, schema=faq_schema(faqs))
 
+def libra_hub_sections(s, ranked):
+    """Editorial sections for /compatibility/libra/ (growth pass, 2026-12-30).
+    Every number is computed from score_pair, so the copy cannot drift from the model."""
+    by = {o["slug"]: v for v, o in ranked}
+    ex = score_pair("libra", "aries")
+    exb = BY_SLUG["aries"]
+    low_name, low_score = ranked[-1][1]["name"], ranked[-1][0]
+
+    def band(slugs):
+        vals = [by[x] for x in slugs]
+        lo, hi = min(vals), max(vals)
+        return f"{lo}/100" if lo == hi else f"{lo}–{hi}/100"
+
+    air = band(["gemini", "aquarius", "libra"])
+    fire = band(["aries", "leo", "sagittarius"])
+    water = band(["cancer", "scorpio", "pisces"])
+    earth = band(["taurus", "virgo", "capricorn"])
+    gemini, aquarius, libra_libra = by["gemini"], by["aquarius"], by["libra"]
+
+    score_section = f"""<h2>Check your Libra compatibility score</h2>
+<p>The ranking above gives you the order; it does not tell you what the number means. The top of the table is crowded — Aries at {by['aries']}/100, Gemini at {gemini}/100 — yet those two relationships feel nothing alike, because one is a Cardinal Fire opposite and the other a Mutable Air neighbour. The calculator at the top of this page turns any two signs into the same four-part reading the ranking is built from, and it is free, unlimited and repeatable: pick a pair, press the button, read the ring and the four bars under it.</p>
+<p>Here is the whole flow with a real pair, so you can repeat it and check the arithmetic yourself.</p>
+<ol>
+<li>In <strong>Your sign</strong>, choose ♎ Libra ({s['dates']}).</li>
+<li>In <strong>Their sign</strong>, choose ♈ Aries ({exb['dates']}).</li>
+<li>Press <strong>Calculate compatibility — free</strong>. The score also refreshes by itself whenever you change a dropdown, so you can walk through several partners without pressing anything.</li>
+<li>Read the ring: <strong>{ex['total']}/100</strong>, with the verdict “{verdict(ex['total']).lower()}”.</li>
+<li>Read the four bars underneath: love {ex['love']}, communication {ex['communication']}, trust {ex['trust']}, long-term {ex['long_term']}.</li>
+<li>Open the pair guide linked inside the result when you want the long-form page for that exact combination.</li>
+</ol>
+<p>That output is not a horoscope written on the spot. Every number comes from one fixed model — element harmony 40%, mode dynamic 20%, ruling planets 20%, polarity 10%, and the angle between the two signs 10% — so the same pair always returns the same score, and Libra + Aries scores {ex['total']} whether you enter Libra first or Aries first. The ranking table above is that same model printed out for all twelve partners; if the calculator and the table ever disagreed, the table would be the one that was wrong.</p>
+<h3>What the overall score and the four bars mean</h3>
+<p>The overall number is a summary; the four bars are where the reading actually lives. <strong>Love</strong> weights element harmony, polarity and the angle between the signs, plus a little of the rulers — it is the chemistry score, and it runs high here because Air feeds Fire and Venus–Mars is one of the old attraction pairings. <strong>Communication</strong> weights mode and rulers most heavily, then element: how easily the two of you talk. Both signs in this example are Cardinal, so both want to steer the conversation, which is why communication ({ex['communication']}) sits below love ({ex['love']}) for this pair. <strong>Trust</strong> mixes mode, element, rulers and polarity — whether each of you keeps promises in a currency the other recognises. <strong>Long-term</strong> is the durability number: the same ingredients re-weighted towards staying power rather than spark, and the one to watch when a relationship has to survive rent, family and a decade of ordinary weeks.</p>
+<h3>Checking the output</h3>
+<p>Checking a result takes about ten seconds. Compare the ring with the row in the ranking table: Libra and Aries should read {by['aries']} in both places. Change one dropdown to Gemini and the ring moves to {gemini} — close in total, but a different set of bars underneath, because the mode and the rulers changed. Change it to {low_name} and it drops to {low_score}, the bottom row of the table. If a number ever looks wrong, re-read the two dropdowns before you question the model: the calculator scores what you selected, not the person you were thinking about.</p>
+<h3>Common input mistakes</h3>
+<ul>
+<li><strong>Cusp birthdays.</strong> Libra season starts around 23 September and ends around 22 October, and the Sun changes sign at a different hour every year. If you were born on either edge, a magazine date table may have handed you Virgo or Scorpio instead. Confirm your sign with the <a href="/zodiac-sign-calculator/">zodiac sign calculator</a> before you score the pair.</li>
+<li><strong>Moon or Rising in a Sun-sign tool.</strong> This calculator scores Sun signs only. If you entered your Moon or Rising sign because it feels more like you, the number describes a different relationship. Calculate your <a href="/big-three-calculator/">Big Three</a> and score the Sun pair first.</li>
+<li><strong>Both dropdowns showing the same sign.</strong> A stray click leaves Libra in both boxes and returns the Libra + Libra result ({libra_libra}/100), which is easy to mistake for a Libra + Aries reading. Read both boxes before you read the ring.</li>
+<li><strong>Assuming the order matters.</strong> It does not — the model is symmetric, so swapping the two signs changes nothing.</li>
+<li><strong>Reading the total as a forecast.</strong> A score describes starting friction, not destiny, and no number on this page predicts what a specific person will do.</li>
+</ul>
+<p>Ready to run your own pair? Use the <a href="#libra-compat-tool">compatibility calculator at the top of this page</a>, or open the <a href="/zodiac-compatibility/">zodiac compatibility test</a> for the full 78-pair matrix.</p>"""
+
+    element_section = f"""<h2>Libra compatibility by element and mode</h2>
+<p>Libra is Cardinal Air, ruled by Venus, so every Libra pairing is really two questions at once. The element tells you what language the two of you speak; the mode tells you what tempo you move at. Read the ranking table along those two axes and the numbers stop looking arbitrary — a different answer from the score walkthrough above, and the reason two partners sharing an element still land on different rows.</p>
+<h3>Air partners: Gemini, Aquarius, Libra — {air}</h3>
+<p>Nothing has to be translated. Conversation is the love language, friendship is the foundation, and you will not run out of things to say. The failure mode is living entirely in the head — feelings discussed brilliantly and felt rarely, plans made beautifully and never started. Grounding rituals (shared meals, a real calendar, plans with dates attached) turn this into a lasting partnership rather than a very articulate friendship.</p>
+<h3>Fire partners: Aries, Leo, Sagittarius — {fire}</h3>
+<p>Air feeds Fire: you supply the ideas and the audience, they supply the courage and the heat, and the social life expands in both directions. The friction is pace and follow-through — Fire wants it now, Air wants to discuss it first, and both can mistake excitement for commitment. Put dates on the adventures and this pairing keeps its spark honestly.</p>
+<h3>Water partners: Cancer, Scorpio, Pisces — {water}</h3>
+<p>The connection runs through imagination — one of you reads patterns, the other reads feelings — and there is often a dreamy, slightly telepathic quality to it. The friction is processing style: Libra wants to talk it through logically, Water needs to feel it first, and each can experience the other as cold or overwhelming. Slow down and translate instead of assuming, and this band becomes quietly magical.</p>
+<h3>Earth partners: Taurus, Virgo, Capricorn — {earth}</h3>
+<p>This is the lowest band in the table, and the reason is structural. Air lives in ideas and possibilities, Earth in facts and consequences, so the gift is balance — you keep them from stagnating, they keep you from floating away — and the friction is mutual bafflement: Air reads Earth as rigid, Earth reads Air as flaky, and both are half right. These pairings thrive on explicit agreements about money, time and plans, and on genuine respect for an operating system that is simply not yours.</p>
+<h3>Then add the mode</h3>
+<p>Libra is Cardinal — an initiator, the sign that starts things and expects to steer. That single fact reshapes every pairing above.</p>
+<ul>
+<li><strong>Cardinal partners (Aries, Cancer, Libra, Capricorn):</strong> two captains, one wheel. Divide leadership by domain — you run this, I run that — instead of contesting it by default.</li>
+<li><strong>Fixed partners (Taurus, Leo, Scorpio, Aquarius):</strong> Cardinal starts, Fixed sustains. Name what is changing and what is not when you want to pivot, or the Fixed partner hears it as abandoning everything built so far.</li>
+<li><strong>Mutable partners (Gemini, Virgo, Sagittarius, Pisces):</strong> Cardinal aims, Mutable adjusts. Workable, as long as you do not read adaptability as agreement and they say what they actually want before resentment says it for them.</li>
+</ul>
+<p>Element and mode explain most of the gap between the top and the bottom of the table, but not all of it. The rest comes from the two ruling planets, the yin/yang polarity and the angle between the signs — the same five ingredients the calculator weights, in the same proportions. That is why two Air partners still score differently: Gemini sits at {gemini}/100 and Aquarius at {aquarius}/100, because the element matches and the mode does not. Score your own pair in the calculator above, then open the guide for that exact combination.</p>"""
+    return score_section + "\n" + element_section
+
 def build_sign_hubs():
     for s in SIGNS:
         ranked = sorted(((score_pair(s["slug"], o["slug"])["total"], o) for o in SIGNS), key=lambda x: -x[0])
@@ -901,11 +967,23 @@ def build_sign_hubs():
             (f"What does {s['name']} need in a relationship?",
              f"{s['name']} needs {s['needs']}. In love, {s['name']} {s['love']}. Trust is {s['trust']}."),
         ]
+        is_libra = s["slug"] == "libra"
+        if is_libra:
+            hint = (f"{s['name']} ({s['dates']}) is a {s['mode']} {s['element']} sign ruled by {s['ruler']} — "
+                    "pick two signs below for an instant score.")
+        else:
+            hint = (f"{s['name']} ({s['dates']}) is a {s['mode']} {s['element']} sign ruled by {s['ruler']}: "
+                    f"{s['keywords']}. Here is how {s['name']} pairs with every sign, scored.")
+        tool_html = compat_widget(s['slug'], ranked[0][1]['slug'])
+        if is_libra:
+            tool_html = f'<div id="libra-compat-tool">{tool_html}</div>'
+        extra = libra_hub_sections(s, ranked) if is_libra else ""
         body = f"""<h1>{s['glyph']} {s['name']} Compatibility — Best and Worst Matches</h1>
-<p class="sub">{s['name']} ({s['dates']}) is a {s['mode']} {s['element']} sign ruled by {s['ruler']}: {s['keywords']}. Here is how {s['name']} pairs with every sign, scored.</p>
-{compat_widget(s['slug'], ranked[0][1]['slug'])}
+<p class="sub">{hint}</p>
+{tool_html}
 <h2>{s['name']} with every sign, ranked</h2>
 <table><tr><th>Pairing</th><th>Their element</th><th>Score</th><th>Verdict</th></tr>{rows}</table>
+{extra}
 <h2>How {s['name']} loves</h2>
 <p>{s['name']} {s['love']}. Communication is {s['comm']}, and trust is {s['trust']}. The gift {s['name']} brings a partner is {s['gift']}; the shadow to watch is {s['shadow']}.</p>
 <p>Sun signs are the headline. For a personal reading, compare Moon and Rising signs too — start with your <a href="/big-three-calculator/">Big Three</a>. Wondering where {s['name']} should live? See the <a href="/{s['slug']}-city/">best city for {s['name']}</a> guide or take the <a href="/zodiac-city-match/">city quiz</a>.</p>
@@ -913,7 +991,8 @@ def build_sign_hubs():
         page(f"/compatibility/{s['slug']}/",
              f"{s['name']} Compatibility — Best & Worst Matches Ranked | RealZodiacTest",
              f"{s['name']} compatibility with all 12 signs ranked: best match {best[1]['name']} ({best[0]}/100). Scores, love style, trust, and links to every pair guide.",
-             body, 0.85, schema=faq_schema(faqs))
+             body, 0.85, schema=faq_schema(faqs),
+             body_class="libra-compat-hub" if is_libra else "")
 
 # ---------------------------------------------------------------- city pages
 def city_ranking(sign_slug):
