@@ -14,9 +14,9 @@
 //
 // Canonical offer (home/pricing/terms/privacy/refund/manifest aligned):
 // Free: unlimited compatibility scores + brief reading, Big Three +
-// full placements, city quiz Top 1, Sun-sign daily horoscope.
+// full placements, city quiz #3 match (Top 3 total; #1/#2 locked), Sun-sign daily horoscope.
 // Full Report $6.99 one-time: one report with compatibility deep reading
-// + chart deep reading + city Top 5, permanently viewable by token/account.
+// + chart deep reading + city Top 3 (#1 best + #2 + #3), permanently viewable by token/account.
 // Pro Monthly $9.99/mo: 30 compat deep readings/mo, 3 chart archives,
 // 3 full city reports/mo, personalised daily horoscope, save 10 reports.
 // Pro Yearly $39/yr best value: 300 compat deep readings/mo, 10 chart
@@ -26,6 +26,7 @@
 // before renewal; 14-day refund on unused report/subscription. 18+.
 // Entertainment only. Reviewer waffotester@gmail.com gets Pro Yearly.
 import { compatDeep, chartDeep, cityDeep, dailyPersonal, SIGNS } from "./deep.js";
+import { CITY_QUIZ } from "./citydata.js";
 
 const SITE_ORIGIN = "https://realzodiactest.com";
 const PRICING_PATH = "/pricing/";
@@ -271,7 +272,15 @@ async function usageConsume(request, env) {
     usage.compat += 1;
   } else if (type === "city") {
     if (usage.city >= LIMITS[tier].city) return json({ error: "quota_exceeded", usage, limits: LIMITS[tier] }, 402);
-    html = cityDeep(body.top, body.sign);
+    let cityTop = null, citySign = body.sign;
+    if (body.result_id) {
+      const rec = await kvJson(env, `cityresult:${String(body.result_id)}`);
+      if (!rec || !Array.isArray(rec.top)) return json({ error: "city_result_not_found" }, 404);
+      cityTop = rec.top.slice(0, 3); citySign = rec.sign;
+    } else if (Array.isArray(body.top)) {
+      cityTop = body.top.slice(0, 3); // legacy clients only; new quiz never sends names
+    }
+    html = cityDeep(cityTop, citySign);
     if (!html) return json({ error: "invalid_city_payload" }, 400);
     usage.city += 1;
   } else {
@@ -389,7 +398,7 @@ const WAFFO_PRODUCTS = {
   yearly: { name: "RealZodiacTest Pro — yearly", amount: "39.00", billingPeriod: "yearly", days: 366, kind: "subscription",
     description: "Pro Yearly (best value): 300 compatibility deep readings/month, 10 birth-chart archives, unlimited full city reports (fair use 100/month), personalised daily horoscope plus 1 annual outlook report/year, save 100 reports, priority support. Auto-renews yearly; cancel by emailing hello@realzodiactest.com with subject Cancel Pro at least 24 hours before renewal. Entertainment only." },
   report: { name: "RealZodiacTest Full Report — one-time", amount: "6.99", billingPeriod: null, days: 0, kind: "onetime",
-    description: "One complete report: compatibility deep reading + birth-chart deep reading + zodiac city Top 5 with six-dimension breakdown. One-time purchase, no subscription, no auto-renewal. Viewable permanently by report link or account. Entertainment only." },
+    description: "One complete report: compatibility deep reading + birth-chart deep reading + zodiac city Top 3 (#1 best match, #2 and #3) with six-dimension breakdown. One-time purchase, no subscription, no auto-renewal. Viewable permanently by report link or account. Entertainment only." },
 };
 function cappedProUntil(planKey, periodEnd, user, creditEnv, extend) {
   const now = Date.now();
@@ -514,6 +523,17 @@ async function waffoCheckout(request, env) {
   if (planKey === "report") {
     reportToken = crypto.randomUUID();
     const snapshot = body.report && typeof body.report === "object" ? body.report : {};
+    if (snapshot.city && typeof snapshot.city === "object") {
+      const rid = snapshot.city.result_id;
+      if (rid) {
+        const rec = await kvJson(env, `cityresult:${String(rid)}`);
+        if (rec && Array.isArray(rec.top)) {
+          snapshot.city = { sign: rec.sign, result_id: rid, top: rec.top.slice(0, 3), profile: rec.profile };
+        } else { delete snapshot.city.top; }
+      } else if (Array.isArray(snapshot.city.top)) {
+        snapshot.city.top = snapshot.city.top.slice(0, 3); // legacy snapshot
+      }
+    }
     if (JSON.stringify(snapshot).length > 60000) return json({ error: "report_snapshot_too_large" }, 400);
     await kvPut(env, `report:${reportToken}`, {
       token: reportToken, status: "pending", email, snapshot,
@@ -747,8 +767,58 @@ async function legacyVerify(env, url) {
 }
 
 
+
+// --- City quiz scoring (server-side; paid #1/#2 never reach the client) ------
+// Free reveal is #3 only. Full Top 3 lives in KV cityresult:<id>; checkout
+// and Pro reveal resolve it server-side after entitlement checks.
+const CITY_DIMS = ["pace", "outdoor", "career_ambition", "nightlife", "budget_flex", "liberal"];
+async function cityQuizScore(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (rateLimited(`cityquiz:${clientIp(request)}`, 30, 60000)) return json({ error: "rate_limited" }, 429);
+  if (!kvBound(env)) return kvNotBound();
+  let body = {}; try { body = await request.json(); } catch { /* validated */ }
+  const signSlug = String(body.sign || "").toLowerCase();
+  const sign = SIGNS[signSlug];
+  if (!sign) return json({ error: "invalid_sign" }, 400);
+  const zodiac = CITY_QUIZ.zodiacs.find((z) => z.sign === sign.name);
+  if (!zodiac) return json({ error: "invalid_sign" }, 400);
+  const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
+  const profile = {};
+  for (const dim of CITY_DIMS) {
+    const vals = answers[dim];
+    if (!Array.isArray(vals) || vals.length !== 3 || vals.some((v) => typeof v !== "number" || v < 1 || v > 5)) {
+      return json({ error: "invalid_answers", dim }, 400);
+    }
+    profile[dim] = vals.reduce((a, b) => a + b, 0) / vals.length;
+  }
+  const scored = CITY_QUIZ.cities.map((city) => {
+    let total = 0; const breakdown = {};
+    for (const k of CITY_DIMS) {
+      const blended = profile[k] * 0.6 + (zodiac.traits[k] || 3) * 0.4;
+      const sim = 5 - Math.abs(blended - city.scores[k]);
+      breakdown[k] = Math.round((sim / 5) * 100);
+      total += sim;
+    }
+    return { name: city.name, state: city.state, score: Math.round((total / (CITY_DIMS.length * 5)) * 100),
+      breakdown, desc: city.desc, vibe: city.vibe, stats: city.stats };
+  }).sort((a, b) => b.score - a.score);
+  const top = scored.slice(0, 3);
+  const resultId = crypto.randomUUID();
+  await kvPut(env, `cityresult:${resultId}`, {
+    sign: signSlug, top, profile, created_at: new Date().toISOString(),
+  }, { expirationTtl: 180 * 24 * 3600 });
+  const free = top[2];
+  const hook = CITY_QUIZ.hooks[free.name] || {};
+  const hookText = (profile.pace > 3.2 || profile.career_ambition > 3.2) ? hook.fast : hook.slow;
+  return json({
+    ok: true, result_id: resultId, sign: signSlug,
+    free: { rank: 3, name: free.name, state: free.state, score: free.score, desc: free.desc, vibe: free.vibe, stats: free.stats, hook: hookText || null },
+    locked: [{ rank: 1 }, { rank: 2 }],
+  });
+}
+
 // --- Saved city-quiz results (email capture, real KV storage) ----------------
-// Stores the email + a result summary (#1 city only, never the paid Top 5)
+// Stores the email + a result summary (free #3 city only, never paid #1/#2)
 // so the result can be retrieved on request. Marketing use requires the
 // separate opt-in flag; without it the record is storage only. No email is
 // sent by this endpoint (no sending infrastructure bound yet).
@@ -816,6 +886,7 @@ export async function handleApi(request, env) {
   if (path === "/api/daily") return dailyApi(request, env);
   if (path === "/api/report") return reportApi(request, env, url);
   if (path === "/api/verify") return legacyVerify(env, url);
+  if (path === "/api/city-quiz/score") return cityQuizScore(request, env);
   if (path === "/api/leads/save-results") return saveResultsLead(request, env);
   if (path === "/api/pay/status") return payStatus(env);
   if (path === "/api/waffo/admin-setup") return waffoAdminSetup(request, env, url);
