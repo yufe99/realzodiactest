@@ -5,8 +5,8 @@ Zodiac compatibility engine (78 pair guides), real birth-chart calculator
 and daily horoscope. Live: https://realzodiactest.com
 
 - Free: unlimited compatibility scores, Big Three + full placements,
-  city quiz #1 match, Sun-sign daily horoscope.
-- Full Report $6.99 one-time: compatibility + chart + city Top 5 deep readings.
+  city quiz #3 match free (#1/#2 locked), Sun-sign daily horoscope.
+- Full Report $6.99 one-time: compatibility + chart + city Top 3 deep readings.
 - Pro Monthly $9.99/month · Pro Yearly $39/year (best value).
 - Entertainment only. Birth charts computed in-browser (Astronomy Engine, MIT).
 
