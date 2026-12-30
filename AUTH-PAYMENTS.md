@@ -2,7 +2,7 @@
 
 Offer (home/pricing/terms/privacy/refund/manifest aligned):
 Free tools unlimited calculation. Full Report $6.99 one-time (compat +
-chart + city Top 5 deep readings, permanent token/account view).
+chart + city Top 3 deep readings, permanent token/account view).
 Pro Monthly $4.99/mo: 30 compat deep readings/mo, 3 chart archives,
 3 city reports/mo, personalised daily, save 10 reports.
 Pro Yearly $39/yr best value: 300/mo, 10 archives, unlimited city
@@ -111,3 +111,5 @@ PROD_71EHHxw7nFbjn7waPaLTRX created via admin-setup?recreate=monthly,
 KV mapping switched; old monthly PROD_0ETiZAPefiZr8nPqsWPIH1 replaced
 (delist in Waffo dashboard pending). ADMIN_SETUP_TOKEN rotated
 (value not recorded). Deployed + pushed yufe99/realzodiactest.
+
+UPDATE 2026-12-30: City quiz Top 3 total — free #3 only, #1 best + #2 locked. Scoring server-side /api/city-quiz/score, full Top 3 in KV cityresult:<id> (180d TTL), checkout/Pro resolve server-side; client JSON questions-only, .assetsignore excludes source/data. Prices unchanged.
