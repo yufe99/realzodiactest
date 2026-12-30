@@ -67,8 +67,8 @@ def cta_block(sign_name=None):
             f'<p>Every ranking on this page uses sign traits only. The free '
             f'<a href="/zodiac-city-match/">Cosmic City Match quiz</a> blends your own 18 lifestyle '
             f'answers (60%) with your sign (40%) across pace, outdoors, career, culture, budget and '
-            f'values, and reveals your personal #1 city and match score free — no sign-up, instant '
-            f'results. The full Top 5 with the six-dimension breakdown is in the '
+            f'values, and reveals your personal #3 city and match score free (#1 best match and #2 locked) — no sign-up, instant '
+            f'results. The full Top 3 with the six-dimension breakdown is in the '
             f'<a href="/pricing/">Full Report ($6.99 one-time) or Pro</a>.</p>'
             f'<p><a class="btn" href="/zodiac-city-match/">Take the free city match quiz</a></p></div>')
 
@@ -250,7 +250,7 @@ RANKED = dict(
     ]),
     ("From generic perfect to personally right", [
         "Use this list the way you would use a Sun-sign horoscope: as a headline, not a verdict. Your Moon sign describes what you need emotionally at home, your Rising sign how you meet a new place — calculate your <a href=\"/big-three-calculator/\">Big Three</a> free, and if your Moon is in a different element from your Sun, read that element's city guide too; couples and families should compare both partners' signs on the <a href=\"/zodiac-compatibility/\">compatibility test</a> and look for overlap cities like Nashville, Charlotte, Austin and Chicago, which appear across elements. Then do the unglamorous work in our <a href=\"/zodiac-relocation-guide/\">zodiac relocation guide</a>: visit in the worst month, price the neighbourhood you would actually live in, and check the job market with your head as well as your chart.",
-        "And if your personal #1 from the quiz is not on this page at all — good. That is the difference between a sign's perfect city and yours. The full Top 5 with six-dimension breakdowns, for your answers rather than your archetype, is in the <a href=\"/pricing/\">Full Report ($6.99 one-time) and Pro</a>; your #1 and its match score are always free.",
+        "And if your personal #1 from the quiz is not on this page at all — good. That is the difference between a sign's perfect city and yours. The full Top 3 with six-dimension breakdowns, for your answers rather than your archetype, is in the <a href=\"/pricing/\">Full Report ($6.99 one-time) and Pro</a>; your #3 and its match score are always free (#1/#2 locked).",
     ]),
     ],
     faqs=[
@@ -259,7 +259,7 @@ RANKED = dict(
         ("Why doesn't New York City top any sign's list?",
          "New York maxes out pace, career, culture and budget pressure while scoring 1/5 on outdoors. Most signs want a moderate pace and costs that let them participate, so New York's intensity and price pull it below Chicago, Austin, Charlotte and Nashville for every sign in the generic ranking — even though many individuals, whose answers differ from their sign, will still match it personally."),
         ("Is my perfect city the same as my quiz result?",
-         "Not necessarily. This list uses sign traits only. The free quiz blends your 18 lifestyle answers (60%) with your sign (40%), so your personal #1 is often a different city — and that personal ranking, with your #1 free, is the one to daydream with."),
+         "Not necessarily. This list uses sign traits only. The free quiz blends your 18 lifestyle answers (60%) with your sign (40%), so your personal #1 is often a different city — and that personal ranking, with your #3 free and #1 locked, is the one to daydream with."),
     ],
 )
 
@@ -287,7 +287,7 @@ RELOCATION = dict(
         "If no overlap city exists, sequence rather than compromise into misery: a defined chapter in one partner's city with a review date, honest criteria, and the other partner's non-negotiables protected inside the choice of neighbourhood. Astrology will happily describe the tension; only the two of you can schedule it fairly.",
     ]),
     ("A sane order of operations", [
-        "One: read your element guide and sign page; note your non-negotiables. Two: calculate your Big Three and check whether Moon or Rising pulls toward a different element. Three: take the free quiz and save your #1; if you want the full Top 5 with breakdowns for a serious shortlist, that is the <a href=\"/pricing/\">Full Report ($6.99 one-time) or Pro</a>. Four: build a shortlist of three cities maximum, each passing the job and budget screen on paper. Five: visit the favourite in its worst month, in the real neighbourhood, for an ordinary week. Six: decide with a deadline, because relocation daydreams without dates are how people spend five years in a city that stopped fitting. And keep the whole thing in proportion: a city can feed your temperament or starve it, and that matters more than most people admit — but no city, however perfect its match score, does the living for you. Choose the place that makes your best habits easy. Your chart already told you what those are.",
+        "One: read your element guide and sign page; note your non-negotiables. Two: calculate your Big Three and check whether Moon or Rising pulls toward a different element. Three: take the free quiz and save your #3; if you want #1 and #2 in the full Top 3 with breakdowns for a serious shortlist, that is the <a href=\"/pricing/\">Full Report ($6.99 one-time) or Pro</a>. Four: build a shortlist of three cities maximum, each passing the job and budget screen on paper. Five: visit the favourite in its worst month, in the real neighbourhood, for an ordinary week. Six: decide with a deadline, because relocation daydreams without dates are how people spend five years in a city that stopped fitting. And keep the whole thing in proportion: a city can feed your temperament or starve it, and that matters more than most people admit — but no city, however perfect its match score, does the living for you. Choose the place that makes your best habits easy. Your chart already told you what those are.",
     ]),
     ],
     faqs=[
@@ -329,8 +329,12 @@ def render_guide(page_fn, faq_html, faq_schema, data, table_html, extra_links):
             f"<p>All twelve sign guides: {sign_links()}</p>"
             f"<p>More city guides: {guide_links(data['path'])}</p>"
             + faq_html(data["faqs"]))
-    page_fn(data["path"], data["title"], data["desc"], body, 0.85,
-            schema=faq_schema(data["faqs"]))
+    article={"@type":"Article","headline":data["h1"],"description":data["desc"],
+      "url":"https://realzodiactest.com"+data["path"],"dateModified":"2026-12-30",
+      "author":{"@type":"Organization","name":"RealZodiacTest"},
+      "publisher":{"@type":"Organization","name":"RealZodiacTest","url":"https://realzodiactest.com/"}}
+    schema={"@context":"https://schema.org","@graph":[faq_schema(data["faqs"]),article]}
+    page_fn(data["path"], data["title"], data["desc"], body, 0.85, schema=schema)
 
 
 def build_city_guides(page_fn, faq_html, faq_schema):
@@ -353,4 +357,6 @@ def build_city_guides(page_fn, faq_html, faq_schema):
                  '<a href="/zodiac-city-match/">Take the free city match quiz</a> · '
                  '<a href="/zodiac-compatibility/">Zodiac compatibility test</a> · '
                  '<a href="/big-three-calculator/">Big Three calculator</a> · '
-                 '<a href="/birth-chart-calculator/">Birth chart calculator</a>')
+                 '<a href="/birth-chart-calculator/">Birth chart calculator</a> · '
+                 '<a href="/2027-zodiac-city-outlook/">2027 zodiac city outlook</a> · '
+                 '<a href="/affiliate-disclosure/">Affiliate disclosure (no affiliate links currently)</a>')
