@@ -32,3 +32,12 @@ GOOGLE_CLIENT_ID = "279036555893-vf6p4rmj8m7qidkne0uptrksvarc0jsn.apps.googleuse
 [[kv_namespaces]]
 binding = "PAYMENTS_KV"
 id = "d4b1a0254462483e997c71cb2788592b"
+
+# Site events (shipsite_events) for this site only. The all-zero id is a
+# placeholder: the deploy agent resolves it to the real same-name database
+# in the owner's account (finding it first, else creating it). Never swap in
+# a preview, billing or other site's database, and never remove this block.
+[[d1_databases]]
+binding = "DB"
+database_name = "realzodiactest-events"
+database_id = "00000000-0000-0000-0000-000000000000"
