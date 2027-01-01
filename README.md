@@ -13,9 +13,15 @@ and daily horoscope. Live: https://realzodiactest.com
 ## Build & deploy
 
 ```bash
-python3 build.py            # regenerates 119 sitemap pages from content.py/score.py
-wrangler pages deploy . --project-name zodiac-test   # run inside this directory
+python3 build.py                 # regenerates sitemap pages from content.py/score.py
+python3 deploy.py production     # wrangler direct upload to CF Pages zodiac-test
+python3 sync_github.py "<msg>"   # then sync this source to yufe99/realzodiactest
 ```
+
+Every fix follows build → deploy → GitHub sync, in that order. Cloudflare
+does **not** auto-deploy from this repo (the Pages project's git source is
+the legacy `yufe99/zodiac-test` repo, auto-deploy disabled 2027-01-01);
+never push site code there — production only changes via `deploy.py`.
 
 Never hand-edit generated HTML; edit `build.py` / `content.py` / `assets/`
 and re-run. Backend: `functions/_lib/api.js` (Google OAuth, Waffo test/prod,

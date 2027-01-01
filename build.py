@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://realzodiactest.com"
 GA4 = "G-7CVX1D4PLB"
 CLARITY = "zk6jgonxhs"
-LASTMOD = "2026-12-30"
+LASTMOD = "2027-01-01"
 HELLO = "hello@realzodiactest.com"
 CITY = json.load(open(os.path.join(ROOT, "city-quiz-data.json"), encoding="utf-8"))
 
@@ -37,8 +37,8 @@ def hub():
     cities = "".join(f'<a href="/{s["slug"]}-city/">Best city for {s["name"]}</a>' for s in SIGNS)
     return f"""<section class="hub wrap" aria-label="Site directory"><div class="cols">
 <div><h3>Compatibility</h3><a href="/zodiac-compatibility/">Zodiac compatibility test</a><a href="/ascendant-compatibility-calculator/">Ascendant compatibility calculator</a><a href="/zodiac-love-compatibility/">Zodiac love compatibility</a><a href="/chinese-zodiac-compatibility/">Chinese zodiac compatibility</a>{compat}</div>
-<div><h3>Calculators</h3><a href="/tools/">All astrology calculators</a><a href="/birth-chart-calculator/">Birth chart calculator</a><a href="/big-three-calculator/">Big Three calculator</a><a href="/rising-sign-calculator/">Rising sign calculator</a><a href="/moon-sign-calculator/">Moon sign calculator</a><a href="/zodiac-sign-calculator/">Zodiac sign calculator</a><a href="/real-zodiac-test/">Real zodiac test</a><a href="/daily-horoscope/">Daily horoscope</a><a href="https://humandesignchart.online/2027-arcana-calculator/">2027 arcana calculator (sister site)</a><a href="https://humandesignchart.online/matrix-of-destiny-calculator/">Matrix of Destiny chart</a></div>
-<div><h3>City Match</h3><a href="/zodiac-city-match/">Cosmic City Match quiz</a><a href="/best-cities-for-fire-signs/">Best cities for fire signs</a><a href="/best-cities-for-earth-signs/">Best cities for earth signs</a><a href="/best-cities-for-air-signs/">Best cities for air signs</a><a href="/best-cities-for-water-signs/">Best cities for water signs</a><a href="/zodiac-signs-perfect-us-cities-ranked/">Every sign's perfect US city, ranked</a><a href="/zodiac-relocation-guide/">Zodiac relocation guide</a><a href="/2027-zodiac-city-outlook/">2027 zodiac city outlook</a>{cities}</div>
+<div><h3>Calculators</h3><a href="/tools/">All astrology calculators</a><a href="/birth-chart-calculator/">Birth chart calculator</a><a href="/big-three-calculator/">Big Three calculator</a><a href="/rising-sign-calculator/">Rising sign calculator</a><a href="/moon-sign-calculator/">Moon sign calculator</a><a href="/zodiac-sign-calculator/">Zodiac sign calculator</a><a href="/real-zodiac-test/">Real zodiac test</a><a href="/daily-horoscope/">Daily horoscope</a><a href="/luckiest-zodiac-signs-2027/">Luckiest zodiac signs in 2027</a><a href="/january-2027-horoscope/">January 2027 horoscope</a><a href="/tarot-horoscope-2027/">Tarot horoscope 2027</a><a href="https://humandesignchart.online/2027-arcana-calculator/">2027 arcana calculator (sister site)</a><a href="https://humandesignchart.online/matrix-of-destiny-calculator/">Matrix of Destiny chart</a></div>
+<div><h3>City Match</h3><a href="/zodiac-city-match/">Cosmic City Match quiz</a><a href="/best-cities-for-fire-signs/">Best cities for fire signs</a><a href="/best-cities-for-earth-signs/">Best cities for earth signs</a><a href="/best-cities-for-air-signs/">Best cities for air signs</a><a href="/best-cities-for-water-signs/">Best cities for water signs</a><a href="/zodiac-signs-perfect-us-cities-ranked/">Every sign's perfect US city, ranked</a><a href="/zodiac-relocation-guide/">Zodiac relocation guide</a><a href="/2027-zodiac-city-outlook/">2027 zodiac city outlook</a><a href="/where-should-i-live-astrology/">Where should I live? Astrology guide</a><a href="/best-place-to-live-by-zodiac-sign/">Best place to live by zodiac sign</a><a href="/astrocartography-best-place-to-live/">Astrocartography: best place to live</a><a href="/best-state-to-live-by-zodiac-sign/">Best state to live in by zodiac sign</a>{cities}</div>
 <div><h3>Signs</h3>{''.join(f'<a href="/compatibility/{s["slug"]}-{s["slug"]}/">{s["glyph"]} {s["name"]} ({s["dates"]})</a>' for s in SIGNS)}</div>
 <div><h3>Company</h3><a href="/pricing/">Pricing</a><a href="/about/">About &amp; method</a><a href="/contact/">Contact</a><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a><a href="/refund-policy/">Refund Policy</a><a href="/affiliate-disclosure/">Affiliate Disclosure</a><a href="mailto:{HELLO}">{HELLO}</a></div>
 </div></section>"""
@@ -261,13 +261,13 @@ def build_home():
         f'<p class="small"><a href="/compatibility/{s["slug"]}/">Compatibility</a> · <a href="/{s["slug"]}-city/">Best city</a></p></div>'
         for s in SIGNS)
     body = f"""<section class="hero"><div><h1>Which US City Matches Your Zodiac?</h1>
-<p class="sub">Your sign plus 18 lifestyle questions, matched against 30 American cities — then stay for the compatibility test: pick your sign and theirs for an instant score with love, communication, trust, and long-term breakdowns, computed the same way every time.</p>
+<p class="sub">Your sign plus 18 lifestyle questions, matched against 30 American cities — then stay for the zodiac compatibility test: pick your sign and theirs for an instant score with love, communication, trust, and long-term breakdowns, computed the same way every time.</p>
 <p><a class="btn" href="/zodiac-city-match/">Take the free city match quiz →</a></p>
 <p class="sub" style="font-size:16px">Free city match quiz · No sign-up · Instant results</p>
 <ul class="hero-points"><li>Your #3 city free — #1 best match locked</li><li>All 78 sign pairs</li><li>Real ephemeris birth charts</li></ul></div>
 <div>{compat_widget()}</div></section>
 <h2>More than a Sun sign: your Big Three</h2>
-<p>Compatibility between Sun signs is the headline, but your Moon sign decides what you need emotionally and your Rising sign decides how you meet the world. Calculate all three from your real birth moment — true ephemeris, in your browser, nothing uploaded. New to the trio? Start with the <a href="/sun-moon-rising-calculator/">Sun Moon Rising calculator</a>, which explains what each of the three actually does; the Big Three page adds the chart wheel, placements, and aspects.</p>
+<p>The zodiac compatibility test between Sun signs is the headline, but your Moon sign decides what you need emotionally and your Rising sign decides how you meet the world. Calculate all three from your real birth moment — true ephemeris, in your browser, nothing uploaded. New to the trio? Start with the <a href="/sun-moon-rising-calculator/">Sun Moon Rising calculator</a>, which explains what each of the three actually does; the Big Three page adds the chart wheel, placements, and aspects.</p>
 <p><a class="btn" href="/big-three-calculator/">Calculate my Big Three — free</a> <a class="btn ghost" href="/birth-chart-calculator/">Full birth chart</a></p>
 <h2>Which city was made for your sign?</h2>
 <p>Our Cosmic City Match blends your sign's traits with 18 lifestyle questions and ranks 30 American cities for you into a Top 3. Your #3 match is free; #1 and #2 stay locked.</p>
@@ -275,7 +275,7 @@ def build_home():
 <p>Browse by element: <a href="/best-cities-for-fire-signs/">best cities for fire signs</a> · <a href="/best-cities-for-earth-signs/">earth signs</a> · <a href="/best-cities-for-air-signs/">air signs</a> · <a href="/best-cities-for-water-signs/">water signs</a> — or see <a href="/zodiac-signs-perfect-us-cities-ranked/">every sign's perfect US city, ranked</a> and our <a href="/zodiac-relocation-guide/">zodiac relocation guide</a>.</p>
 <h2>Popular compatibility pairings</h2>
 <ul>{pair_links}</ul>
-<p>Or browse the full <a href="/zodiac-compatibility/">78-pair compatibility matrix</a> — every combination of the twelve signs, scored and explained.</p>
+<p>Or browse the full <a href="/zodiac-compatibility/">78-pair compatibility matrix</a> — every combination of the twelve signs, scored and explained. The zodiac compatibility test is free and unlimited: run your own pair first, then check the pairings friends keep asking about.</p>
 <h2>The twelve signs</h2>
 <div class="grid3">{sign_cards}</div>
 <h2>Love compatibility, sign by sign</h2>
@@ -536,6 +536,7 @@ def build_chart_pages():
 <p>Because 'where should I live?' is the most practical question people bring to their chart. Astrocartography maps planetary lines across the globe; our Cosmic City Match takes the friendlier route — your sign's temperament plus your actual lifestyle answers, scored against real cities on pace, outdoors, career, culture, budget, and values. Browse the <a href="/leo-city/">best city for Leo</a> style guides for each sign, the element guides — <a href="/best-cities-for-fire-signs/">fire</a>, <a href="/best-cities-for-earth-signs/">earth</a>, <a href="/best-cities-for-air-signs/">air</a>, <a href="/best-cities-for-water-signs/">water</a> — <a href="/zodiac-signs-perfect-us-cities-ranked/">every sign's perfect US city ranked</a>, and the <a href="/zodiac-relocation-guide/">zodiac relocation guide</a>, or take the quiz for a ranking that is yours alone.</p>
 <h2>How to take the Cosmic City Match quiz</h2><ol><li><strong>Enter your birthday</strong> so we can place your Sun sign (cusp births use the real Sun position).</li><li><strong>Answer 18 lifestyle questions</strong> on pace, outdoors, career, culture, budget and values — answer for the life you want, not the one you have.</li><li><strong>Reveal your #3 city free</strong>, with its match score.</li><li><strong>Share your result card</strong>, save it by email, or unlock #1 and #2 in the full Top 3 in the Full Report ($6.99 one-time) or Pro.</li></ol>
 <p>Planning a move next year? Read the <a href="/2027-zodiac-city-outlook/">2027 zodiac city outlook</a> for every sign, then take the quiz for a ranking that is yours.</p>
+<h2>More ways to ask where you should live</h2><p>Not ready for the quiz? Start with the guides: <a href="/where-should-i-live-astrology/">where should I live, by astrology</a> (Sun, Moon and Rising), the <a href="/best-place-to-live-by-zodiac-sign/">best place to live for every zodiac sign</a>, <a href="/astrocartography-best-place-to-live/">astrocartography and the best place to live</a> on your birth map, and the <a href="/best-state-to-live-by-zodiac-sign/">best state to live in by zodiac sign</a>. Each one leads back here, where your #3 city is free.</p>
 {method_note()}
 {faq_html(faqs)}"""
     page("/zodiac-city-match/", "Zodiac City Match Quiz — Best City for Your Sign | RealZodiacTest",
@@ -970,6 +971,7 @@ def build_city_pages():
 <p>The ranking below is the <em>generic</em> {s['name']} ranking — sign traits only. Your personalised ranking blends your own answers (60%) with your sign (40%) and often reorders it. The full Top 3 with breakdowns is in the Full Report ($6.99 one-time) and Pro; your personal #3 from the quiz is always free (#1/#2 locked).</p>
 {locked}
 <p><a class="btn" href="/zodiac-city-match/">Take the quiz — reveal my personal #3 free</a> <a class="btn ghost" href="/pricing/">Unlock the full Top 3</a></p>
+<p>One honest caveat: {esc(top['name'])} can be perfect for {s['name']} and still be wrong for your bank account. Before it goes on a real shortlist, <a href="https://citycost.app/relocation-cost-calculator">run the moving numbers on CityCost</a> — deposits, lease overlap, and what your salary needs to be once you land. Stars first, spreadsheet second, lease last.</p>
 <h2>What {s['name']} needs from a city</h2>
 <p>{s['name']} ({s['dates']}, {s['mode']} {s['element']}, ruled by {s['ruler']}) is {s['keywords']}. The gift is {s['gift']}; the shadow is {s['shadow']}. A city works for {s['name']} when it provides {s['needs']} — and quietly fails when it does the opposite, however good it looks in rankings.</p>
 <h2>Cities {s['name']} should think twice about</h2>
@@ -980,6 +982,331 @@ def build_city_pages():
              f"Best City for {s['name']} — Where Should {s['name']} Live? | RealZodiacTest",
              f"The best city for {s['name']} is {top['name']}, {top['state']} ({top_score}% generic match). {s['name']} city needs, Top 3 ranking, cities to avoid, and the free personalised quiz.",
              body, 0.85, schema=graph_schema(faq_schema(faqs), article_schema(f"Best City for {s['name']}",f"Where {s['name']} should live: generic #1 city, needs, and cities to avoid.",f"/{s['slug']}-city/"), itemlist_schema(f"Best city for {s['name']} — generic #1",[f"{top['name']}, {top['state']} — {top_score}% generic match"],f"/{s['slug']}-city/")))
+
+# ---------------------------------------------------------------- low-KD city intent pages
+def build_low_kd_city_pages():
+    """Four hand-written city-intent guides (2027-01-01). Generic #1 cities
+    come from city_ranking() so they can never drift from the sign pages;
+    personal #1/#2 stay locked behind the quiz / Full Report as everywhere."""
+    tops = {}
+    for s in SIGNS:
+        score, city = city_ranking(s["slug"])[0]
+        tops[s["slug"]] = (score, city)
+
+    def sign_table(state_col=False):
+        rows = ""
+        for s in SIGNS:
+            score, city = tops[s["slug"]]
+            place = esc(city["state"]) if state_col else f"{esc(city['name'])}, {esc(city['state'])}"
+            rows += (f'<tr><td>{s["glyph"]} <a href="/{s["slug"]}-city/">{s["name"]}</a></td>'
+                     f'<td>{s["element"]}</td><td>{place}</td><td>{score}%</td></tr>')
+        head = "Best state (generic)" if state_col else "Best place (generic #1)"
+        return (f'<div style="overflow-x:auto"><table><tr><th>Zodiac sign</th><th>Element</th>'
+                f'<th>{head}</th><th>Match</th></tr>{rows}</table></div>')
+
+    cta = ('<p><a class="btn" href="/zodiac-city-match/">Take the free quiz — reveal my #3 city free</a> '
+           '<a class="btn ghost" href="/pricing/">Full Report $6.99 — unlock #1 &amp; #2</a></p>')
+    sign_links = " · ".join(f'<a href="/{s["slug"]}-city/">{s["name"]}</a>' for s in SIGNS)
+    cross = ('<p>Keep exploring: <a href="/where-should-i-live-astrology/">where should I live, by astrology</a> · '
+             '<a href="/best-place-to-live-by-zodiac-sign/">best place to live by zodiac sign</a> · '
+             '<a href="/astrocartography-best-place-to-live/">astrocartography and the best place to live</a> · '
+             '<a href="/best-state-to-live-by-zodiac-sign/">best state to live in by zodiac sign</a> · '
+             '<a href="/zodiac-relocation-guide/">zodiac relocation guide</a> · '
+             '<a href="/zodiac-signs-perfect-us-cities-ranked/">every sign\'s perfect US city, ranked</a></p>')
+
+    # ---- 1. where should I live astrology
+    faqs = [
+        ("Where should I live according to astrology?",
+         "Start with temperament, not a map pin. Your Sun sign describes the life you are trying to build, your Moon sign what home has to feel like at 11 p.m. after a bad day, and your Rising sign how a place meets you socially. Then test real cities against pace, outdoors, career, culture, budget and values. Our <a href=\"/zodiac-city-match/\">Cosmic City Match quiz</a> does exactly that scoring against 30 US cities: your #3 city is free, and #1 and #2 are in the Full Report ($6.99 one-time) or Pro."),
+        ("Can astrology tell me which city to move to?",
+         "It can give you a shortlist and a vocabulary for what you need; it cannot check the job market, the rent, or whether you will like February there. Treat any astrological answer — ours included — as entertainment and a starting hypothesis, then visit in the season you would actually live there and price the neighbourhoods you would really rent in."),
+        ("Is my Sun sign enough to pick a city?",
+         "No. Two people with the same Sun sign routinely need opposite cities, because the Moon sign governs home and refuelling while the Rising sign governs first impressions and social ease. That is why our model weights your own lifestyle answers at 60% and your sign's trait profile at 40%, instead of reading a city straight off your birthday."),
+        ("What is the difference between astrocartography and a zodiac city quiz?",
+         "Astrocartography maps planetary lines from your exact birth moment across a world map and reads the places those lines cross. A zodiac city quiz like ours scores cities against your sign's temperament plus your stated lifestyle. They answer different questions; our <a href=\"/astrocartography-best-place-to-live/\">astrocartography guide</a> explains how to combine them without pretending one is the other."),
+    ]
+    body = f"""<h1>Where Should I Live? Astrology's Answer, Without the Guesswork</h1>
+<p class="sub">"Where should I live?" is the most practical question people bring to a birth chart — and the one most often answered with a single city name and no reasoning. This guide shows the reasoning: which parts of your chart speak to place, which six things a city has to get right, and how to turn a vague restlessness into a shortlist you can actually visit.</p>
+{cta}
+<h2>Three signs, three different questions about place</h2>
+<p>Most "best city for your sign" lists read one sign and stop. That is like choosing a house from a photograph of the front door. In practice, three placements answer three different relocation questions, and they frequently disagree — which is useful information, not a contradiction.</p>
+<p><strong>Your Sun sign is the direction.</strong> It describes what you are trying to become and the kind of life that makes you feel like yourself: the Aries need for momentum and open horizons, the Virgo need to be useful inside a system that works, the Sagittarius need for room to roam. A city that starves the Sun sign can be perfectly pleasant and still feel like a waiting room. When people say "this place is fine, I just can't grow here," it is usually the Sun sign talking.</p>
+<p><strong>Your Moon sign is the refuelling.</strong> It governs home, mood and what you need after a bad day: a Taurus Moon wants food, texture and nobody asking questions; a Gemini Moon wants to talk the day into a story; a Cancer Moon wants one trusted person and a door that closes. Relocation advice that ignores the Moon sign produces the classic mistake — the exciting city you loved for a long weekend and cannot sleep in by month three. If you do not know yours, the <a href="/moon-sign-calculator/">Moon sign calculator</a> takes ten seconds, and the <a href="/big-three-calculator/">Big Three calculator</a> gives you all three placements at once.</p>
+<p><strong>Your Rising sign is the handshake.</strong> It colours how strangers meet you and how easily a new place lets you in. A Leo Rising tends to find the room quickly anywhere; a Scorpio Rising may need a smaller, denser community where trust can compound. Neither is better — they just point at different sizes of city and different speeds of social life.</p>
+<h2>The six things a city has to get right</h2>
+<p>Temperament only becomes a decision when it meets measurable city traits. Our Cosmic City Match scores 30 US cities on six dimensions, and you can run the same test mentally on any shortlist, astrology or not. <strong>Pace</strong>: does the city's default speed energise you or grind you down by Thursday? <strong>Outdoors</strong>: is nature a daily walk or a two-hour drive you will make twice a year? <strong>Career</strong>: does the local economy reward the work you actually do, at the ambition level you actually have? <strong>Culture</strong>: nightlife, food, art and weirdness, at the dosage you will use rather than admire. <strong>Budget</strong>: not "is it cheap" but "does the cost leave room for the life you moved there to live." <strong>Values</strong>: whether the local default settings — politics, family norms, openness to newcomers — let you relax or keep you braced.</p>
+<p>The honest astrological move is to let your chart set the weights and let the cities supply the facts. A Capricorn with a Pisces Moon, for example, may weight career like a Capricorn and still need water, quiet and a soft landing at home; a ranking that only reads "Capricorn" will send them to a concrete capital and wonder why they are miserable. That is why the <a href="/zodiac-city-match/">free city quiz</a> blends your 18 lifestyle answers (60%) with your sign's trait profile (40%) and reveals your #3 match free — the personal ranking regularly reorders the generic one, and that reordering is the point.</p>
+<h2>A worked way to use this</h2>
+<p>First, read your sign's generic guide — {sign_links} — and note what it says your sign needs, not just which city won. Second, check the element guides (<a href="/best-cities-for-fire-signs/">fire</a>, <a href="/best-cities-for-earth-signs/">earth</a>, <a href="/best-cities-for-air-signs/">air</a>, <a href="/best-cities-for-water-signs/">water</a>) to see whether your Moon sign's element pulls toward a different kind of place. Third, take the quiz answering for the life you want, not the one you have; aspirational answers are data about direction. Fourth, take the resulting shortlist seriously enough to test it: visit in the worst season, ride the commute, price real rentals, and read our <a href="/zodiac-relocation-guide/">zodiac relocation guide</a> before signing anything. If you want the full picture — your #1 best match and #2 runner-up with the six-dimension breakdown for each — that is the Full Report at $6.99 one-time, or Pro if you are comparing cities for two people.</p>
+<h2>Three mistakes that make astrology look useless</h2>
+<p><strong>Moving to your holiday.</strong> The city that restores you for four days is often the opposite of the city that sustains you for four years; the Moon sign usually knows the difference even when the itinerary does not. <strong>Copying a celebrity's chart.</strong> A famous person's "power city" reflects their birth moment and their resources, not yours. <strong>Asking the chart to overrule arithmetic.</strong> If the rent eats the life, no planetary line fixes it. Astrology is at its best here as a structured way to ask what you need — and at its worst as a permission slip to skip the spreadsheet.</p>
+{cta}
+{cross}
+{faq_html(faqs)}"""
+    page("/where-should-i-live-astrology/",
+         "Where Should I Live? Astrology Guide to Your Best City | RealZodiacTest",
+         "Where should you live, according to astrology? Sun, Moon and Rising signs, the six city dimensions that matter, and the free quiz that reveals your #3 city match.",
+         body, 0.85, schema=graph_schema(faq_schema(faqs),
+             article_schema("Where Should I Live? Astrology Guide", "How Sun, Moon and Rising signs plus six city dimensions point to where you should live.", "/where-should-i-live-astrology/")))
+
+    # ---- 2. best place to live by zodiac sign
+    faqs = [
+        ("What is the best place to live for each zodiac sign?",
+         "In our six-dimension model the generic #1 places are: " + "; ".join(f"{s['name']} — {tops[s['slug']][1]['name']}, {tops[s['slug']][1]['state']}" for s in SIGNS) + ". These are sign-only rankings; your personal ranking blends your lifestyle answers (60%) with your sign (40%) in the <a href=\"/zodiac-city-match/\">free Cosmic City Match quiz</a>, where your #3 city is free and #1/#2 are in the Full Report ($6.99 one-time) or Pro."),
+        ("Why do several signs share the same best place?",
+         "Because cities score on six dimensions at once, and different temperaments can arrive at the same city for different reasons — Nashville, for instance, leads for Taurus, Cancer and Libra in our model, but on different strengths each time. The per-sign guides linked in the table show the dimension-by-dimension reasoning."),
+        ("Is the best place for my sign the best place for me?",
+         "Not necessarily. The table reads your Sun sign only. Your Moon sign, Rising sign, budget, job and family all move the answer, which is why the quiz weights your own answers at 60%. Treat the generic #1 as a starting hypothesis, then test it against your real shortlist."),
+        ("What if my best place is outside the United States?",
+         "Our model currently scores 30 US cities, so the table cannot name a winner in Lisbon or Melbourne. The underlying needs still travel: read your sign's guide for the pace, outdoors, culture and values profile, then look for the city abroad that matches that profile — and use the <a href=\"/astrocartography-best-place-to-live/\">astrocartography guide</a> for the planetary-line view of the wider map."),
+    ]
+    body = f"""<h1>Best Place to Live by Zodiac Sign — All 12 Signs</h1>
+<p class="sub">Every sign has a place where its temperament stops fighting the environment. Below is the best place to live for each zodiac sign in our six-dimension model — pace, outdoors, career, culture, budget and values scored from each sign's trait profile against 30 US cities — with the reasoning one click away in each sign's guide.</p>
+{cta}
+<h2>The table: best place for every sign</h2>
+{sign_table()}
+<p>Read the match percentages as closeness of fit, not as a grade for the city. Gemini and Virgo each have a city that matches their generic profile on essentially every dimension (Chicago and Charlotte respectively, both 100%), while Taurus's best generic fit, Nashville at 83%, simply means no city in our thirty is a perfect Taurus shape — the personal ranking, which counts your own answers, is where Taurus usually finds a closer match. A lower percentage is an invitation to personalise, not a verdict on the sign.</p>
+<h2>Why the same city wins for different signs</h2>
+<p>Nashville leads for Taurus, Cancer and Libra; Chicago for Gemini and Scorpio; Washington, D.C. for Leo and Capricorn. That looks like a bug until you look at the dimensions. Nashville wins for Taurus on comfort, food and a pace that does not hurry anyone; for Cancer on warmth, music-as-home and neighbourhood-scale belonging; for Libra on social ease, beauty and a scene that rewards showing up well-dressed. Same pin on the map, three different cities depending on who is living there. Chicago does the same trick at higher speed — Gemini gets density, transit and endless conversation, Scorpio gets depth, seriousness and a city that does not perform friendliness it does not mean. This is also why copying another sign's winner rarely works: you would be importing their reasons along with their address.</p>
+<h2>Reading your row properly</h2>
+<p>Your row is a hypothesis about your Sun sign, and the guide behind it — start from {sign_links} — explains what your sign needs, which city leads, and which kind of place quietly drains it. But a birth chart is not one sign. If your Moon sign sits in a different element, home may pull toward a different row entirely: the Aries Sun with a Cancer Moon who "should" love Austin may in fact need Nashville's softness at night and Austin's momentum by day, and the right answer might be a third city that splits the difference. The element guides — <a href="/best-cities-for-fire-signs/">fire</a>, <a href="/best-cities-for-earth-signs/">earth</a>, <a href="/best-cities-for-air-signs/">air</a>, <a href="/best-cities-for-water-signs/">water</a> — are the quickest way to feel that pull, and <a href="/zodiac-signs-perfect-us-cities-ranked/">every sign's perfect US city, ranked</a> puts the twelve winners side by side with more context.</p>
+<p>Then make it personal. The <a href="/zodiac-city-match/">Cosmic City Match quiz</a> asks 18 lifestyle questions, blends your answers (60%) with your sign (40%), and reveals your #3 city free with its match score. Your #1 best match and #2 runner-up, with the six-dimension breakdown showing exactly why each city fits you, are in the Full Report ($6.99 one-time, no subscription) or Pro. If a partner is part of the move, run the quiz twice and compare shortlists before comparing leases — two Top 3s that share a city are worth more than either person's perfect score alone, and our <a href="/zodiac-compatibility/">compatibility test</a> covers the other half of that conversation.</p>
+<h2>What this table cannot do</h2>
+<p>It cannot see your job, your family, your visa, your health, or the fact that you hate humidity with a passion no chart predicted. It scores 30 US cities, so it is silent about everywhere else on Earth. And it is entertainment built on a transparent model, not relocation advice. Use it the way you would use a good friend who knows your temperament: let it nominate, then go and check. Visit in the season you would actually live there, price the streets you would actually rent on, and read the <a href="/zodiac-relocation-guide/">relocation guide</a> before the deposit.</p>
+{cta}
+{cross}
+{faq_html(faqs)}"""
+    page("/best-place-to-live-by-zodiac-sign/",
+         "Best Place to Live by Zodiac Sign — All 12 Signs | RealZodiacTest",
+         "The best place to live for each zodiac sign, scored on pace, outdoors, career, culture, budget and values — plus the free quiz that personalises your ranking (#3 free).",
+         body, 0.85, schema=graph_schema(faq_schema(faqs),
+             article_schema("Best Place to Live by Zodiac Sign", "Generic #1 city for all 12 zodiac signs in a six-dimension model.", "/best-place-to-live-by-zodiac-sign/"),
+             itemlist_schema("Best place to live by zodiac sign", [f"{s['name']}: {tops[s['slug']][1]['name']}, {tops[s['slug']][1]['state']}" for s in SIGNS], "/best-place-to-live-by-zodiac-sign/")))
+
+    # ---- 3. astrocartography best place to live
+    faqs = [
+        ("What is astrocartography?",
+         "Astrocartography is a branch of astrology that projects your birth chart onto a world map. For the exact moment and place you were born, it draws lines where each planet was rising, setting, culminating or anti-culminating, and reads the places those lines pass through as zones where that planet's themes run stronger for you."),
+        ("Which astrocartography line is best for living somewhere?",
+         "There is no single best line; it depends what you want more of. Venus and Jupiter lines are traditionally read as ease, pleasure and opportunity, Moon lines as home and belonging, Sun lines as visibility and vitality, and Saturn lines as discipline, work and lessons — rewarding for some people, heavy for others. Astrologers usually look at lines within a few hundred miles of a place, not only exact crossings."),
+        ("Do I need my birth time for astrocartography?",
+         "Yes. The lines are calculated from the exact birth moment and birthplace, so an unknown or rounded birth time moves them. If you do not know your birth time, a temperament-based approach — your Sun sign plus your lifestyle, as in our <a href=\"/zodiac-city-match/\">city quiz</a> — is more honest than a map built on a guessed hour."),
+        ("Is the Cosmic City Match quiz astrocartography?",
+         "No, and we would rather say so plainly. The quiz scores 30 US cities against your sign's temperament and your 18 lifestyle answers (your #3 city free; #1 and #2 in the Full Report, $6.99 one-time). It draws no planetary lines. Many people use both: astrocartography for the wide map, the quiz for which real city fits their daily life."),
+    ]
+    body = f"""<h1>Astrocartography: Finding the Best Place to Live on Your Birth Map</h1>
+<p class="sub">Astrocartography promises the most seductive answer in astrology: a map of the world with your name on the good parts. Used well, it is a genuinely interesting lens on place. Used carelessly, it sends people to a line on a map with no job, no community and a winter they never checked. Here is how it works, which lines people actually look for, and how to combine it with the practical question of where you would enjoy Tuesday.</p>
+{cta}
+<h2>What an astrocartography map actually shows</h2>
+<p>Cast a birth chart and you get the sky from one spot: which planets were rising in the east, setting in the west, overhead, or underfoot at your birth minute. Astrocartography asks the obvious follow-up — where else on Earth would that same sky have looked like that? For each planet it draws four lines across a world map: the Ascendant line, where the planet was rising; the Descendant line, where it was setting; the Midheaven (MC) line, where it culminated overhead; and the Imum Coeli (IC) line, where it sat at the bottom of the sky. Stand near a line, the theory goes, and that planet's themes get louder in your life there — not because the place changes, but because you meet it through that part of your chart.</p>
+<p>Two consequences follow. First, the map is only as good as the birth data: it needs your birth date, exact time and birthplace, the same inputs as a <a href="/birth-chart-calculator/">birth chart</a>, and a guessed birth hour quietly redraws every line. Second, lines are zones, not laser beams. Practitioners typically read an orb of a few hundred miles either side, wider for the slower planets, which means most countries contain several influences at once and "my Jupiter line runs through it" is the beginning of a reading, not the end of one.</p>
+<h2>The lines people look for when choosing where to live</h2>
+<p><strong>Venus lines</strong> are the classic "love and ease" lines — traditionally read as places where relationships, pleasure, beauty and being liked come more naturally. <strong>Jupiter lines</strong> carry the reputation for opportunity, growth and lucky breaks, and are the ones people chase for career moves. <strong>Moon lines</strong> speak to home, family and emotional belonging; many people who feel inexplicably settled in a place they had no reason to love find a Moon line nearby. <strong>Sun lines</strong> are read as visibility and vitality — good for being seen, less obviously good for resting. <strong>Saturn lines</strong> are the honest ones: discipline, structure, work that counts, and lessons that do not let you wriggle. Some people build their best years on a Saturn line; nobody describes it as effortless. Mars lines get read as drive and friction in equal measure, Mercury lines as study, writing and commerce, and the outer planets — Uranus, Neptune, Pluto — as the slower, stranger weather of reinvention, dissolution and power.</p>
+<p>The angle matters as much as the planet. An MC line is read through career and public life, an IC line through home and roots, an Ascendant line through identity and how you come across, a Descendant line through partners and the people a place sends you. A Venus Descendant line and a Venus MC line are both "Venus", but one is about who you meet and the other about what you make.</p>
+<h2>What astrocartography cannot tell you</h2>
+<p>It cannot tell you whether you can afford the place, whether your work exists there, whether the climate suits your body, or whether you will like the daily texture — the pace, the food, the way strangers behave. A Jupiter line through a city whose cost of living eats your income is not an opportunity; it is an expensive anecdote. This is the gap our own tool is built to fill, and we would rather be explicit about the boundary: the <a href="/zodiac-city-match/">Cosmic City Match quiz</a> is <em>not</em> astrocartography. It draws no planetary lines. It scores 30 US cities on pace, outdoors, career, culture, budget and values against your sign's temperament and your own lifestyle answers, reveals your #3 city free, and puts #1 and #2 with full breakdowns in the Full Report ($6.99 one-time) or Pro.</p>
+<h2>Combining the map with the temperament</h2>
+<p>The strongest relocation shortlists usually come from running both lenses and keeping only the overlap. Use astrocartography for the wide map: which regions carry the themes you want more of in the next chapter — belonging (Moon), opportunity (Jupiter), ease (Venus), serious work (Saturn)? Then use temperament for the shortlist: of the real cities in those regions, which match your sign's needs and your actual life? Our per-sign guides — {sign_links} — give the temperament profile, the <a href="/best-place-to-live-by-zodiac-sign/">best place by zodiac sign</a> table gives the generic winners, and <a href="/where-should-i-live-astrology/">where should I live, by astrology</a> walks through the Sun/Moon/Rising side of the decision. Where the map and the temperament agree, visit. Where they disagree, believe the visit.</p>
+<p>And keep the hierarchy straight: chart first for direction, spreadsheet second for feasibility, aeroplane third for truth. No line on any map outranks a month spent living somewhere in its worst season. Astrocartography is entertainment with a long tradition and a real internal logic; it is not a relocation guarantee, and anyone who sells it as one is selling the map, not the territory.</p>
+{cta}
+{cross}
+{faq_html(faqs)}"""
+    page("/astrocartography-best-place-to-live/",
+         "Astrocartography — Best Place to Live by Your Birth Map | RealZodiacTest",
+         "How astrocartography finds the best place to live: Venus, Jupiter, Moon and Saturn lines explained, what the map cannot tell you, and the free city quiz that fills the gap.",
+         body, 0.85, schema=graph_schema(faq_schema(faqs),
+             article_schema("Astrocartography and the Best Place to Live", "Planetary lines, birth-time requirements, and combining astrocartography with temperament.", "/astrocartography-best-place-to-live/")))
+
+    # ---- 4. best state to live by zodiac sign
+    state_rows = {}
+    for s in SIGNS:
+        score, city = tops[s["slug"]]
+        state_rows.setdefault(city["state"], []).append((s, score, city))
+    faqs = [
+        ("What is the best state to live in for each zodiac sign?",
+         "Reading the generic #1 city for each sign up to state level: " + "; ".join(f"{s['name']} — {tops[s['slug']][1]['state']} ({tops[s['slug']][1]['name']})" for s in SIGNS) + ". Your personal ranking can land in a different state once your lifestyle answers count for 60% — the <a href=\"/zodiac-city-match/\">free quiz</a> reveals your #3 city free, with #1 and #2 in the Full Report ($6.99 one-time) or Pro."),
+        ("Which state suits the most zodiac signs?",
+         "Tennessee, in our model: Nashville is the generic #1 for Taurus, Cancer and Libra, three different temperaments arriving at the same city for different reasons. Illinois (Chicago for Gemini and Scorpio) and Washington, D.C. (Leo and Capricorn — a district, not a state) follow with two signs each."),
+        ("Is choosing a state by zodiac sign enough?",
+         "No — a state is a container, not a lifestyle. Two cities in the same state can differ more than two cities across a state line, and taxes, climate, healthcare and family do not read horoscopes. Use the sign-to-state match as a shortlist, then choose the city, then the neighbourhood, with real numbers."),
+        ("Why is Washington, D.C. in a list of states?",
+         "Because it is the generic #1 city for Leo and Capricorn in our 30-city model, and leaving it out would misreport the ranking. We label it as the district it is; if you need a state proper, the per-sign guides and the personalised quiz will surface the next-best fits."),
+    ]
+    body = f"""<h1>Best State to Live in by Zodiac Sign</h1>
+<p class="sub">Sometimes the question is not which city but which state — for the taxes, the climate, the family gravity, or simply because "somewhere in Tennessee" is as specific as the daydream has got. Here is the best state to live in for each zodiac sign, read honestly from our city model, with the city that earned it named every time.</p>
+{cta}
+<h2>The table: best state for every sign</h2>
+{sign_table(state_col=True)}
+<p>A note on method, because it matters: we score cities, not states. The state above is simply where each sign's generic #1 city sits — Nashville puts Tennessee at the top for Taurus, Cancer and Libra; Chicago does the same for Illinois with Gemini and Scorpio; Washington, D.C., which is a district and not a state, leads for Leo and Capricorn and is labelled as itself rather than quietly reassigned to Maryland or Virginia. If your heart is set on a state that appears nowhere in the table, that does not make it wrong for you; it means none of our 30 scored cities there is any sign's generic winner, which is a statement about the model as much as about the state.</p>
+<h2>Why Tennessee keeps winning</h2>
+<p>Three signs, three different Tennessees. Taurus gets Nashville's comfort economy — food, music, unhurried pace, a cost of living that still leaves room for pleasure. Cancer gets the belonging: neighbourhood scale, warmth as a default setting, a city that feels like being taken in rather than processed. Libra gets the social surface — a scene that rewards showing up, looking well and knowing people, without New York's price of admission. The lesson generalises: a state "suits" a sign through a specific city and a specific set of dimensions, and the per-sign guides ({sign_links}) show the dimension-by-dimension reasoning so you can tell whether the reasons are your reasons.</p>
+<h2>A state is a container, not a lifestyle</h2>
+<p>Here is the trap in every "best state for your sign" list, including this one: nobody lives in a state. You live in a neighbourhood, a commute, a climate zone and a rent. Austin and a small West Texas town share a state and almost nothing else; the same is true of Chicago and downstate Illinois, or Seattle and Spokane. So use the table in the right order. First the sign-to-state match nominates a region. Then the city decides the daily texture — pace, outdoors, career, culture — which is exactly what our six-dimension model scores. Then the unglamorous state-level facts get their vote: income and property taxes, healthcare access, weather you can actually tolerate in February and August, distance from the people you would fly home to. Astrology that refuses to share the decision with arithmetic is not guidance; it is decoration.</p>
+<p>The personalised version of this page is the <a href="/zodiac-city-match/">Cosmic City Match quiz</a>: 18 lifestyle questions, your answers weighted at 60% against your sign's 40%, 30 US cities scored, your #3 city revealed free. Plenty of people discover their personal #1 sits in a state their sign's generic table never mentioned — usually because their Moon sign, budget or career answers pull harder than their Sun sign does. The full Top 3 with six-dimension breakdowns is in the Full Report ($6.99 one-time, no subscription) or Pro, and if two of you are choosing a state together, comparing two Top 3 lists beats arguing from two horoscopes.</p>
+<h2>Choosing between two states your chart likes</h2>
+<p>When the shortlist narrows to two, stop asking which state is "better for your sign" and ask which life each state makes easy. Write the ordinary week in both places: the work, the weather, the people within an hour, the money left at month's end. Read the <a href="/best-place-to-live-by-zodiac-sign/">best place by zodiac sign</a> guide for the city-level view, <a href="/where-should-i-live-astrology/">where should I live, by astrology</a> for the Sun/Moon/Rising framework, and the <a href="/zodiac-relocation-guide/">relocation guide</a> for the practical sequence. Then visit both in their worst season. The chart nominates; the visit decides.</p>
+{cta}
+{cross}
+{faq_html(faqs)}"""
+    page("/best-state-to-live-by-zodiac-sign/",
+         "Best State to Live in by Zodiac Sign — All 12 Signs | RealZodiacTest",
+         "The best state to live in for each zodiac sign, from each sign's generic #1 city — Tennessee leads for three signs. Plus the free quiz that personalises your ranking.",
+         body, 0.85, schema=graph_schema(faq_schema(faqs),
+             article_schema("Best State to Live in by Zodiac Sign", "State-level reading of each sign's generic #1 city, with method and caveats.", "/best-state-to-live-by-zodiac-sign/"),
+             itemlist_schema("Best state to live in by zodiac sign", [f"{s['name']}: {tops[s['slug']][1]['state']}" for s in SIGNS], "/best-state-to-live-by-zodiac-sign/")))
+
+
+def build_2027_horoscope_pages():
+    """Three hand-written 2027 horoscope/tarot guides (2027-01-01).
+    Entertainment/reflection only; no outcome promises. Personal city
+    #1/#2 stay locked; only Full Report $6.99 one-time is quoted."""
+    cta = ('<p><a class="btn" href="/zodiac-city-match/">Take the free quiz — reveal my #3 city free</a> '
+           '<a class="btn ghost" href="/pricing/">Full Report $6.99 one-time — unlock #1 &amp; #2</a></p>')
+    cross = ('<p>Keep exploring: <a href="/luckiest-zodiac-signs-2027/">luckiest zodiac signs in 2027</a> · '
+             '<a href="/january-2027-horoscope/">January 2027 horoscope</a> · '
+             '<a href="/tarot-horoscope-2027/">tarot horoscope 2027</a> · '
+             '<a href="/2027-zodiac-city-outlook/">2027 zodiac city outlook</a> · '
+             '<a href="/daily-horoscope/">daily horoscope</a> · '
+             '<a href="/zodiac-relocation-guide/">zodiac relocation guide</a></p>')
+
+    # ---- 1. luckiest zodiac signs 2027
+    faqs = [
+        ("Which zodiac sign is the luckiest in 2027?",
+         "In the Jupiter-based reading used on this page, Leo has the loudest first half of 2027 and Virgo the strongest second half, because Jupiter — the planet astrologers associate with expansion and opportunity — spends the first part of the year in Leo and moves into Virgo around 26 July 2027. That is an entertainment ranking, not a guarantee: no sign is promised money, love or an easy year."),
+        ("Why does the luckiest sign change halfway through 2027?",
+         "Because the headline transit changes address. While Jupiter is in Leo, fire and air signs get the easier angles; once it enters Virgo, earth and water signs do. A single annual winner hides that handover, which is why this page ranks all twelve signs but also tells you which half of the year is yours to use."),
+        ("Does a lucky year mean I should move city in 2027?",
+         "It can be a good prompt to ask the question, never a reason on its own. If a move is already on your mind, test real cities against pace, outdoors, career, culture, budget and values. Our <a href=\"/zodiac-city-match/\">Cosmic City Match quiz</a> reveals your #3 city free; your #1 best match and #2 runner-up are in the Full Report ($6.99 one-time)."),
+        ("What if my sign ranks near the bottom?",
+         "Read it as 'quieter spotlight', not 'bad year'. The signs at the bottom of this list mostly face Jupiter from across the wheel, which astrologers read as growth through negotiation and other people rather than solo expansion. Plenty of good years are built that way, and none of this overrides your actual choices, health or finances."),
+    ]
+    body = f"""<h1>Luckiest Zodiac Signs in 2027: All 12 Ranked — and Where to Live</h1>
+<p class="sub">Every January the internet crowns one luckiest sign and quietly forgets the other eleven. 2027 does not cooperate with that format. Jupiter, the planet astrologers link with growth, confidence and doors opening, spends the first half of the year in Leo and then — around 26 July — moves into Virgo. So 2027 has two luck seasons, two different casts of winners, and a handover in midsummer that matters more than any single ranking. Here is all twelve signs ranked, which half of the year belongs to you, and what to do with a lucky streak besides wait for it.</p>
+{cta}
+<h2>How this ranking works (and what it cannot do)</h2>
+<p>The logic is simple and openly traditional. A sign hosting Jupiter is read as getting the headline year: more visibility, more appetite, more chances to say yes to bigger things. Signs in the same element get the friendly trine angle; signs one element over get the helpful sextile; signs opposite get the friction angle, where growth arrives through partners, rivals and negotiation rather than applause. While Jupiter is in Leo, that favours fire first and air second. Once Jupiter enters Virgo, the same geometry favours earth first and water second. The table below blends both halves into one order, but the column that really matters is <em>when</em> — a sign ranked fifth with its season in spring should move in spring, not wait politely for December.</p>
+<p>What this cannot do is promise outcomes. Astrology here is entertainment and a reflection tool, not a forecast of income, health or romance, and a 'lucky' transit has never paid anyone's rent. Read your ranking as a suggestion about where effort might meet less resistance, then let budgets, contracts and common sense make the actual decisions.</p>
+<h2>The full ranking: all 12 signs</h2>
+<div style="overflow-x:auto"><table><tr><th>Rank</th><th>Sign</th><th>Your luck window</th><th>Why, in one line</th></tr>
+<tr><td>1</td><td>♌ <a href="/leo-city/">Leo</a></td><td>Jan–late Jul</td><td>Jupiter in your sign: visibility, confidence, creative appetite.</td></tr>
+<tr><td>2</td><td>♍ <a href="/virgo-city/">Virgo</a></td><td>Late Jul onwards</td><td>Jupiter arrives in your sign: systems, health routines and work that finally scales.</td></tr>
+<tr><td>3</td><td>♐ <a href="/sagittarius-city/">Sagittarius</a></td><td>Jan–late Jul</td><td>Fire trine plus Jupiter is your traditional ruler: travel, study, bigger horizons.</td></tr>
+<tr><td>4</td><td>♉ <a href="/taurus-city/">Taurus</a></td><td>Late Jul onwards</td><td>Earth trine to Virgo: steady gains, better routines, pleasure with a plan.</td></tr>
+<tr><td>5</td><td>♈ <a href="/aries-city/">Aries</a></td><td>Jan–late Jul</td><td>Fire trine to Leo: momentum, sport, romance and projects that need a starter.</td></tr>
+<tr><td>6</td><td>♑ <a href="/capricorn-city/">Capricorn</a></td><td>Late Jul onwards</td><td>Earth trine to Virgo: career structure, credentials, long games paying off.</td></tr>
+<tr><td>7</td><td>♊ <a href="/gemini-city/">Gemini</a></td><td>Jan–late Jul</td><td>Sextile from Leo: audiences, ideas and a social calendar that feeds work.</td></tr>
+<tr><td>8</td><td>♋ <a href="/cancer-city/">Cancer</a></td><td>Late Jul onwards</td><td>Sextile from Virgo: home improvements, family logistics, gentler daily life.</td></tr>
+<tr><td>9</td><td>♎ <a href="/libra-city/">Libra</a></td><td>Jan–late Jul</td><td>Sextile from Leo: partnerships, parties and being seen in the right rooms.</td></tr>
+<tr><td>10</td><td>♏ <a href="/scorpio-city/">Scorpio</a></td><td>Late Jul onwards</td><td>Sextile from Virgo: research, recovery and quiet financial housekeeping.</td></tr>
+<tr><td>11</td><td>♒ <a href="/aquarius-city/">Aquarius</a></td><td>Jan–late Jul, with friction</td><td>Opposite Jupiter in Leo: growth through collaborators and honest negotiation.</td></tr>
+<tr><td>12</td><td>♓ <a href="/pisces-city/">Pisces</a></td><td>Late Jul onwards, with friction</td><td>Opposite Jupiter in Virgo: growth through boundaries, rest and saying no kindly.</td></tr>
+</table></div>
+<h2>First half: the fire-and-air season (January to late July)</h2>
+<p><strong>Leo</strong> gets the marquee. Jupiter in your sign is traditionally the year of being noticed without having to shout — but Leos rarely need encouragement to shout, so the useful version of this transit is editing: one big creative bet, one public role, one room where you actually want the spotlight. The risk is classic Jupiter excess, spending confidence (and money) faster than the year replenishes it. <strong>Sagittarius</strong>, ruled by Jupiter in the traditional scheme, gets the trine and the temperament to use it: courses, publishing, long journeys and any plan that makes your world physically larger. <strong>Aries</strong> gets the same fire trine in a more physical key — competition, desire, launching the thing instead of perfecting the pitch deck. If you are Aries and have been waiting for permission, the first half of 2027 is as close as astrology gets to a green light, which still does not replace checking the numbers.</p>
+<p>The air signs get the sextile, the 'helpful friend' angle. <strong>Gemini</strong> benefits through audiences: writing, teaching, broadcasting, any work where being interesting in public compounds. <strong>Libra</strong> benefits through people: introductions, partnerships and social proof, with the caveat that every yes to a room is a no to a quiet evening you may need. <strong>Aquarius</strong> sits opposite Jupiter, which is not the punishment it sounds like. Opposition years tend to grow you through other people — a partner, a rival, a client who demands more than you planned to give. Aquarians who negotiate honestly instead of performing detachment usually come out of this transit with a bigger life and better contracts.</p>
+<h2>Second half: the earth-and-water season (late July onwards)</h2>
+<p>When Jupiter enters <strong>Virgo</strong> around 26 July, the year's luck changes texture from applause to improvement. Virgo's headline season is about systems that finally work: the routine, the workflow, the health habit, the skill practised daily until it looks like talent. It is less photogenic than Leo's season and often more durable, because what Virgo builds in late 2027 is still standing in 2028. <strong>Taurus</strong> gets the earth trine and with it a steadier kind of expansion — income from craft, a home that works better, pleasure budgeted rather than binged. <strong>Capricorn</strong> gets the same trine pointed at career: credentials, structures, a reputation that starts compounding. Capricorns should treat the autumn as application season for anything with a long payoff.</p>
+<p><strong>Cancer</strong> and <strong>Scorpio</strong> receive the sextile from Virgo, and for water signs that is a genuinely kind angle: practical help arriving in emotional territory. Cancer's version is domestic — a move, a renovation, family logistics that finally resolve. Scorpio's is quieter: research, therapy, debt and paperwork handled behind the scenes, the kind of luck nobody applauds and everybody benefits from. <strong>Pisces</strong>, opposite Jupiter in Virgo, gets the friction seat for the second half. The traditional reading is growth through boundaries: rest defended, commitments audited, compassion with a calendar attached. Pisceans who protect their energy in late 2027 usually find the year kinder than the ranking suggests.</p>
+<h2>A lucky year is a good year to change cities</h2>
+<p>Notice what the two seasons have in common: both are about environment. Leo's half rewards being seen in the right place; Virgo's half rewards living inside systems that work. If you have been vaguely planning a move, 2027 is a reasonable year to stop being vague — fire and air signs front-load the search into spring, earth and water signs use the autumn, and everyone should visit a shortlisted city in the season they would actually live there. Our <a href="/2027-zodiac-city-outlook/">2027 zodiac city outlook</a> walks through each sign's starting point for a move, and the <a href="/zodiac-city-match/">free Cosmic City Match quiz</a> scores 30 US cities against your sign and your own lifestyle answers: your #3 match is revealed free, and your #1 best match and #2 runner-up, with the six-dimension breakdown, are in the Full Report ($6.99 one-time). A ranking like this page can nominate a season; only your answers can nominate a city.</p>
+<p>And if a move is genuinely on the table this year, do the unglamorous part early: <a href="https://citycost.app/">check what your shortlisted city would actually cost you</a> month to month, not just on moving day. Curious whether your personality agrees with your sign? <a href="https://mbticity.com/quiz/">MBTI City's quiz</a> ranks cities by how you are wired instead — your #3 there is free to see, too.</p>
+<p>For the month-by-month texture, start with the <a href="/january-2027-horoscope/">January 2027 horoscope</a>, and if you prefer your symbolism in card form, the <a href="/tarot-horoscope-2027/">tarot horoscope for 2027</a> gives every sign a card to reflect with. Luck, in the end, is mostly timing plus preparation. 2027 hands each sign a different timing. The preparation is still yours.</p>
+{cta}
+{cross}
+{faq_html(faqs)}"""
+    page("/luckiest-zodiac-signs-2027/",
+         "Luckiest Zodiac Signs in 2027: All 12 Ranked — and Where to Live | RealZodiacTest",
+         "The luckiest zodiac signs in 2027, all 12 ranked: Jupiter in Leo favours fire and air signs first, then Virgo season favours earth and water. Plus where to live in your lucky year.",
+         body, 0.85, schema=graph_schema(faq_schema(faqs),
+             article_schema("Luckiest Zodiac Signs in 2027", "All 12 signs ranked by Jupiter's 2027 move from Leo to Virgo, with each sign's luck window.", "/luckiest-zodiac-signs-2027/"),
+             itemlist_schema("Luckiest zodiac signs in 2027", ["Leo", "Virgo", "Sagittarius", "Taurus", "Aries", "Capricorn", "Gemini", "Cancer", "Libra", "Scorpio", "Aquarius", "Pisces"], "/luckiest-zodiac-signs-2027/")))
+
+    # ---- 2. january 2027 horoscope
+    faqs = [
+        ("What are the key astrology dates in January 2027?",
+         "The dates commonly listed for January 2027 are Capricorn season for most of the month, a New Moon around 7 January, the Sun's move into Aquarius around 19–20 January, and a Full Moon in Leo around 22 January. Exact times depend on your time zone, and this page is entertainment, not an ephemeris — check a trusted calendar before planning anything that depends on the precise hour."),
+        ("Is January 2027 a good month to sign contracts or move house?",
+         "Astrologers commonly flag this stretch — with Mars in its retrograde season around the turn of the year — as a time to slow down on signatures, launches and moves, and to re-read the small print. Treat that as a prompt for ordinary diligence rather than a ban: if a contract or a lease is right, verify it properly and sign it; if it feels rushed, January is a fine month to ask for a week."),
+        ("How is this different from the daily horoscope?",
+         "This page is the month's map: themes, key dates and one best move per sign. The <a href=\"/daily-horoscope/\">daily horoscope</a> is the day's weather, read from today's Sun and Moon against your sign. Use the month to choose direction and the day to choose timing."),
+        ("Which sign has the best January 2027?",
+         "Capricorn owns the first three weeks by season, and Leo gets the month's loudest moment at the Full Moon around 22 January. Beyond that, 'best' depends on what you are trying to do — the per-sign notes below say where each sign's effort meets the least resistance."),
+    ]
+    body = f"""<h1>January 2027 Horoscope for All 12 Signs: Key Dates and Best Moves</h1>
+<p class="sub">January 2027 starts in Capricorn's boardroom and ends under a Leo Full Moon, which is about as clear a plot as a month gets: build the structure first, then take the bow. Below are the dates astrologers commonly list for the month, what each sign should do with them, and the one caution worth repeating — this is a retrograde-season month for Mars, so signatures and house moves deserve a slower pen than usual. Entertainment and reflection, as always; your calendar and your contracts outrank any horoscope.</p>
+{cta}
+<h2>Key dates in January 2027</h2>
+<p><strong>1–19 January: Capricorn season.</strong> The Sun in Capricorn sets the month's opening tone — budgets, goals, foundations, the unglamorous work that makes the rest of the year possible. New Year's resolutions made in this window tend to be the practical kind, which is why they survive February. <strong>Around 7 January: New Moon.</strong> The commonly listed New Moon falls in Capricorn's territory, making it the month's natural reset point for money, work and long-term plans: set one measurable intention rather than twelve poetic ones. <strong>Around 19–20 January: the Sun enters Aquarius.</strong> The mood loosens from structure to experiment — friends, networks, technology and ideas that do not fit the spreadsheet. <strong>Around 22 January: Full Moon in Leo.</strong> The month's emotional peak, traditionally read as visibility, romance and creative pride coming to a head; expect a result, a reveal or a decision about where you want to be seen. Exact dates and times shift with time zone, so treat these as the commonly listed dates rather than precision astronomy.</p>
+<p><strong>The Mars caution.</strong> Astrologers commonly describe the weeks around this New Year as Mars-retrograde season, the period traditionally associated with delays, rework and arguments that turn out to be about something else. The practical translation is boring and useful: re-read contracts before signing, confirm moving dates twice, leave slack in launch plans, and do not send the heated email at midnight. None of that requires believing in retrogrades; it is just good January hygiene wearing astrological clothes.</p>
+<h2>Your January, sign by sign</h2>
+<p><strong>♈ Aries.</strong> Theme: ambition with a lid on it. Capricorn season lights your career zone, so the first three weeks favour visible, measurable work over heroic improvisation. Love: someone is watching how you handle pressure, and handling it calmly is the attractive part. Career: pitch the structured version of your idea. Best move: book the meeting you have been postponing, but read the agenda twice before you walk in.</p>
+<p><strong>♉ Taurus.</strong> Theme: horizons, budgeted. January asks you to widen the map — a course, a trip, a philosophy you can actually live by — without spending like the widening is already done. Love: shared plans beat grand gestures; plan something real together. Career: training and credentials pay off longer than overtime this month. Best move: enrol, apply or book one thing that makes 2027 bigger, then stop shopping.</p>
+<p><strong>♊ Gemini.</strong> Theme: shared money and honest maths. The month's serious opening suits sorting debts, taxes, subscriptions and any financial arrangement held together by vagueness. Love: intimacy deepens when you say the unsaid thing kindly and early. Career: a behind-the-scenes fix earns more trust than a public win. Best move: one spreadsheet, one honest conversation, done before the Full Moon.</p>
+<p><strong>♋ Cancer.</strong> Theme: partnerships in the spotlight. Capricorn season is your relationship season, so January is for defining terms — with a partner, a collaborator or a client — rather than assuming them. Love: clarity is romantic this month; ask what you actually want to know. Career: negotiate, do not hint. Best move: put one agreement in writing while everyone is still friendly.</p>
+<p><strong>♌ Leo.</strong> Theme: routines first, applause later. The month starts in your work-and-health zone, which Leo experiences as an insult and should treat as a gift: the Leo Full Moon around 22 January lands far better on a rested, organised Leo. Love: the Full Moon is your moment — be seen, but by the right person. Career: systems you build now carry your big first half of 2027. Best move: fix sleep and schedule before chasing the spotlight.</p>
+<p><strong>♍ Virgo.</strong> Theme: pleasure, permitted. Capricorn season is kind to Virgo — earth to earth — and points at romance, creativity and play, the departments you usually schedule last. Love: say yes to the date, the trip, the unproductive afternoon. Career: creative work made in January becomes portfolio by spring. Best move: make one thing purely because it delights you, and show it to somebody.</p>
+<p><strong>♎ Libra.</strong> Theme: home as headquarters. January pulls your attention to where you live — repairs, family, the lease, the question of whether this city is still your city. Love: domestic honesty beats social polish; invite someone into the real version of your life. Career: work-from-home systems and boundaries decide your output. Best move: fix one thing about home that has annoyed you for a year.</p>
+<p><strong>♏ Scorpio.</strong> Theme: words that carry weight. The month favours writing, teaching, local deals and conversations you have been rehearsing in the shower. Love: a message sent clearly beats a silence interpreted creatively. Career: document your work; January paperwork protects March income. Best move: send the email, publish the post, make the call — after one careful re-read.</p>
+<p><strong>♐ Sagittarius.</strong> Theme: income, itemised. Capricorn season lands on your money zone, asking what you earn, what you charge and what leaks. Love: generosity is attractive; financial vagueness is not. Career: raise the rate, chase the invoice, price the offer properly. Best move: one pricing decision made with a calculator instead of a feeling.</p>
+<p><strong>♑ Capricorn.</strong> Theme: your season, your terms. With the Sun and the New Moon in your sign, January is your annual relaunch — identity, direction and the goals you will still respect in October. Love: people are drawn to your clarity; let one of them actually close. Career: set the year's headline target now, in numbers. Best move: write the 2027 plan on one page and put it where you will see it daily.</p>
+<p><strong>♒ Aquarius.</strong> Theme: quiet before your season. The first three weeks are your annual retreat window — rest, review, finish old business — before the Sun enters your sign around 19–20 January and the social year begins. Love: solitude first makes you better company later. Career: plan in private, launch after your birthday season starts. Best move: decline two things in early January without apologising for either.</p>
+<p><strong>♓ Pisces.</strong> Theme: friends and future plans. January lights your network zone: collaborators, communities and the people who will carry your 2027 ideas further than you can alone. Love: friendship is the doorway this month; do not overlook the person already in the room. Career: a group, a team or an audience matters more than a solo push. Best move: reconnect with one person whose work you admire and offer something useful.</p>
+<h2>Using January well</h2>
+<p>The month's shape rewards sequence: Capricorn weeks for structure, the Leo Full Moon for visibility, Aquarius season for people. If a move or a signature cannot wait, slow the pen rather than stopping the plan — verify dates, prices and clauses as if the retrograde were real, because the diligence helps either way. And if January has you questioning your city altogether, that is useful data: our <a href="/2027-zodiac-city-outlook/">2027 zodiac city outlook</a> and the <a href="/luckiest-zodiac-signs-2027/">luckiest signs of 2027</a> ranking put your sign's year in context, while the <a href="/zodiac-city-match/">free Cosmic City Match quiz</a> turns the daydream into a shortlist — your #3 city free, your #1 and #2 in the Full Report ($6.99 one-time). For day-to-day timing, pair this monthly map with the <a href="/daily-horoscope/">daily horoscope</a>, and for the symbolic version of the year ahead, see your sign's card in the <a href="/tarot-horoscope-2027/">tarot horoscope 2027</a>.</p>
+<p>If your sign's best move this month involves an actual move — new city, new lease, new job — January is for pricing it, not signing it. <a href="https://citycost.app/relocation-cost-calculator">Price the move before you sign anything</a>: deposits, overlap, and the salary that keeps your current life intact in the new place.</p>
+{cta}
+{cross}
+{faq_html(faqs)}"""
+    page("/january-2027-horoscope/",
+         "January 2027 Horoscope for All 12 Signs: Key Dates and Best Moves | RealZodiacTest",
+         "January 2027 horoscope for all 12 signs: Capricorn season, the New Moon around 7 January, the Leo Full Moon around 22 January, and each sign's best move for love and career.",
+         body, 0.85, schema=graph_schema(faq_schema(faqs),
+             article_schema("January 2027 Horoscope", "Key dates and per-sign best moves for January 2027.", "/january-2027-horoscope/")))
+
+    # ---- 3. tarot horoscope 2027
+    faqs = [
+        ("What is the tarot card for 2027?",
+         "Add the digits of 2027 — 2+0+2+7 — and you get 11, which in the Rider–Waite tradition is Justice. In the older Tarot de Marseille, XI is Strength and Justice is VIII, so readers from the two schools name different collective cards for the same year. Both readings are really about balance: fairness and consequences on one side, patience and gentle strength on the other."),
+        ("How is each sign's card chosen?",
+         "By the Golden Dawn correspondences, the system that mapped the twelve zodiac signs onto twelve Major Arcana: Aries–Emperor, Taurus–Hierophant, Gemini–Lovers, Cancer–Chariot, Leo–Strength, Virgo–Hermit, Libra–Justice, Scorpio–Death, Sagittarius–Temperance, Capricorn–Devil, Aquarius–Star and Pisces–Moon. It is a traditional attribution, not a shuffle, so your card is the same every year — what changes is the collective card it is read against."),
+        ("Is a tarot horoscope a prediction?",
+         "No. On this page tarot is a reflection tool: each card poses questions about love, career and money for you to answer honestly. Nothing here promises reconciliation, income or any other outcome, and no card overrides your own judgement or professional advice."),
+        ("Where can I find my personal tarot birth card?",
+         "Your sign's card above is the collective version. For the personal one, calculated from your birth date, our sister site has a free <a href=\"https://humandesignchart.online/tarot-birth-card-calculator/\">tarot birth card calculator</a>. Pair it with the <a href=\"/2027-zodiac-city-outlook/\">2027 zodiac city outlook</a> if the year has you thinking about where to live."),
+    ]
+    body = f"""<h1>Tarot Horoscope 2027: Your Sign's Card for the Year</h1>
+<p class="sub">Every year has a number, and every number has a card. 2027 adds up to 11 — Justice in the Rider–Waite deck most people picture, Strength in the older Marseille tradition. That disagreement is actually the perfect headline for the year: fairness or patience, verdict or endurance. Below is the collective card explained, then your sign's own Major Arcana card from the Golden Dawn correspondences, with reflection prompts for love, career and money. Read it as a mirror, not a forecast: nothing here predicts or promises an outcome.</p>
+{cta}
+<h2>The collective card: XI — Justice (or Strength)</h2>
+<p>The arithmetic is the easy part: 2+0+2+7 = 11. The interpretation depends on which deck raised you. In the Rider–Waite–Smith tradition, XI is <strong>Justice</strong> — the seated figure with scales and an upright sword — and VIII is Strength. In the Tarot de Marseille, the numbering is reversed: XI is <strong>Strength</strong>, the woman calmly opening the lion's jaws, and VIII is Justice. Neither school is 'wrong'; they inherited different orderings, and modern readers generally keep the system of the deck in their hands.</p>
+<p>Read together, the two candidates describe 2027 from both ends. Justice asks where the ledger is unbalanced — the contract signed without reading, the apology owed, the price you charge that no longer matches the work — and suggests the year rewards putting it right. Strength asks where you have been using force on something that only responds to patience: a person, a body, a long project, yourself. Most of us need both questions in the same year, which is why this page refuses to pick a winner. If your sign's card below is Libra's Justice or Leo's Strength, you get the collective theme doubled — treat that as emphasis, not destiny.</p>
+<h2>Your sign's card for 2027</h2>
+<p>The twelve attributions come from the Golden Dawn, the nineteenth-century order that systematically mapped zodiac signs onto Major Arcana. They are fixed, so your card does not change yearly; what changes is the conversation between your card and the year's XI. The prompts under each sign are questions, deliberately — a good tarot reading hands the work back to you.</p>
+<p><strong>♈ Aries — IV The Emperor.</strong> Structure is your reflection theme: where does your life need a border, a budget or a boss-level decision? Love: are you leading, or merely arriving first? Career: build the system your ambition keeps outgrowing. Money: rules you set in January protect you in October.</p>
+<p><strong>♉ Taurus — V The Hierophant.</strong> Tradition, teachers and belonging. Love: which shared rituals actually hold you two together, and which are just habit? Career: a mentor, a credential or an institution could carry you further than solo effort. Money: boring, established, diversified beats exciting and fragile.</p>
+<p><strong>♊ Gemini — VI The Lovers.</strong> Choice, not just romance. Love: are you choosing this person, or drifting beside them? Career: two paths, one calendar — which option matches your values rather than your mood? Money: every subscription and commitment is a small vote; audit the ballot.</p>
+<p><strong>♋ Cancer — VII The Chariot.</strong> Direction held with both hands. Love: where are you steering the relationship, and where are you just being carried? Career: a move, a vehicle, a change of base may be the real project of 2027. Money: momentum is not a plan; name the destination before accelerating.</p>
+<p><strong>♌ Leo — VIII Strength.</strong> In Rider–Waite numbering your card sits beside the year's XI, and in Marseille it <em>is</em> the year's card. Love: gentleness will reach places performance cannot. Career: patience with a difficult person or process is the skill being trained. Money: resist the dramatic gesture; steady hands compound.</p>
+<p><strong>♍ Virgo — IX The Hermit.</strong> The lantern, not the spotlight. Love: solitude chosen honestly makes you better company than availability performed resentfully. Career: deep expertise, research and craft over visibility this year. Money: quiet review beats frequent tinkering; look at the whole picture once, properly.</p>
+<p><strong>♎ Libra — XI Justice.</strong> Your card is the collective card in the Rider–Waite system, so 2027 puts your native theme centre stage. Love: is the giving balanced, and have you said so out loud? Career: contracts, fairness and being credited correctly deserve your full attention. Money: read every clause; the scales reward people who check the weights.</p>
+<p><strong>♏ Scorpio — XIII Death.</strong> Endings that clear ground, read symbolically as tarot always intends. Love: what version of this relationship has already ended, and what honest thing could replace it? Career: closing one chapter properly frees the energy the next one needs. Money: cut the dead cost, however sentimental.</p>
+<p><strong>♐ Sagittarius — XIV Temperance.</strong> The alchemist's pour: mixing, moderating, finding the ratio. Love: adventure and reliability are not enemies; blend them on purpose. Career: a hybrid path — two skills, two markets, two countries — may beat a pure one. Money: enough is a number; decide yours before the year decides for you.</p>
+<p><strong>♑ Capricorn — XV The Devil.</strong> Attachments and appetites, examined without melodrama. Love: where does loyalty end and habit begin? Career: ambition is fuel until it is a cage; check which one you are feeding. Money: name the expensive compulsion — status, security, comparison — and price it honestly.</p>
+<p><strong>♒ Aquarius — XVII The Star.</strong> Hope with its feet in the water. Love: let yourself be known by one person rather than admired by many. Career: the long, idealistic project deserves a real schedule, not just belief. Money: generosity planned in advance beats generosity improvised in guilt.</p>
+<p><strong>♓ Pisces — XVIII The Moon.</strong> Dreams, tides and things half-seen. Love: check the story you are telling yourself against what the person actually said. Career: creative and intuitive work flourishes; contracts and details need a second pair of eyes. Money: if an offer glows in the dark, wait for daylight before signing.</p>
+<h2>How to use your card this year</h2>
+<p>Three honest ways. First, as a journal prompt: once a month, ask where your card showed up — the Emperor's missing border, the Hermit's needed solitude — and write the answer down. Second, as a decision check: before a big commitment, ask what your card would warn against and what it would bless, then decide with your own judgement, not the deck's. Third, as a conversation: the collective XI theme — fairness and patience — is a decent agenda for any relationship or team entering 2027. What tarot cannot do is promise that a person returns, a debt clears or a risk pays off; anyone selling those guarantees is selling certainty, not cards.</p>
+<p>If your card has you thinking about place — the Chariot's move, the Hermit's retreat, the Star's fresh start — our <a href="/2027-zodiac-city-outlook/">2027 zodiac city outlook</a> and <a href="/luckiest-zodiac-signs-2027/">luckiest zodiac signs in 2027</a> ranking cover the astrological side, and the <a href="/zodiac-city-match/">free Cosmic City Match quiz</a> makes it personal: your #3 city revealed free, your #1 best match and #2 runner-up in the Full Report ($6.99 one-time). For the card calculated from your own birth date rather than your sign, our sister site's free <a href="https://humandesignchart.online/tarot-birth-card-calculator/">tarot birth card calculator</a> takes ten seconds. And for the month immediately ahead, pair this yearly mirror with the <a href="/january-2027-horoscope/">January 2027 horoscope</a>.</p>
+{cta}
+{cross}
+{faq_html(faqs)}"""
+    page("/tarot-horoscope-2027/",
+         "Tarot Horoscope 2027: Your Sign's Card for the Year | RealZodiacTest",
+         "Tarot horoscope 2027: the collective card XI Justice (Strength in Marseille), every sign's Golden Dawn Major Arcana card, and love, career and money reflection prompts.",
+         body, 0.85, schema=graph_schema(faq_schema(faqs),
+             article_schema("Tarot Horoscope 2027", "Collective card XI and each sign's Golden Dawn tarot card for 2027.", "/tarot-horoscope-2027/"),
+             itemlist_schema("Tarot card by zodiac sign", ["Aries: The Emperor", "Taurus: The Hierophant", "Gemini: The Lovers", "Cancer: The Chariot", "Leo: Strength", "Virgo: The Hermit", "Libra: Justice", "Scorpio: Death", "Sagittarius: Temperance", "Capricorn: The Devil", "Aquarius: The Star", "Pisces: The Moon"], "/tarot-horoscope-2027/")))
+
 
 # ---------------------------------------------------------------- legal etc.
 
@@ -997,6 +1324,7 @@ def build_2027_and_disclosure():
 {rows}
 <h2>Before a 2027 move</h2>
 <p>Use this outlook as daydream fuel with real data underneath: visit your top city in the season you would actually live there, price the neighbourhoods you would really rent in, and read our <a href="/zodiac-relocation-guide/">zodiac relocation guide</a> and <a href="/zodiac-signs-perfect-us-cities-ranked/">every sign's perfect US city, ranked</a>. For the year's personal timing, our sister site's <a href="https://humandesignchart.online/2027-arcana-calculator/">2027 arcana calculator</a> is free.</p>
+<p>Two reality checks before the daydream hardens into a plan. First, the money: <a href="https://citycost.app/">compare what living in your shortlisted city would cost</a> against where you are now, salary included. Second, the temperament check from the other direction: <a href="https://mbticity.com/mbti-relocation-guide/">MBTI City's relocation guide</a> asks whether the city's pace and social texture fit how you are wired, sign aside. A city that passes all three tests is worth a visit.</p>
 {faq_html(faqs)}"""
     page("/2027-zodiac-city-outlook/","2027 Zodiac City Outlook — Best City for Every Sign in 2027 | RealZodiacTest",
          "2027 zodiac city outlook: every sign's best city for a 2027 move, what to test a shortlist against, and the free Cosmic City Match quiz (your #3 free, #1 locked).",
@@ -1116,7 +1444,27 @@ def build_legal():
          body, 0.6)
 
 def build_account_report():
-    body = f"""<h1>My Account</h1>
+    # GA4 purchase sender: server supplies the payload only for a confirmed
+    # prod payment; localStorage + a 7-day paid_at window keep it once-only.
+    purchase_js = """<script>
+window.rztPurchase=function(p){
+  try{
+    if(!p||!p.transaction_id||!(p.value>0)||typeof gtag!=="function")return;
+    var k="rzt_purchase_"+p.transaction_id;
+    if(localStorage.getItem(k))return;
+    var t=p.paid_at?Date.parse(p.paid_at):NaN;
+    if(!isNaN(t)&&(Date.now()-t>7*24*3600*1000||t-Date.now()>24*3600*1000))return;
+    gtag("event","purchase",{transaction_id:p.transaction_id,value:p.value,
+      currency:p.currency||"USD",
+      items:[{item_id:p.item_id||"full-report",
+              item_name:p.item_name||"RealZodiacTest Full Report",
+              price:p.value,quantity:1}]});
+    localStorage.setItem(k,"1");
+  }catch(e){}
+};
+</script>
+"""
+    body = f"""{purchase_js}<h1>My Account</h1>
 <p class="sub">Your plan, usage, saved charts, and reports.</p>
 <div data-account-out aria-live="polite"><p>Loading your account…</p></div>
 <script>
@@ -1135,6 +1483,7 @@ def build_account_report():
         : '<p class="notice">Google sign-in is temporarily unavailable — please try again in a moment. Free tools are fully open meanwhile. Questions: {HELLO}</p>')+"</div>";
       return;
     }}
+    if(new URLSearchParams(location.search).get("waffo_success")&&me.purchase)window.rztPurchase(me.purchase);
     var tier=me.tier||"free",lim=me.limits||{{}},use=me.usage||{{}};
     var planName=tier==="yearly"?"Pro Yearly — $39/year":tier==="monthly"?"Pro Monthly — $9.99/month":"Free";
     var html='<div class="card"><h2>'+esc(me.name||me.email)+'</h2><p>'+esc(me.email)+'</p>'+
@@ -1166,6 +1515,7 @@ def build_account_report():
       }});
     }}).catch(function(){{}});
     fetch("/api/report").then(function(r){{return r.json();}}).then(function(j){{
+      (j.reports||[]).forEach(function(r){{if(r.purchase)window.rztPurchase(r.purchase);}});
       var el=out.querySelector("[data-reports]");
       if(!j.reports||!j.reports.length){{el.innerHTML='<p>No reports yet. The <a href="/pricing/">Full Report ($6.99 one-time)</a> bundles compatibility, chart, and city deep readings.</p>';return;}}
       el.innerHTML=j.reports.map(function(r){{
@@ -1178,7 +1528,7 @@ def build_account_report():
     page("/account/", "My Account | RealZodiacTest", "Your RealZodiacTest plan, usage, saved charts, and reports.",
          body, 0, noindex=True)
 
-    body = f"""<h1>Your Full Report</h1>
+    body = f"""{purchase_js}<h1>Your Full Report</h1>
 <p class="sub">Compatibility deep reading · birth-chart deep reading · city Top 3. One purchase, permanently viewable here.</p>
 <div data-report-out aria-live="polite"><p>Loading your report…</p></div>
 <script>
@@ -1194,7 +1544,7 @@ def build_account_report():
   function load(){{
     fetch("/api/report?token="+encodeURIComponent(token)).then(function(r){{return r.json().then(function(j){{return{{ok:r.ok,j:j}};}});}})
     .then(function(res){{
-      if(res.ok&&res.j.paid){{render(res.j.report,res.j.deep||{{}});return;}}
+      if(res.ok&&res.j.paid){{window.rztPurchase(res.j.purchase);render(res.j.report,res.j.deep||{{}});return;}}
       if(res.ok&&res.j.paid===false&&tries<10){{
         tries++;
         out.innerHTML='<div class="card"><h2>Confirming your payment…</h2><p>Checkout returns sometimes beat the payment webhook by a few seconds. This page checks again automatically ('+tries+'/10).</p></div>';
@@ -1231,6 +1581,7 @@ def build_account_report():
       fetch("/api/report",{{method:"POST",headers:{{"content-type":"application/json"}},body:JSON.stringify({{token:token}})}})
       .then(function(r){{return r.json().then(function(j){{return{{ok:r.ok,j:j}};}});}})
       .then(function(res){{
+        if(res.ok)window.rztPurchase(res.j.purchase);
         out.querySelector("[data-claim-msg]").innerHTML=res.ok
           ?'<p class="ok">Claimed — find it on your <a href="/account/">account page</a>.</p>'
           :'<p><a href="/api/auth/google/start?returnTo='+encodeURIComponent(location.pathname+location.search)+'">Sign in with Google</a> first, then claim.</p>';
@@ -1454,6 +1805,8 @@ def main():
     build_sign_hubs()
     build_pairs()
     build_city_pages()
+    build_low_kd_city_pages()
+    build_2027_horoscope_pages()
     build_2027_and_disclosure()
     from city_guides import build_city_guides
     build_city_guides(page, faq_html, faq_schema)

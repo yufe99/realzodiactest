@@ -108,6 +108,11 @@ function renderFreeResult(result){
     "<p>"+esc(free.desc)+"</p>"+(free.hook?"<p>"+esc(free.hook)+"</p>":"")+
     "<p>For a "+sign.name+" ("+sign.element+", "+sign.keywords+"), even your #3 city fits because it rewards "+sign.gift+" — while giving your shadow side ("+sign.shadow+") less room to run the show. Two cities scored higher for you.</p>"+
     locked+
+    '<div class="card"><h3>Before you fall for '+esc(free.name)+'</h3>'+
+    '<p>A match score will not pay the deposit. If '+esc(free.name)+' is suddenly on your shortlist, '+
+    '<a href="https://citycost.app/relocation-cost-calculator">price the actual move on CityCost</a> — truck, deposits, lease overlap, the lot — '+
+    'and for a second opinion from a completely different angle, <a href="https://mbticity.com/quiz/">see which city your personality type picks</a>. '+
+    'When your sign and your type point at the same place, pay attention.</p></div>'+
     '<div class="card"><h3>Share your city match</h3>'+
     '<p data-share-text>\u201cI\'m a '+sign.name+' and my #3 city is '+esc(free.name)+' — my #1 best match is still locked\u201d — '+free.score+'% match. '+
     'Make a share card image, copy the text, or send it straight to a friend.</p>'+

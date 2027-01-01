@@ -169,6 +169,11 @@ async function authMe(request, env) {
     usage, limits: LIMITS[tier],
     chart_archives_used: Array.isArray(charts) ? charts.length : 0,
     saved_reports_used: Array.isArray(reportTokens) ? reportTokens.length : 0,
+    purchase: user.last_purchase ? await purchaseInfo({
+      seed: user.last_purchase.order_id || `${user.email}:${user.last_purchase.at}`,
+      plan: user.last_purchase.plan, amount: user.last_purchase.amount,
+      paidAt: user.last_purchase.at, environment: user.last_purchase.environment,
+    }) : null,
   });
 }
 async function logout(request) {
@@ -400,6 +405,27 @@ const WAFFO_PRODUCTS = {
   report: { name: "RealZodiacTest Full Report — one-time", amount: "6.99", billingPeriod: null, days: 0, kind: "onetime",
     description: "One complete report: compatibility deep reading + birth-chart deep reading + zodiac city Top 3 (#1 best match, #2 and #3) with six-dimension breakdown. One-time purchase, no subscription, no auto-renewal. Viewable permanently by report link or account. Entertainment only." },
 };
+// GA4 purchase payload for a confirmed payment. transaction_id is a hash of
+// the order id (or report token for legacy orders) so no bearer token or
+// order id reaches analytics; the client dedupes on it via localStorage.
+// Test-mode payments never produce a purchase event.
+async function sha256Hex(s) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function purchaseInfo({ seed, plan, amount, paidAt, environment }) {
+  if (environment === "test" || !seed) return null;
+  const product = WAFFO_PRODUCTS[plan] || WAFFO_PRODUCTS.report;
+  const value = Number(amount || product.amount);
+  if (!(value > 0)) return null;
+  return {
+    transaction_id: `rzt_${(await sha256Hex(String(seed))).slice(0, 32)}`,
+    value, currency: "USD",
+    item_id: plan === "report" ? "full-report" : `pro-${plan}`,
+    item_name: product.name,
+    paid_at: paidAt || null,
+  };
+}
 function cappedProUntil(planKey, periodEnd, user, creditEnv, extend) {
   const now = Date.now();
   const testGranted = user?.pro_source === "test" || user?.pro_environment === "test";
@@ -656,11 +682,15 @@ async function waffoWebhook(request, env) {
     if (!token) return done("no_report_token", { warning: "no_report_token" });
     if (hookEnv === "test" && email && email !== WAFFO_OWNER) return done("ignored_test_non_owner");
     const report = (await kvJson(env, `report:${token}`)) ?? { token, snapshot: {} };
+    let reportDirty = false;
     if (report.status !== "paid") {
       report.status = "paid"; report.paid_at = new Date().toISOString();
       report.email = report.email || email || null; report.environment = hookEnv;
-      await kvPut(env, `report:${token}`, report);
+      reportDirty = true;
     }
+    if (!report.amount) { report.amount = order?.amount || WAFFO_PRODUCTS.report.amount; reportDirty = true; }
+    if (order?.id && report.order_id !== order.id) { report.order_id = order.id; reportDirty = true; }
+    if (reportDirty) await kvPut(env, `report:${token}`, report);
     if (report.email) await claimReport(env, report.email, token);
     if (order) { order.status = "credited"; order.credited_at = new Date().toISOString(); await kvPut(env, `waffo:order:${order.id}`, order); }
     return done("report_paid", { environment: hookEnv });
@@ -677,6 +707,11 @@ async function waffoWebhook(request, env) {
   user.waffo_plan = planKey; user.billing_period = planKey;
   user.pro_source = hookEnv === "test" ? "test" : "waffo";
   user.pro_environment = hookEnv;
+  user.last_purchase = {
+    plan: planKey, amount: order?.amount || WAFFO_PRODUCTS[planKey].amount,
+    order_id: order?.id || externalId || null,
+    at: new Date().toISOString(), environment: hookEnv,
+  };
   user.subscription_state = "active";
   user.updated_at = new Date().toISOString();
   await kvPut(env, userKey(email), user);
@@ -730,7 +765,10 @@ async function reportApi(request, env, url) {
     if (report.status !== "paid") return json({ error: "report_not_paid", status: report.status }, 402);
     await claimReport(env, session.email, token);
     if (!report.email) { report.email = session.email.toLowerCase(); await kvPut(env, `report:${token}`, report); }
-    return json({ ok: true, claimed: true });
+    return json({ ok: true, claimed: true, purchase: await purchaseInfo({
+      seed: report.order_id || token, plan: "report", amount: report.amount,
+      paidAt: report.paid_at, environment: report.environment,
+    }) });
   }
   const token = url.searchParams.get("token") || "";
   if (token) {
@@ -745,14 +783,24 @@ async function reportApi(request, env, url) {
     }
     if (snap.chart && snap.chart.placements) deep.chart = chartDeep(snap.chart.placements, snap.chart.asc);
     if (snap.city && snap.city.top) deep.city = cityDeep(snap.city.top, snap.city.sign);
-    return json({ ok: true, paid: true, report, deep });
+    const purchase = await purchaseInfo({
+      seed: report.order_id || token, plan: "report", amount: report.amount,
+      paidAt: report.paid_at, environment: report.environment,
+    });
+    return json({ ok: true, paid: true, report, deep, purchase });
   }
   if (!session) return json({ error: "auth_required" }, 401);
   const tokens = (await kvJson(env, `reports:${session.email.toLowerCase()}`)) ?? [];
   const reports = [];
   for (const t of Array.isArray(tokens) ? tokens : []) {
     const r = await kvJson(env, `report:${t}`);
-    if (r) reports.push({ token: t, status: r.status, paid_at: r.paid_at || null, created_at: r.created_at || null });
+    if (r) reports.push({
+      token: t, status: r.status, paid_at: r.paid_at || null, created_at: r.created_at || null,
+      purchase: r.status === "paid" ? await purchaseInfo({
+        seed: r.order_id || t, plan: "report", amount: r.amount,
+        paidAt: r.paid_at, environment: r.environment,
+      }) : null,
+    });
   }
   return json({ ok: true, reports });
 }
