@@ -6,7 +6,7 @@ Template + structured data (content.py, score.py, city-quiz-data.json)
 edit the template/data and re-run. Deploy from this directory so
 functions/ is packaged: wrangler pages deploy . --project-name zodiac-test
 """
-import html, json, os, shutil
+import html, json, os, re, shutil
 from content import SIGNS, BY_SLUG, ELEMENT_PAIRS, MODE_PAIRS, RULER_MEANING
 from score import score_pair, pair_slug, verdict
 
@@ -1443,7 +1443,44 @@ def build_lowkd_pages():
     build_love_hub()
     build_what_pages()
 
+# ---- first-party build marker (sentinel block inside assets/app.js) --------
+# The browser may only carry the marker of the build that is deployed: an
+# explicitly supplied version id, otherwise the immutable lowercase 40-hex
+# commit. Nothing is inferred from time, branch, storage or the request, and
+# the block is rewritten on every build so a stale marker can never survive.
+BUILD_MARKER_RE = re.compile(r"/\*SHIPSITE_BUILD_MARKER_BEGIN\*/.*?/\*SHIPSITE_BUILD_MARKER_END\*/", re.S)
+EVENT_VERSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+
+def build_marker():
+    version = (os.environ.get("SHIPSITE_EVENT_VERSION") or "").strip()
+    if EVENT_VERSION_RE.match(version):
+        return {"site_version_id": version}
+    for key in ("SHIPSITE_COMMIT_SHA", "CF_PAGES_COMMIT_SHA", "GITHUB_SHA", "COMMIT_SHA"):
+        sha = (os.environ.get(key) or "").strip()
+        if COMMIT_SHA_RE.match(sha):
+            return {"site_commit_sha": sha}
+    return {}
+
+def write_build_marker():
+    path = os.path.join(ROOT, "assets", "app.js")
+    try:
+        with open(path, encoding="utf-8") as f:
+            src = f.read()
+    except OSError:
+        return
+    if not BUILD_MARKER_RE.search(src):
+        return
+    block = ("/*SHIPSITE_BUILD_MARKER_BEGIN*/\nvar SHIPSITE_BUILD="
+             + json.dumps(build_marker(), ensure_ascii=False, separators=(",", ":"))
+             + ";\n/*SHIPSITE_BUILD_MARKER_END*/")
+    new = BUILD_MARKER_RE.sub(lambda _m: block, src, count=1)
+    if new != src:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new)
+
 def main():
+    write_build_marker()
     build_home()
     build_tools()
     build_compat_hub()
