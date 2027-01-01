@@ -9,6 +9,146 @@ var bySlug={}; SIGNS.forEach(function(s,i){s.i=i;bySlug[s.slug]=s;});
 function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 window.RZT={SIGNS:SIGNS,bySlug:bySlug,esc:esc};
 
+/* ---- first-party measurement: production vendor loaders + one site_events reporter ---- */
+(function(){
+  var PROD_HOST="realzodiactest.com";
+  /* Supplied production ids live in static code, so a failing settings
+     request can never remove them. An empty gtm/cloudflare value means the
+     id was not supplied, and no loader is created for that vendor. */
+  var analyticsTags={"gtm":"","cloudflare":"","plausible":{"src":"https://plausible.shipsolo.io/js/script.js","domain":"realzodiactest.com"}};
+  /*SHIPSITE_BUILD_MARKER_BEGIN*/
+  var SHIPSITE_BUILD={};
+  /*SHIPSITE_BUILD_MARKER_END*/
+  var isProd=location.hostname===PROD_HOST;
+  var VERSION_RE=/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+  var SHA_RE=/^[0-9a-f]{40}$/;
+  var PROP_KEY_RE=/^[a-z][a-z0-9_]{0,31}$/;
+  var UTM_RE=/^[A-Za-z0-9._-]{1,60}$/;
+  /* Names the page may report. Server-only names are never sent from here. */
+  var CLIENT_EVENTS={page_view:1,task_start:1,task_complete:1,task_error:1,export:1,cta_click:1,paywall_shown:1,tool_job:1,first_paid_use:1,review_submitted:1};
+  var probe=/[?&]shipsite_(probe|qa_visit)=1(&|$)/.test(location.search);
+
+  /* Marker of the deployed build only: the validated version id, otherwise
+     its immutable lowercase 40-hex commit. Omitted when the build supplied
+     neither; never inferred from time, branch, storage or the request. */
+  function buildMarker(){
+    var out={};
+    var v=SHIPSITE_BUILD&&typeof SHIPSITE_BUILD.site_version_id==="string"?SHIPSITE_BUILD.site_version_id:"";
+    var s=SHIPSITE_BUILD&&typeof SHIPSITE_BUILD.site_commit_sha==="string"?SHIPSITE_BUILD.site_commit_sha:"";
+    if(VERSION_RE.test(v))out.site_version_id=v;
+    else if(SHA_RE.test(s))out.site_commit_sha=s;
+    return out;
+  }
+  function cleanProps(props){
+    var out={},n=0,k,v;
+    if(!props||typeof props!=="object")return out;
+    for(k in props){
+      if(!Object.prototype.hasOwnProperty.call(props,k))continue;
+      if(n>=14)break;
+      if(!PROP_KEY_RE.test(k))continue;
+      v=props[k];
+      if(typeof v==="string"){if(v.length>120)continue;}
+      else if(typeof v==="number"){if(!isFinite(v))continue;}
+      else if(typeof v!=="boolean")continue;
+      out[k]=v;n++;
+    }
+    return out;
+  }
+  /* The one reporter: one call is one occurrence of an allowed event. */
+  function track(name,props){
+    if(!CLIENT_EVENTS[name])return;
+    var p=cleanProps(props),m=buildMarker(),k;
+    for(k in m)p[k]=m[k];
+    if(probe)p.probe=1;
+    var path=location.pathname||"/";
+    try{(window.__shipsiteEvents=window.__shipsiteEvents||[]).push({name:name,path:path,at:new Date().toISOString()});}catch(e){}
+    if(isProd){
+      try{if(typeof window.gtag==="function")window.gtag("event",name,p);}catch(e){}
+      try{if(typeof window.plausible==="function")window.plausible(name,{props:p});}catch(e){}
+      try{if(typeof window.clarity==="function"){window.clarity("event",name);window.clarity("set","funnel_step",name);}}catch(e){}
+    }
+    var body=JSON.stringify({name:name,path:path,props:p,sid:""});
+    var headers={"content-type":"application/json"};
+    if(probe)headers["x-shipsite-probe"]="1";
+    try{
+      window.fetch("/api/_site/events",{method:"POST",headers:headers,body:body,keepalive:true,credentials:"omit"}).catch(function(){});
+    }catch(e){
+      try{if(navigator.sendBeacon)navigator.sendBeacon("/api/_site/events",new Blob([body],{type:"application/json"}));}catch(e2){}
+    }
+  }
+  window.RZT.track=track;
+
+  function utm(name){
+    var m=new RegExp("[?&]"+name+"=([^&#]*)").exec(location.search);
+    if(!m)return "";
+    var v=m[1];
+    try{v=decodeURIComponent(m[1]);}catch(e){}
+    return UTM_RE.test(v)?v:"";
+  }
+  function entranceProps(){
+    var p={},ref=document.referrer||"",refHost="",reloaded=false;
+    try{
+      var nav=window.performance&&performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null;
+      reloaded=!!(nav&&nav.type==="reload");
+      if(ref)refHost=new URL(ref).hostname||"";
+    }catch(e){}
+    var otherHost=!!refHost&&refHost!==location.hostname;
+    if((!ref||otherHost)&&!reloaded){
+      p.entrance=true;
+      if(otherHost)p.referrer=refHost;
+      var src=utm("utm_source"),med=utm("utm_medium"),cam=utm("utm_campaign");
+      if(src)p.utm_source=src;
+      if(med)p.utm_medium=med;
+      if(cam)p.utm_campaign=cam;
+    }
+    return p;
+  }
+
+  function hasScript(re){
+    var list=document.querySelectorAll("script[src]");
+    for(var i=0;i<list.length;i++){if(re.test(list[i].getAttribute("src")||""))return true;}
+    return false;
+  }
+  function addScript(src,attrs){
+    var s=document.createElement("script");
+    s.async=true;s.src=src;
+    if(attrs)for(var k in attrs)s.setAttribute(k,attrs[k]);
+    (document.head||document.documentElement).appendChild(s);
+    return s;
+  }
+  /* Production hostname only, missing vendors only, created with
+     document.createElement("script"). GA4 is initialised once by the page
+     head; this module never adds a second gtag('config') and never waits on
+     a settings request, so a failing settings call cannot double it. */
+  if(isProd){
+    var T=analyticsTags;
+    if(T.gtm&&!window.__RZT_GTM__&&!hasScript(/googletagmanager\.com\/gtm\.js/)){
+      window.__RZT_GTM__=1;
+      addScript("https://www.googletagmanager.com/gtm.js?id="+encodeURIComponent(T.gtm));
+    }
+    if(T.cloudflare&&!window.__RZT_CF_BEACON__&&!hasScript(/cloudflareinsights\.com/)){
+      window.__RZT_CF_BEACON__=1;
+      addScript("https://static.cloudflareinsights.com/beacon.min.js",{"data-cf-beacon":JSON.stringify({token:T.cloudflare})});
+    }
+    if(T.plausible&&T.plausible.src&&T.plausible.domain&&!window.__RZT_PLAUSIBLE__&&!hasScript(/plausible\.(shipsolo\.io|io)\/js\//)){
+      window.__RZT_PLAUSIBLE__=1;
+      if(typeof window.plausible!=="function"){
+        window.plausible=function(){(window.plausible.q=window.plausible.q||[]).push(arguments);};
+      }
+      addScript(T.plausible.src,{"data-domain":T.plausible.domain});
+    }
+  }
+
+  /* Export is reported on the press of a download or an export control only. */
+  document.addEventListener("click",function(e){
+    var t=e.target;
+    if(!t||typeof t.closest!=="function")return;
+    if(t.closest("a[download],[data-shipsite-export]"))track("export",{});
+  },true);
+
+  track("page_view",entranceProps());
+})();
+
 /* ---- starfield (paused when hidden / reduced motion) ---- */
 (function(){
   var c=document.getElementById("stars"); if(!c) return;
@@ -82,14 +222,25 @@ document.querySelectorAll("[data-compat]").forEach(function(box){
     sel.innerHTML=SIGNS.map(function(s){return '<option value="'+s.slug+'">'+s.glyph+" "+s.name+" ("+s.dates+")</option>";}).join("");
   });
   selA.value=box.getAttribute("data-a")||"leo"; selB.value=box.getAttribute("data-b")||"aries";
-  function run(){
-    out.innerHTML=compatResultHTML(selA.value,selB.value);
-    try{localStorage.setItem("rzt_compat",JSON.stringify({a:selA.value,b:selB.value,score:scorePair(selA.value,selB.value)}));}catch(e){}
-    bindDeep(out);
+  /* A render or restored result is never counted: only a visitor action is a
+     start, and only its outcome is reported. */
+  function run(fromUser){
+    try{
+      out.innerHTML=compatResultHTML(selA.value,selB.value);
+      try{localStorage.setItem("rzt_compat",JSON.stringify({a:selA.value,b:selB.value,score:scorePair(selA.value,selB.value)}));}catch(e){}
+      bindDeep(out);
+      if(fromUser&&window.RZT.track)window.RZT.track("task_complete",{tool:"compatibility"});
+    }catch(err){
+      if(fromUser&&window.RZT.track)window.RZT.track("task_error",{tool:"compatibility",reason:"render_failed"});
+    }
   }
-  if(btn)btn.addEventListener("click",run);
-  selA.addEventListener("change",run); selB.addEventListener("change",run);
-  run();
+  function go(){
+    if(window.RZT.track)window.RZT.track("task_start",{tool:"compatibility"});
+    run(true);
+  }
+  if(btn)btn.addEventListener("click",go);
+  selA.addEventListener("change",go); selB.addEventListener("change",go);
+  run(false);
 });
 
 /* ---- deep reading (server-enforced Pro quota) ---- */
@@ -156,6 +307,7 @@ document.querySelectorAll("[data-plan]").forEach(function(btn){
   btn.addEventListener("click",function(){
     var plan=btn.getAttribute("data-plan");
     if(plan==="free"){location.href="/zodiac-compatibility/";return;}
+    if(window.RZT.track)window.RZT.track("cta_click",{moment:"page",offer_id:plan});
     var orig=btn.textContent; btn.disabled=true; btn.textContent="Opening checkout…";
     var body={plan:plan};
     if(plan==="report")body.report=reportSnapshot();
