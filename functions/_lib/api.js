@@ -563,6 +563,16 @@ async function waffoCheckout(request, env) {
   if (sess.status >= 300 || !checkoutUrl) return json({ error: "checkout_failed", http_status: sess.status, response: sess.data }, 502);
   order.waffo_session_id = d.sessionId || null;
   await kvPut(env, `waffo:order:${orderId}`, order);
+  // Server-only: written once the provider checkout exists. The order
+  // reference is a digest of the provider's opaque checkout id; the raw id,
+  // the checkout URL and anything the browser sent are never stored.
+  await recordServerEvent(env, "checkout_started", {
+    plan_id: planKey,
+    order_id: await digestRef(d.sessionId || (d.session && d.session.id) || null),
+    provider: "waffo",
+    ...(mode.test ? { test: true } : {}),
+    ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}),
+  });
   return json({ checkout_url: checkoutUrl, order_id: orderId, plan: planKey, environment: mode.environment, test_mode: mode.test, report_token: reportToken });
 }
 
@@ -624,6 +634,11 @@ async function waffoWebhook(request, env) {
   const email = (order?.email || d.buyerEmail || meta.email || "").toLowerCase();
 
   if (type === "refund.succeeded") {
+    await recordServerEvent(env, "refund", {
+      plan: order?.plan || meta.plan || null,
+      amount_usd: amountOf(d.amount, d.refundAmount, d.refundedAmount, d.order && d.order.amount, order?.amount),
+      ...(hookEnv === "test" ? { test: true } : {}),
+    });
     if (order?.plan === "report" && order.report_token) {
       const report = await kvJson(env, `report:${order.report_token}`);
       if (report) { report.status = "refunded"; await kvPut(env, `report:${order.report_token}`, report); }
@@ -660,6 +675,11 @@ async function waffoWebhook(request, env) {
       report.status = "paid"; report.paid_at = new Date().toISOString();
       report.email = report.email || email || null; report.environment = hookEnv;
       await kvPut(env, `report:${token}`, report);
+      await recordServerEvent(env, "purchase", {
+        plan: "report",
+        amount_usd: amountOf(order?.amount, WAFFO_PRODUCTS.report.amount, d.amount),
+        ...(hookEnv === "test" ? { test: true } : {}),
+      });
     }
     if (report.email) await claimReport(env, report.email, token);
     if (order) { order.status = "credited"; order.credited_at = new Date().toISOString(); await kvPut(env, `waffo:order:${order.id}`, order); }
@@ -681,6 +701,11 @@ async function waffoWebhook(request, env) {
   user.updated_at = new Date().toISOString();
   await kvPut(env, userKey(email), user);
   if (order) { order.status = "credited"; order.credited_at = new Date().toISOString(); await kvPut(env, `waffo:order:${order.id}`, order); }
+  await recordServerEvent(env, "purchase", {
+    plan: planKey,
+    amount_usd: amountOf(order?.amount, WAFFO_PRODUCTS[planKey]?.amount, d.amount),
+    ...(hookEnv === "test" ? { test: true } : {}),
+  });
   return done("credited", { plan: planKey, pro_until: user.pro_until, environment: hookEnv });
 }
 
@@ -848,6 +873,152 @@ async function saveResultsLead(request, env) {
   return json({ ok: true, saved: true, opt_in: existing.opt_in });
 }
 
+// --- First-party events (shipsite_events, D1) -----------------------------------
+// Browser events keep an evt_ id; server-only events keep an evs_ id and are
+// never accepted from a browser. The stored build marker comes from the
+// deployment environment only — never from the request, a branch, a clock or
+// anything the page sent.
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const PUBLIC_EVENT_NAMES = new Set([
+  "page_view", "task_start", "task_complete", "task_error", "export",
+  "cta_click", "paywall_shown", "tool_job", "first_paid_use", "review_submitted",
+]);
+const SERVER_ONLY_EVENT_NAMES = new Set([
+  "checkout_started", "checkout_completed", "checkout_expired", "checkout_error",
+  "payment_failed", "purchase", "refund", "paid_task",
+]);
+const MARKER_CLAIM_KEYS = new Set([
+  "site_version_id", "site_commit_sha", "site_version", "event_version", "eventversion",
+  "version_id", "build_version", "build_sha", "commit", "commit_sha", "site_build_id",
+]);
+const EVENT_VERSION_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+const COMMIT_SHA_RE = /^[0-9a-f]{40}$/;
+const SID_RE = /^[0-9a-f]{16}$/;
+const PROP_KEY_RE = /^[a-z][a-z0-9_]{0,31}$/;
+
+function hex16() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let out = "";
+  for (const b of bytes) out += b.toString(16).padStart(2, "0");
+  return out;
+}
+async function digestRef(value) {
+  if (!value) return null;
+  try { return b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(value)))); }
+  catch { return null; }
+}
+function amountOf(...values) {
+  for (const v of values) {
+    const n = typeof v === "number" ? v : Number.parseFloat(String(v ?? ""));
+    if (Number.isFinite(n) && n >= 0) return Math.round(n * 100) / 100;
+  }
+  return null;
+}
+
+// The events database is the D1 binding this Worker already has. DB is
+// preferred; otherwise an events-named binding; otherwise the single
+// non-billing D1 binding. BILLING_DB is never used, and an ambiguous set of
+// bindings is refused instead of guessed.
+function isD1(binding) {
+  return Boolean(binding) && typeof binding === "object"
+    && typeof binding.prepare === "function" && typeof binding.batch === "function";
+}
+function eventsDb(env) {
+  if (!env || typeof env !== "object") return null;
+  if (isD1(env.DB)) return env.DB;
+  const named = ["SHIPSITE_EVENTS_DB", "SITE_EVENTS_DB", "EVENTS_DB"].map((k) => env[k]).find(isD1);
+  if (named) return named;
+  const others = Object.keys(env).filter((k) => !/billing/i.test(k) && isD1(env[k]));
+  return others.length === 1 ? env[others[0]] : null;
+}
+
+// Validated first-party marker: the deployed build's version id, otherwise
+// its immutable lowercase 40-hex commit. Omitted when neither exists.
+function buildMarker(env) {
+  const version = typeof env?.SHIPSITE_EVENT_VERSION === "string" ? env.SHIPSITE_EVENT_VERSION.trim() : "";
+  if (EVENT_VERSION_RE.test(version)) return { site_version_id: version };
+  for (const key of ["CF_PAGES_COMMIT_SHA", "SHIPSITE_COMMIT_SHA"]) {
+    const sha = typeof env?.[key] === "string" ? env[key].trim() : "";
+    if (COMMIT_SHA_RE.test(sha)) return { site_commit_sha: sha };
+  }
+  return {};
+}
+
+// Props: a few short scalars, never marker claims, never visitor text.
+function cleanProps(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const key of Object.keys(raw)) {
+    if (Object.keys(out).length >= 16) break;
+    if (!PROP_KEY_RE.test(key) || MARKER_CLAIM_KEYS.has(key)) continue;
+    const value = raw[key];
+    if (typeof value === "string") { if (value.length <= 120) out[key] = value; }
+    else if (typeof value === "number") { if (Number.isFinite(value)) out[key] = value; }
+    else if (typeof value === "boolean") out[key] = value;
+  }
+  return out;
+}
+function cleanEventPath(raw) {
+  if (typeof raw !== "string") return "/";
+  const path = raw.split("?")[0].split("#")[0];
+  if (!path.startsWith("/")) return "/";
+  return path.slice(0, 200);
+}
+function cleanSid(raw) {
+  return typeof raw === "string" && SID_RE.test(raw) ? raw : "";
+}
+async function insertEvent(db, row) {
+  await db.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
+    .bind(row.id, row.name, row.path, row.props, row.occurred_at, row.sid)
+    .run();
+}
+
+// One server-side writer: evs_ ids, trusted marker only, best effort — it
+// never throws, so it can never block a checkout or a payment.
+export async function recordServerEvent(env, name, props) {
+  if (!SERVER_ONLY_EVENT_NAMES.has(name)) return null;
+  const db = eventsDb(env);
+  if (!db) return null;
+  const row = {
+    id: `evs_${hex16()}`,
+    name,
+    path: "",
+    props: JSON.stringify({ ...cleanProps(props), ...buildMarker(env) }),
+    occurred_at: new Date().toISOString(),
+    sid: "",
+  };
+  try { await insertEvent(db, row); } catch { return null; }
+  return row.id;
+}
+
+export async function siteEvents(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_body" }, 400);
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  if (!EVENT_NAME_RE.test(name)) return json({ error: "invalid_event_name" }, 400);
+  if (SERVER_ONLY_EVENT_NAMES.has(name)) return json({ error: "server_only_event" }, 400);
+  if (!PUBLIC_EVENT_NAMES.has(name)) return json({ error: "unknown_event_name" }, 400);
+  const qaVisit = request.headers.get("x-shipsite-qa-visit");
+  if (rateLimited(`events:${qaVisit ? `qa:${qaVisit}` : clientIp(request)}`, 60, 60000)) return json({ error: "rate_limited" }, 429);
+  const db = eventsDb(env);
+  if (!db) return json({ error: "events_db_not_bound", hint: "Bind the events D1 database as DB." }, 503);
+  const props = cleanProps(body.props);
+  if (qaVisit || request.headers.get("x-shipsite-probe") === "1") props.probe = 1;
+  const row = {
+    id: `evt_${hex16()}`,
+    name,
+    path: cleanEventPath(body.path),
+    props: JSON.stringify({ ...props, ...buildMarker(env) }),
+    occurred_at: new Date().toISOString(),
+    sid: cleanSid(body.sid),
+  };
+  try { await insertEvent(db, row); } catch { return json({ error: "event_store_failed" }, 503); }
+  return json({ ok: true, id: row.id, name: row.name, occurred_at: row.occurred_at }, 201);
+}
+
 // --- Status + router --------------------------------------------------------------
 async function payStatus(env) {
   const mode = waffoMode(env);
@@ -893,5 +1064,6 @@ export async function handleApi(request, env) {
   if (path === "/api/waffo/checkout" || path === "/api/pay/checkout" || path === "/api/checkout") return waffoCheckout(request, env);
   if (path === "/api/waffo/webhook" || path === "/api/webhook") return waffoWebhook(request, env);
   if (path === "/api/pay/reconcile" || path === "/api/waffo/reconcile") return waffoReconcile(request, env);
+  if (path === "/api/_site/events") return siteEvents(request, env);
   return json({ error: "not_found" }, 404);
 }
